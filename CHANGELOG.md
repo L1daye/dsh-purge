@@ -4,6 +4,18 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.50-dsh022
+
+Fixes a regression introduced in 2.3.49. That release taught the installer to rewrite the tarball name inside `.modules.yaml`'s keys, but did it by parsing the file, patching a few fields and serialising it back through `ConvertTo-Json`. On the author's machine that path replaced a 22 KB pnpm module tree with a 340-byte skeleton — every key gone — while step 7 still printed `ok`.
+
+Step 7 no longer parses that file. It substitutes the two version-bearing patterns in the text and writes the text back, and it refuses to touch the file when it is missing, empty, or would stop being valid JSON. Nothing is synthesised in place of real content.
+
+Verified under PowerShell 5.1 — what the installer actually runs on — against four inputs: an up-to-date file, a stale 2.3.43 file, an empty file, and a truncated one. The first two are rewritten and stay valid, the empty one is left alone, the truncated one only gets its text substituted.
+
+If you ran 2.3.49's installer, check `node_modules/.modules.yaml`: a few hundred bytes instead of tens of kilobytes means it was flattened; restore it from a backup. The running host does not read that file, which is why the panel stayed green.
+
+No patch changes: the table stays at 120.
+
 ## 2.3.49-dsh022
 
 One installer bug and one guard rail. No patch changes: the table stays at 120.

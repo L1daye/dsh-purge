@@ -1292,11 +1292,11 @@ $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v
 ### 5.1 改版本号（三处一起改，别只改 version）
 
 ```json
-"version": "2.3.49-dsh022",
+"version": "2.3.50-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.49-dsh022/dsh-purge-nolimit-2.3.49-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.49-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.50-dsh022/dsh-purge-nolimit-2.3.50-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.50-dsh022.zip"
   }
 }
 ```

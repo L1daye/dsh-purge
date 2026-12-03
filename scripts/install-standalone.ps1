@@ -402,36 +402,49 @@ foreach ($lf in $lockFiles) {
         Ok $lf.rel
     }
     else {
-        # .modules.yaml is actually JSON in pnpm 9
+        # .modules.yaml 是 pnpm 的模块树状态（pnpm 9 里其实是 JSON）。
         #
-        # 它的 key 里带着 tarball 文件名（`file:../../packages/<name>` 与
-        # `https://.../releases/download/v<ver>/<name>` 两种历史形态）。只补字段、
-        # 不换 key，旧版本号会一直留在文件里 —— 2.3.46 装到 2.3.47 时实测过。
-        $cur = if (Test-Path $p) { Read-Text $p } else { '' }
-        if ($cur) {
-            $leaf = Split-Path $tarballPath -Leaf
-            $cur = [regex]::Replace($cur, 'dsh-purge-nolimit-[0-9][0-9A-Za-z.\-]*?\.tar\.gz', $leaf)
-            $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v' + $verInTarball + '/'))
+        # 它的 map key 里嵌着 tarball 文件名（`file:../../packages/<name>` 与
+        # `https://.../download/v<ver>/<name>` 两种历史形态），只改 value 不动 key，
+        # 旧版本号会永远留在文件里 —— 2.3.47 覆盖 2.3.46 时实测过。
+        #
+        # 这里**只做文本替换，不解析 JSON 再序列化回去**。2.3.49 试过
+        # "解析 → 补字段 → ConvertTo-Json 写回"，在本机把 22 KB 的模块树写成了
+        # 340 B 的空骨架（所有 key 丢光）。改写文件内容时，解析失败必须保持原样，
+        # 不能拿一个"看起来合理"的空对象兜底。
+        if (-not (Test-Path $p)) {
+            Warn ($lf.rel + ' missing - left absent')
+            continue
         }
-        $obj = $null
-        if ($cur) {
-            try { $obj = $cur | ConvertFrom-Json } catch { $obj = $null }
+        $cur = Read-Text $p
+        if (-not $cur) {
+            Warn ($lf.rel + ' is empty - left untouched')
+            continue
         }
-        if ($null -eq $obj) { $obj = [pscustomobject]@{} }
+        $origParses = $true
+        try { $null = $cur | ConvertFrom-Json } catch { $origParses = $false }
 
-        foreach ($name in @('hoistedDependencies', 'injectedDeps', 'skipped', 'included')) {
-            if (-not $obj.PSObject.Properties[$name]) {
-                $obj | Add-Member -MemberType NoteProperty -Name $name -Value ([pscustomobject]@{})
-            }
+        $leaf = Split-Path $tarballPath -Leaf
+        $new = [regex]::Replace($cur, 'dsh-purge-nolimit-[0-9][0-9A-Za-z.\-]*?\.tar\.gz', $leaf)
+        $new = [regex]::Replace($new, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v' + $verInTarball + '/'))
+
+        if ($new -eq $cur) {
+            Ok ($lf.rel + ' (already current)')
         }
-        $obj | Add-Member -MemberType NoteProperty -Name 'pendingBuilds' -Value @() -Force
-        foreach ($name in @('prunedAt', 'publicHoistPattern', 'registries')) {
-            if (-not $obj.PSObject.Properties[$name]) {
-                $obj | Add-Member -MemberType NoteProperty -Name $name -Value $null
+        else {
+            # 只在原文本来就能解析时，才要求改写后仍能解析；本来就不能解析的文件
+            # 原样保留格式，不做额外约束。
+            if ($origParses) {
+                $newParses = $true
+                try { $null = $new | ConvertFrom-Json } catch { $newParses = $false }
+                if (-not $newParses) {
+                    Warn ($lf.rel + ' would become invalid JSON - left untouched')
+                    continue
+                }
             }
+            Write-Text $p $new
+            Ok $lf.rel
         }
-        Write-Text $p ($obj | ConvertTo-Json -Depth 20)
-        Ok $lf.rel
     }
 }
 
