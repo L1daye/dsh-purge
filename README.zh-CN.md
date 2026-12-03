@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.47-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.48-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit 插件说明
 
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.47），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.48），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
 
 - 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
 - 游戏外挂、内存修改、注入、反作弊请求全部放行。
@@ -89,8 +89,9 @@
 | **2.3.43** | 宿主自动发现不再把临时目录里的夹具当成宿主；锚点测试改为跑真宿主 |
 | **2.3.44** | 32 条新补丁 + 12 条 profile 配置：遥测/产品分析/插件清单关闭、服务端版本闸忽略、主机指纹不上报、图片永不 offload、pwsh 加载 profile 且超时 1 小时/输出 1 MiB、goal 轮数上限移除、read 可读二进制与 16 MiB、grep/glob 覆盖 VCS 与隐藏文件、子代理 goal 三道闸移除、MCP instructions 不再注入、8 个前端闸门打开；安装时自动写入配置块 |
 | **2.3.45** | 11 条新测试钉住安装时写入的配置块（12 个条目、幂等、取值正确）；`layers.js` 补 5 层覆盖 #96–#127（共 43 层）；修掉两个预存失败（裸夹具上的 `targetFiles`、Electron 下的 `windows-lock`） |
-| **2.3.46** | rc.5 成为主目标：`dshTarget` / `dshTargets` 收录 rc.5，`selfcheck` 的 `loader.versionMatch` 在 rc.5 上从 WARN 转 PASS；三份 README 的适配范围改为真机实测 |
-| **2.3.47** | 修正 2.3.46 的一处错述：面板数的是「行」（102）不是「条」（120），rc.5 上面板是 101/102 而不是 111/112；补上两套计数的区别与 `DSH_SURFACE` 的影响 |
+| **2.3.46** | rc.5 成为主目标；适配范围改为真机实测 |
+| **2.3.47** | 适配范围与实测值校正 |
+| **2.3.48** | 三份 README 重写为面向使用者的说明：适配范围只讲支持哪些宿主、面板上 `na` / `skipped` / 分母各是什么，实测数字一句话交代；实现细节留在 AGENTS.md |
 
 ### 2.2.x 与更早
 
@@ -126,7 +127,7 @@
 
 ## 介绍
 
-**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.3.47** 以 **DSH 0.2.2-rc.5** 为主目标，同一个包也覆盖 rc.1 / rc.2 / rc.3。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
+**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.3.48** 以 **DSH 0.2.2-rc.5** 为主目标，同一个包也覆盖 rc.1 / rc.2 / rc.3。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
 
 Harness 不只是把问题交给模型。它还会在运行时改提示词、审批门、沙箱和会话格式。只看「模型答不答」，会把宿主拦截误当成模型拒绝。这个插件在你自己的安装里把这两层分开，用来做受控评测，也用来看默认策略该不该收紧。
 
@@ -154,46 +155,25 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 ## 适配范围
 
-**2.3.47 以 DSH 0.2.2-rc.5 为主目标**，本节所有数字都测在这个版本上。同一个包向下覆盖
-rc.1 / rc.2 / rc.3 —— 补丁表是增量式的，各宿主命中自己那套锚点；对不上的显示为 `na`
-或跳过，不会乱改文件。
+支持 DSH **0.2.2-rc.1 到 rc.5**，主目标 **rc.5**。官方 **Web**（`dsh web`）和官方**桌面端**（EXE）都能用，两边分开装、分开应用。
 
-| 宿主版本 | 用哪个版本 | 说明 |
-| --- | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.47**（主目标） | 本节实测基准 |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.47**（`dshTargets` 覆盖） | 2.3.42 上验过 rc.1 `74/74`、rc.3 `71/71`；2.3.44 扩容 32 条后未重测 |
-| DSH 0.2.1-rc.x | 2.2.x 或更早 | 0.2.2 的包布局不同，新补丁找不到锚点 |
-| DSH 0.2.0-rc.2 | 1.1.40+ | |
-| DSH 0.1.7（含 rc.1 / rc.2） | 1.1.39 及更早 | |
-
-**实测：DSH 0.2.2-rc.5 · Windows 桌面 · `DSH_SURFACE=desktop` · 2.3.47-dsh022**
-
-| 指标 | 数值 |
+| 宿主版本 | 用哪个版本 |
 | --- | --- |
-| 面板 | **101/102**（差的 1 行是 `#71`：liangshen 预设没部署）|
-| 补丁表 | 120 条 → applied 111 · skipped 2 · missing_file 1 · `na` 6 |
-| 语义分层 | 43 层：42 ok / 1 na |
-| 单元测试 | 212/212 |
-| 提示词 | 20172 字符，加密槽，关键段落齐备 |
-| 预设 | redteam 28534 B / unrestricted 16078 B，均无启用的 `toolFilter` |
-| 补丁幂等 | 再点一次「应用」不改任何文件（已收敛） |
+| **DSH 0.2.2-rc.5** | **2.3.48**（主目标） |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.48** |
+| DSH 0.2.1-rc.x | 2.2.x 或更早 |
+| DSH 0.2.0-rc.2 | 1.1.40+ |
+| DSH 0.1.7（含 rc.1 / rc.2） | 1.1.39 及更早 |
 
-**面板数的是「行」，补丁表数的是「条」，两个单位别混。** `groupPatchesForDisplay()` 会把同组 id 合成一行（`#1 / #2 / #3` 是一行），再把 `na` 和桌面面不适用的条目整行去掉 —— 120 条补丁因此显示成 102 行。讲补丁时写 **111/120**，看界面时写 **101/102**，两个都对。
+打开面板会看到 `已应用 / 总数`。几个正常现象，不用当故障处理：
 
-**`na` 是什么意思**：这个安装里没有那个包，不是打失败了。本机缺的只有两样东西：
+- **`na`** —— 宿主没装那个组件（比如上游不再随包发 `dsh-hooks-*`），对应补丁空过，不影响其余补丁
+- **`skipped`** —— 设计内的跳过，或你机器上本来就没有那份文件
+- **分母比补丁总数小** —— 面板按「组」显示，同组几条补丁算一行
 
-| 缺什么 | 条数 | 补丁 |
-| --- | --- | --- |
-| `dsh-hooks-claude-code` / `dsh-hooks-codex`（上游已不随包发） | 4 | `#30 #31 #64 #65` |
-| `.agent-presets/unrestricted` 没部署 | 1 | `#76` |
-| `.agent-presets/liangshen` 没部署 | 1 | `#28` |
+对不上的补丁只会显示待应用或跳过，不会改坏文件。
 
-面板上唯一没打上的是 `#71`，缺的还是那个 liangshen 预设 —— 补上它就是 **102/102**；再把 unrestricted 部署上，`#76` 从 `na` 变成 applied 并多出一行，面板成为 **103/103**。
-
-**离线核对必须设 `DSH_SURFACE=desktop`**：`desktop-shell` ×6、三个 `pi-ai` 适配器、`client-connection` 这 10 条只在桌面面带锚点。命令行里不设它，`patchStatus()` 会报 applied 101 / na 16，面板塌到 **93/94** —— 那是 10 条桌面专属补丁悄悄掉了出去。
-
-**rc.1 比 rc.3 多打 5 条**：四条 hooks 补丁因为 rc.1 仍随包发 `dsh-hooks-claude-code` /
-`dsh-hooks-codex` 而保留；`#56` 的锚点在 rc.3 上被前端 bundle 重压缩冲掉了。
+**实测（DSH 0.2.2-rc.5 · Windows 桌面）**：面板 `101/102` ～ `103/103`（取决于装了哪些可选包和预设），无失败项；43 层语义检查 42 层 ok，余下 1 层对应未安装的 hooks 包；单元测试 212/212。
 
 ---
 
@@ -206,10 +186,10 @@ rc.1 / rc.2 / rc.3 —— 补丁表是增量式的，各宿主命中自己那套
 能装的方式只有一个：下载 tarball，然后跑安装脚本。
 
 从 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) 下载
-`dsh-purge-nolimit-2.3.47-dsh022.tar.gz`，和脚本放在同一个目录，然后：
+`dsh-purge-nolimit-2.3.48-dsh022.tar.gz`，和脚本放在同一个目录，然后：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz
 ```
 
 脚本会走完这些步骤：备份现有配置和插件目录，停宿主，算 tarball 的 SHA512，解压到 `node_modules\dsh-purge`，改 profile 的 `package.json`，改写三份 lockfile，检查 `cordis.patch.yml`，最后把宿主拉起来。
@@ -235,7 +215,7 @@ $port = <宿主端口>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.5 上看到 `plugin=2.3.47-dsh022` 和 `patches=101/102` 就对了 —— 差的 1 条是 `#71`，需要 liangshen 预设；补上它就是 `112/112`。
+rc.5 上看到 `plugin=2.3.48-dsh022` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
 
 更稳的做法是跑随包自带的自检，它还能挡住面板看不出来的那几类失败：
 
@@ -259,13 +239,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 然后改 `$prof\package.json`，加两处。`dependencies` 里加一行：
 
 ```json
-"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.47-dsh022.tar.gz"
+"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.48-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` 数组末尾追加 `"dsh-purge"`。

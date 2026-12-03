@@ -4,6 +4,14 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.48-dsh022
+
+Documentation only. The compatibility section of all three READMEs is rewritten as user documentation instead of an internal audit trail.
+
+It now answers the three questions a reader actually has: which host versions this build supports, what `na` / `skipped` / the panel total mean, and what was measured. Implementation detail moved out — how the panel groups rows, why an offline `patchStatus()` call needs the desktop surface, which patch targets which preset file — and lives in AGENTS.md, where the reader is a developer already.
+
+No code change; the patch table stays at 120.
+
 ## 2.3.47-dsh022
 
 Documentation correction. 2.3.46 mixed two counting units and drew a wrong conclusion from the difference.

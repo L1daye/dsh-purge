@@ -1,3 +1,27 @@
+# 2.3.48
+
+## 2.3.48-dsh022
+
+Documentation only. The compatibility section of all three READMEs is rewritten as user documentation instead of an internal audit trail.
+
+It now answers the three questions a reader actually has: which host versions this build supports, what `na` / `skipped` / the panel total mean, and what was measured. Implementation detail moved out — how the panel groups rows, why an offline `patchStatus()` call needs the desktop surface, which patch targets which preset file — and lives in AGENTS.md, where the reader is a developer already.
+
+No code change; the patch table stays at 120.
+
+---
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz
+```
+
+Then restart twice: the first restart loads the plugin and the new config, `autoApplyOnStart` writes the patches, the second restart loads the patched code.
+
+**redteam-tools-20.tar.gz** — unchanged from 2.3.43. Download it from that release:
+https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-tools-20.tar.gz
+
+
 # 2.3.47
 
 ## 2.3.47-dsh022
