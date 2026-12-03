@@ -157,12 +157,20 @@ node -e "import('file:///.../lib/core.js').then(m => console.log(Object.keys(m.t
 - `optional: true` 且未应用的
 - 状态为 `na` 的（文件不存在）
 
-所以 120 条里，面板在 rc.5 上显示 111/112 —— **这是对的**，na 和 optional 未应用的不计入分母。
-计数逻辑在 `gatherState()` 里：`na` 或 `!patchAppliesHere(p)` → 只加 `patches_na`；
-`optional` 且 `skipped`/`pattern_not_found`/`missing_file` → 只加 `patches_optional`；
-剩下的才进 `patches_total`。**离线跑 `patchStatus()` 记得设 `DSH_SURFACE=desktop`**，
-不设的话桌面专属的 10 条（`desktop-shell` / `pi-ai` 适配器 / `client-connection`）
-会算成 `na`，分母和分子一起少 10。
+所以 120 条里，rc.5 桌面上面板显示 **101/102** —— 这两个数**不是同一个单位**：
+
+- **补丁级**（`patch_status` 字段）：`gatherState()` 里 `na` 或 `!patchAppliesHere(p)` 只加
+  `patches_na`；`optional` 且 `skipped`/`pattern_not_found`/`missing_file` 只加
+  `patches_optional`；剩下的进 `patches_total`。rc.5 桌面 = applied 111 / total 112，
+  另有 `na` 6、optional 未应用 2、`missing_file` 1（`#71`）。
+- **面板级**（`display_*`，界面看的是这个）：`groupPatchesForDisplay()` 先按
+  `patchAppliesHere` / `na` / optional 未命中过滤，再用 `DISPLAY_GROUP_BY_ID` 把同组 id
+  合成一行（`#1/#2/#3` 一行），120 条因此变成 102 行；`index.js` 的 `patches_total`
+  取的是 `display_total`。面板 = 101/102，skipped 的那 1 行是 `#71`。
+
+**离线跑 `patchStatus()` 记得设 `DSH_SURFACE=desktop`**：`desktop-shell` / `pi-ai` 适配器 /
+`client-connection` 那 10 条只在桌面面命中。不设的话补丁级 applied 掉到 101、`na` 变 16，
+面板塌到 93/94 —— 看起来像丢了 10 条，其实只是表面选错。
 
 ---
 

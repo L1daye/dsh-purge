@@ -1,3 +1,31 @@
+# 2.3.47
+
+## 2.3.47-dsh022
+
+Documentation correction. 2.3.46 mixed two counting units and drew a wrong conclusion from the difference.
+
+What 2.3.46 claimed: the rc.5 panel reads 111/112 and the earlier 101/102 came from measuring without `DSH_SURFACE=desktop`.
+
+What the running host actually reports: panel **101/102** (1 row skipped, `#71`), patch-level tally applied 111 / na 6 / skipped 2 / missing_file 1. Both are correct — `groupPatchesForDisplay()` merges same-group ids (`#1 / #2 / #3` is one row) and drops `na` plus off-surface rows, so 120 patches render as **102 rows**. The original 101/102 was never a botched measurement.
+
+`DSH_SURFACE` does matter, just not in the way 2.3.46 said: without it the 10 desktop-only patches drop out, the patch-level tally falls to applied 101 / na 16, and the panel collapses to 93/94.
+
+No code change; patches stay at 120.
+
+---
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz
+```
+
+Then restart twice: the first restart loads the plugin and the new config, `autoApplyOnStart` writes the patches, the second restart loads the patched code.
+
+**redteam-tools-20.tar.gz** — unchanged from 2.3.43. Download it from that release:
+https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-tools-20.tar.gz
+
+
 # 2.3.46
 
 ## 2.3.46-dsh022
@@ -9,17 +37,18 @@ rc.5 is now the primary target, in the docs and in the metadata. No new patches:
 
 **Compatibility section rebuilt in all three READMEs** (zh-CN / en / ja), measured on a real rc.5 host instead of transcribed:
 
-| | before | measured on rc.5 |
-| --- | --- | --- |
-| panel | 101/102 | **111/112** |
-| applied | 101 | **111** |
-| na | 6 | 6 |
-| semantic layers | 38 ok | **43 layers: 42 ok / 1 na** |
-| unit tests | 197/197 | **212/212** |
+| | value on rc.5 |
+| --- | --- |
+| panel | **101/102** (1 row skipped: `#71`) |
+| patch table | 120 → applied 111 · skipped 2 · missing_file 1 · na 6 |
+| semantic layers | **43 layers: 42 ok / 1 na** |
+| unit tests | **212/212** |
 
-The old `101/102` was produced **without `DSH_SURFACE=desktop`**. Ten patches (`desktop-shell` ×6, three `pi-ai` adapters, `client-connection`) only carry anchors on the desktop surface, so they were counted as `na` — numerator and denominator both ten short. The README now spells that out, because anyone calling `patchStatus()` from a shell hits the same trap.
+The panel and the patch table count different things, and the README now says so: `groupPatchesForDisplay()` merges same-group ids (`#1 / #2 / #3` is one row) and drops `na` plus off-surface rows, so 120 patches render as 102 rows. Quote 111/120 for patches, 101/102 for the panel.
 
-The 6 `na` entries are itemised: four hooks patches (`#30 #31 #64 #65`, upstream stopped shipping the packages) and `#76` / `#28` (agent presets not deployed on the measured machine). The one patch missing from the panel is `#71`, the same missing liangshen preset — install it and the panel reads 112/112, install both presets and it reads 114/114 (the denominator grows with the numerator).
+`DSH_SURFACE` does matter, just not that way: without `DSH_SURFACE=desktop` the 10 desktop-only patches drop out, `patchStatus()` reports applied 101 / na 16, and the panel collapses to 93/94.
+
+The 6 `na` entries are itemised: four hooks patches (`#30 #31 #64 #65`, upstream stopped shipping the packages) and `#76` / `#28` (agent presets not deployed on the measured machine). The one row missing from the panel is `#71`, the same missing liangshen preset — install it and the panel reads 102/102; install unrestricted as well and `#76` becomes an applied row, making it 103/103.
 
 **AGENTS.md numbers corrected** — "118 patches" → 120, per-layer 27/49/9 → 29/64/24, "38 layers" → 43, and `gatherState()`'s denominator rule documented together with the `DSH_SURFACE` requirement.
 

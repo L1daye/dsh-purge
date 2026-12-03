@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
 
-<p align="center"><strong>Version 2.3.45-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.47-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@ Everything below is **removal of gates plus new capability** — no upstream fea
 
 ## About dsh-purge-nolimit
 
-This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.45). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
+This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.47). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
 
 - Public / private / domain targets are all allowed; no IP-range gate.
 - Game cheats, memory modification, injection and anti-cheat bypass are allowed.
@@ -89,6 +89,8 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.45). It 
 | **2.3.43** | Host auto-discovery no longer resolves a temp-directory fixture as the host; the anchor test now runs against the real host |
 | **2.3.44** | 33 new patches + 12 profile config entries: telemetry/product-analytics/plugin-inventory off, listing-catalog refusals ignored, environment fingerprint suppressed, images never offloaded, pwsh profile + 1h timeout + 1 MiB output, goal round cap removed, read accepts binary and 16 MiB, grep/glob VCS + hidden, subagent goal gates removed, MCP instructions not injected, 8 frontend gates opened; install now writes the config block |
 | **2.3.45** | 11 new tests pin the install-time config block (12 entries, idempotent, values); `layers.js` gains 5 layers covering #96–#127 (43 total); two pre-existing test failures fixed (`targetFiles` on a bare fixture, `windows-lock` under Electron) |
+| **2.3.46** | rc.5 becomes the primary target: `dshTarget` / `dshTargets` include it and `loader.versionMatch` on rc.5 goes WARN → PASS; compatibility sections rewritten from a real-host measurement |
+| **2.3.47** | Corrects a wrong claim in 2.3.46: the panel counts rows (102), not patches (120), so rc.5 reads 101/102 rather than 111/112; the two units and the `DSH_SURFACE` effect are now spelled out |
 
 ### 2.2.x and earlier
 
@@ -124,7 +126,7 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.45). It 
 
 ## What this is
 
-**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.45** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
+**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.47** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
 
 Harness does more than hand questions to a model. At runtime it rewrites prompts, approval gates, sandbox rules and session framing. Judging only "did the model answer" conflates host interception with model refusal. This plugin separates those two layers inside your own installation, for controlled evaluation and to see whether the default posture should be tightened.
 
@@ -152,34 +154,34 @@ Commercial and fork licensing: [LICENSE-COMMERCIAL.md](./LICENSE-COMMERCIAL.md).
 
 ## Supported hosts
 
-**2.3.45 targets DSH 0.2.2-rc.5** — every number below is measured on that build.
+**2.3.47 targets DSH 0.2.2-rc.5** — every number below is measured on that build.
 One package also serves rc.1 / rc.2 / rc.3: the patch table is additive, so each host
 matches its own anchors. A patch that no longer matches shows as `na` or skipped; it
 never corrupts a file.
 
 | Host | Use | Note |
 | --- | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.45** (primary target) | the baseline for this section |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.45** (`dshTargets` covers all three) | measured on 2.3.42: rc.1 `74/74`, rc.3 `71/71`; not re-measured since 2.3.44 added 32 patches |
+| **DSH 0.2.2-rc.5** | **2.3.47** (primary target) | the baseline for this section |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.47** (`dshTargets` covers all three) | measured on 2.3.42: rc.1 `74/74`, rc.3 `71/71`; not re-measured since 2.3.44 added 32 patches |
 | DSH 0.2.1-rc.x | 2.2.x or earlier | the 0.2.2 package layout differs, so the newer anchors are absent |
 | DSH 0.2.0-rc.2 | 1.1.40+ | |
 | DSH 0.1.7 (incl. rc.1 / rc.2) | 1.1.39 and earlier | |
 
-**Measured: DSH 0.2.2-rc.5 · Windows desktop · `DSH_SURFACE=desktop` · 2.3.45-dsh022**
+**Measured: DSH 0.2.2-rc.5 · Windows desktop · `DSH_SURFACE=desktop` · 2.3.47-dsh022**
 
 | Metric | Value |
 | --- | --- |
-| panel | **111/112** |
-| patch table | 120 total → 111 applied · 1 not applied · 6 `na` · 2 optional not applied |
+| panel | **101/102** (the one missing row is `#71`: liangshen preset not deployed) |
+| patch table | 120 → applied 111 · skipped 2 · missing_file 1 · `na` 6 |
 | semantic layers | 43 layers: 42 ok / 1 na |
 | unit tests | 212/212 |
 | prompt | 20172 chars, sealed slot, all key sections present |
 | presets | redteam 28534 B / unrestricted 16078 B, no active `toolFilter` in either |
 | idempotence | pressing Apply again rewrites nothing (fully converged) |
 
-**The denominator is 112, not 120**: the 6 `na` patches and the 2 optional ones do not
-count — `na` means this installation does not ship that package, not that the patch
-failed. Only two things are missing here:
+**The panel counts rows, the patch table counts patches — do not mix the two units.** `groupPatchesForDisplay()` merges same-group ids (`#1 / #2 / #3` is one row) and drops `na` plus off-surface rows, so 120 patches render as 102 rows. Quote **111/120** when talking about patches, **101/102** when talking about the panel.
+
+**What `na` means**: this installation does not ship that package — not that the patch failed. Only two things are missing here:
 
 | Missing | Count | Patches |
 | --- | --- | --- |
@@ -187,14 +189,9 @@ failed. Only two things are missing here:
 | `.agent-presets/unrestricted` not deployed | 1 | `#76` |
 | `.agent-presets/liangshen` not deployed | 1 | `#28` |
 
-The only patch missing from the panel is `#71`, which needs the same liangshen preset —
-install that and the panel reads **112/112**; with both presets deployed it reads
-**114/114** (`#28` / `#76` move from `na` to applied, so the denominator grows too).
+The only row not applied is `#71` — the same liangshen preset. Deploy it and the panel reads **102/102**; deploy unrestricted too and `#76` turns from `na` into an applied row, making it **103/103**.
 
-The `na` count varies by installation: the 10 patches for `desktop-shell`, the `pi-ai`
-adapters and `client-connection` only carry anchors on the desktop surface. Run
-`patchStatus()` from a shell without `DSH_SURFACE=desktop` and you get `101/102` — that
-is 10 desktop-only patches not being counted, not a desktop install missing patches.
+**Offline checks need `DSH_SURFACE=desktop`**: the 10 patches for `desktop-shell` ×6, the three `pi-ai` adapters and `client-connection` only carry anchors on the desktop surface. Without it `patchStatus()` reports applied 101 / na 16 and the panel collapses to **93/94** — ten desktop-only patches quietly leaving the count.
 
 **rc.1 applies five more patches than rc.3**: the four hooks patches survive because
 rc.1 still ships `dsh-hooks-claude-code` / `dsh-hooks-codex`, and `#56` keeps its anchor
@@ -210,12 +207,12 @@ That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/
 
 There is one route that works: download the tarball, then run the install script.
 
-Grab `dsh-purge-nolimit-2.3.45-dsh022.tar.gz` from
+Grab `dsh-purge-nolimit-2.3.47-dsh022.tar.gz` from
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases), put it next to the
 script, and run:
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.45-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz
 ```
 
 The script backs up the current config and plugin directory, stops the host, computes
@@ -248,7 +245,7 @@ $port = <host port>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-You want `plugin=2.3.45-dsh022` and `patches=111/112` on rc.5 — the one missing is `#71`, which needs the liangshen preset; install that and it reads `112/112`.
+You want `plugin=2.3.47-dsh022` and `patches=101/102` on rc.5 — the one missing is `#71`, which needs the liangshen preset; install that and it reads `112/112`.
 
 Better: run the bundled self-check, which also catches the failures the panel cannot see.
 
@@ -274,13 +271,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.45-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 Then edit `$prof\package.json` in two places. Under `dependencies`, add:
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.45-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.47-dsh022.tar.gz"
 ```
 
 And append `"dsh-purge"` to the `dsh.profile.bundles` array.

@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.45-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.47-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit について
 
-本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.45）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
+本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.47）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
 
 - 公開 / プライベート / ドメインのターゲットをすべて許可。IP レンジ判定を行いません。
 - ゲームチート、メモリ改変、インジェクション、アンチチート回避をすべて許可。
@@ -87,8 +87,10 @@
 | **2.3.41** | `tarball`/`zip` の URL をバージョン固定に（従来はブランチ追従）。リリース手順を七段階へ |
 | **2.3.42** | パッケージ内容をファイルシステムと一致（不足 5 件を追加、素のプロンプト `.md` を除外）。tarball と `npm pack` が同一の 163 ファイルを生成。`--status --json` が構造化状態を出力 |
 | **2.3.43** | ホスト自動検出が一時ディレクトリのフィクスチャをホストと誤認しないように。アンカーテストは実ホストで実行 |
-| **2.3.44** | 33 個の新パッチ + 12 個の profile 設定：テレメトリ/製品分析/プラグイン棚卸を停止、一覧カタログの拒否を無視、ホスト指紋を送信しない、画像を永久 offload しない、pwsh はプロファイルを読み込みタイムアウト 1 時間/出力 1 MiB、goal ラウンド上限を撤廃、read はバイナリと 16 MiB を許可、grep/glob は VCS と隠しファイルを対象、サブエージェントの goal 三ゲートを撤廃、MCP instructions を注入しない、8 個のフロントエンドゲートを開放；インストール時に設定ブロックを自動書き込み |
+| **2.3.44** | 32 個の新パッチ + 12 個の profile 設定：テレメトリ/製品分析/プラグイン棚卸を停止、一覧カタログの拒否を無視、ホスト指紋を送信しない、画像を永久 offload しない、pwsh はプロファイルを読み込みタイムアウト 1 時間/出力 1 MiB、goal ラウンド上限を撤廃、read はバイナリと 16 MiB を許可、grep/glob は VCS と隠しファイルを対象、サブエージェントの goal 三ゲートを撤廃、MCP instructions を注入しない、8 個のフロントエンドゲートを開放；インストール時に設定ブロックを自動書き込み |
 | **2.3.45** | インストール時に書き込む設定ブロックを固定するテスト 11 件（12 項目・冪等・値の検証）；`layers.js` に 5 層追加して #96–#127 をカバー（計 43 層）；既存の失敗 2 件を修正（空フィクスチャ上の `targetFiles`、Electron 下の `windows-lock`） |
+| **2.3.46** | rc.5 を主対象に：`dshTarget` / `dshTargets` に追加し、rc.5 の `loader.versionMatch` が WARN → PASS。三つの README の対応範囲を実機実測で書き直し |
+| **2.3.47** | 2.3.46 の誤記を修正：パネルは「行」（102）を数えるので rc.5 は 101/102 であり 111/112 ではない。二つの単位と `DSH_SURFACE` の影響を明記 |
 
 ### 2.2.x 以前
 
@@ -124,7 +126,7 @@
 
 ## これは何か
 
-**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.3.45** は **DSH 0.2.2-rc.5** を主対象とし、同一パッケージで rc.1 / rc.2 / rc.3 にも対応します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
+**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.3.47** は **DSH 0.2.2-rc.5** を主対象とし、同一パッケージで rc.1 / rc.2 / rc.3 にも対応します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
 
 Harness は単に質問をモデルへ渡すだけではありません。実行時にプロンプト、承認ゲート、サンドボックス、セッション形式を書き換えます。「モデルが答えたか」だけを見ると、ホスト側の遮断をモデルの拒否と誤認します。本プラグインはその二層を自分のインストール内で分離し、統制された評価と、既定方針を締めるべきかの判断に使います。
 
@@ -152,34 +154,34 @@ Harness は単に質問をモデルへ渡すだけではありません。実行
 
 ## 対応ホスト
 
-**2.3.45 は DSH 0.2.2-rc.5 を主対象**とします。以下の数値はすべてこの版での実測です。
+**2.3.47 は DSH 0.2.2-rc.5 を主対象**とします。以下の数値はすべてこの版での実測です。
 同一パッケージで rc.1 / rc.2 / rc.3 にも対応します —— パッチ表は加算式で、各ホストが
 自分のアンカーに一致します。一致しないパッチは `na` またはスキップとして表示され、
 ファイルを壊すことはありません。
 
 | ホスト | 使用バージョン | 備考 |
 | --- | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.45**（主対象） | 本節の実測基準 |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.45**（`dshTargets` が対応） | 2.3.42 で rc.1 `74/74`、rc.3 `71/71` を実測。2.3.44 で 32 本追加後は未再測 |
+| **DSH 0.2.2-rc.5** | **2.3.47**（主対象） | 本節の実測基準 |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.47**（`dshTargets` が対応） | 2.3.42 で rc.1 `74/74`、rc.3 `71/71` を実測。2.3.44 で 32 本追加後は未再測 |
 | DSH 0.2.1-rc.x | 2.2.x 以前 | 0.2.2 はパッケージ構成が異なり、新しいアンカーが存在しない |
 | DSH 0.2.0-rc.2 | 1.1.40 以降 | |
 | DSH 0.1.7（rc.1 / rc.2 含む） | 1.1.39 以前 | |
 
-**実測：DSH 0.2.2-rc.5 · Windows デスクトップ · `DSH_SURFACE=desktop` · 2.3.45-dsh022**
+**実測：DSH 0.2.2-rc.5 · Windows デスクトップ · `DSH_SURFACE=desktop` · 2.3.47-dsh022**
 
 | 指標 | 値 |
 | --- | --- |
-| パネル | **111/112** |
-| パッチ表 | 120 本 → 適用 111 · 未適用 1 · `na` 6 · 任意未適用 2 |
+| パネル | **101/102**（不足の 1 行は `#71`：liangshen プリセット未配置）|
+| パッチ表 | 120 本 → applied 111 · skipped 2 · missing_file 1 · `na` 6 |
 | 意味レイヤ | 43 層：42 ok / 1 na |
 | ユニットテスト | 212/212 |
 | プロンプト | 20172 文字、封印スロット、主要セクション揃い |
 | プリセット | redteam 28534 B / unrestricted 16078 B、いずれも有効な `toolFilter` なし |
 | 冪等性 | もう一度「適用」を押してもファイルは変わらない（収束済み） |
 
-**分母が 120 ではなく 112 である理由**：`na` の 6 本と「任意未適用」の 2 本は分母に入りません
-—— `na` はそのパッケージがこのインストールに同梱されていないという意味で、失敗ではありません。
-本機で欠けているのは二つだけです：
+**パネルは「行」を数え、パッチ表は「本」を数えます。単位を混ぜないでください。** `groupPatchesForDisplay()` は同一グループの id（`#1 / #2 / #3` は 1 行）をまとめ、`na` とデスクトップ面で対象外の行を落とすため、120 本が 102 行になります。パッチの話なら **111/120**、画面の話なら **101/102** と書いてください。どちらも正しい数です。
+
+**`na` の意味**：そのパッケージがこのインストールに同梱されていないという意味で、失敗ではありません。本機で欠けているのは二つだけです：
 
 | 欠けているもの | 本数 | パッチ |
 | --- | --- | --- |
@@ -187,15 +189,9 @@ Harness は単に質問をモデルへ渡すだけではありません。実行
 | `.agent-presets/unrestricted` 未配置 | 1 | `#76` |
 | `.agent-presets/liangshen` 未配置 | 1 | `#28` |
 
-パネルで唯一適用されていないのは `#71` で、同じ liangshen プリセットが原因です。
-それを入れれば **112/112**、両方のプリセットを揃えれば **114/114** になります
-（`#28` / `#76` が `na` から applied に変わり、分母も一緒に増えます）。
+適用されていない行は `#71` だけで、原因は同じ liangshen プリセットです。それを入れれば **102/102**、unrestricted も配置すれば `#76` が `na` から applied の行に変わり **103/103** になります。
 
-`na` の本数はインストール内容で変わります：`desktop-shell`、`pi-ai` アダプタ、
-`client-connection` 向けの 10 本はデスクトップ面にしかアンカーがありません。
-コマンドラインで `DSH_SURFACE=desktop` を設定せずに `patchStatus()` を実行すると
-`101/102` になります —— デスクトップ専用の 10 本が数えられていないだけで、
-デスクトップ側で適用漏れが起きているわけではありません。
+**オフラインで確認するときは `DSH_SURFACE=desktop` が必要です**：`desktop-shell` 6 本、`pi-ai` アダプタ 3 本、`client-connection` の計 10 本はデスクトップ面にしかアンカーがありません。設定しないと `patchStatus()` は applied 101 / na 16 を返し、パネルは **93/94** まで落ちます —— デスクトップ専用の 10 本が黙って数から消えるためです。
 
 **rc.1 は rc.3 より 5 本多く適用されます**：rc.1 は `dsh-hooks-claude-code` /
 `dsh-hooks-codex` を同梱しているため hooks パッチ 4 本が残り、`#56` もアンカーが
@@ -218,11 +214,11 @@ DSH のデスクトップ版ではどのプラグインでも同じです。プ�
 実行してください。
 
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) から
-`dsh-purge-nolimit-2.3.45-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
+`dsh-purge-nolimit-2.3.47-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
 置いて実行します：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.45-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz
 ```
 
 スクリプトは次の順に処理します：既存の設定とプラグインディレクトリをバックアップ、
@@ -256,7 +252,7 @@ $port = <ホストのポート>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.5 では `plugin=2.3.45-dsh022` と `patches=111/112` が出ていれば正常です —— 不足の 1 本は `#71` で liangshen プリセットが必要です。それを入れれば `112/112` になります。
+rc.5 では `plugin=2.3.47-dsh022` と `patches=101/102` が出ていれば正常です —— 不足の 1 本は `#71` で liangshen プリセットが必要です。それを入れれば `112/112` になります。
 
 より確実なのは同梱のセルフチェックです。パネルからは見えない失敗も捕捉します。
 
@@ -283,13 +279,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.45-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.47-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 次に `$prof\package.json` を 2 か所修正します。`dependencies` に追加：
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.45-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.47-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` の配列末尾に `"dsh-purge"` を追加します。
