@@ -4,9 +4,34 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.46-dsh022
+
+rc.5 is now the primary target, in the docs and in the metadata. No new patches: the table stays at **120**.
+
+**Metadata** — `dshTarget` moves to `0.2.2-rc.5` and `dshTargets` gains it (rc.1 / rc.2 / rc.3 stay). `selfcheck`'s `loader.versionMatch` reads `dshTargets`, so on rc.5 it went from
+`WARN app=0.2.2-rc.5 targets=0.2.2-rc.1/rc.2/rc.3` to `PASS`. No anchor changed — only the list of hosts claimed as verified.
+
+**Compatibility section rebuilt in all three READMEs** (zh-CN / en / ja), measured on a real rc.5 host instead of transcribed:
+
+| | before | measured on rc.5 |
+| --- | --- | --- |
+| panel | 101/102 | **111/112** |
+| applied | 101 | **111** |
+| na | 6 | 6 |
+| semantic layers | 38 ok | **43 layers: 42 ok / 1 na** |
+| unit tests | 197/197 | **212/212** |
+
+The old `101/102` was produced **without `DSH_SURFACE=desktop`**. Ten patches (`desktop-shell` ×6, three `pi-ai` adapters, `client-connection`) only carry anchors on the desktop surface, so they were counted as `na` — numerator and denominator both ten short. The README now spells that out, because anyone calling `patchStatus()` from a shell hits the same trap.
+
+The 6 `na` entries are itemised: four hooks patches (`#30 #31 #64 #65`, upstream stopped shipping the packages) and `#76` / `#28` (agent presets not deployed on the measured machine). The one patch missing from the panel is `#71`, the same missing liangshen preset — install it and the panel reads 112/112, install both presets and it reads 114/114 (the denominator grows with the numerator).
+
+**AGENTS.md numbers corrected** — "118 patches" → 120, per-layer 27/49/9 → 29/64/24, "38 layers" → 43, and `gatherState()`'s denominator rule documented together with the `DSH_SURFACE` requirement.
+
+**Suite**: 212 tests, 212 pass, 0 fail, 0 skipped — both Electron-guarded cases run under plain node.
+
 ## 2.3.45-dsh022
 
-Test hardening and layer coverage. No new patches; the patch table is unchanged at **118**.
+Test hardening and layer coverage. No new patches; the patch table is unchanged at **120**.
 
 **New tests (11)** — `test/unlock-config.test.js` pins the install-time config block:
 - every one of the 12 plugin ids is present, in order (a missing id means one gate stays shut, and the panel shows nothing)
@@ -40,7 +65,7 @@ https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-too
 
 ## 2.3.44-dsh022
 
-33 new patches (#96–#127) and 12 profile config entries, closing most of the gaps a full-surface audit found in the 88-patch baseline.
+32 new patches (#96–#127) and 12 profile config entries, closing most of the gaps a full-surface audit found in the 88-patch baseline.
 
 **Telemetry and exfiltration**
 - `product-analytics` disabled; `desktop-product-telemetry` disabled; `plugin-package-inventory-deepseek` disabled; `session-telemetry` set to `DISABLED`.

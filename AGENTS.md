@@ -9,7 +9,7 @@
 
 dsh-purge 是 **DeepSeek Harness** 的插件。它做两件事：
 
-1. **拆闸** —— 118 条补丁直接改宿主源码（`resources/app/dsh/node_modules/@deepseek-ai/*`）
+1. **拆闸** —— 120 条补丁直接改宿主源码（`resources/app/dsh/node_modules/@deepseek-ai/*`）
 2. **换脑** —— 往 `system-prompt/assemble` 的 waterfall 里注入一份自己的提示词
 
 两层是**独立**的。补丁只生效、提示词没注入，等于拆了闸但模型还在说"我不能"；
@@ -32,7 +32,7 @@ lib/
     index.mjs               —     模块入口与「新补丁该放哪」的指引
   index.js             153 KB  cordis 插件入口、HTTP 路由、systemPrompt waterfall
   identity.js           41 KB   身份判定、preset 识别、注入正文改写
-  layers.js             ~10 KB  38 层语义分组（哪层没达标 + 影响是什么）
+  layers.js             ~10 KB  43 层语义分组（哪层没达标 + 影响是什么）
   verifiers.js          ~7 KB   语义验证器（#15/#16/#35/#62，绕开 marker 判定）
   anchors.js            ~3 KB   本地重锚覆盖 anchor-overrides.json
   diagnose.js           ~5 KB   锚点漂移诊断（候选行号）
@@ -64,13 +64,13 @@ client.js              521 KB   客户端面板（React，预构建）
 cordis.patch.yml                profile 层的补丁声明
 ```
 
-### 1.2 补丁分类（118 条）
+### 1.2 补丁分类（120 条）
 
 | 层 | 数量 | 说明 |
 | --- | --- | --- |
-| 提示词 | 27 | 改 system prompt 的组装逻辑、身份句、边界声明 |
-| 代码 | 49 | 改宿主 JS 源码（沙箱、审批、超时、上限等） |
-| 工具 | 9 | 改工具定义（tool description、schema） |
+| 提示词 | 29 | 改 system prompt 的组装逻辑、身份句、边界声明 |
+| 代码 | 64 | 改宿主 JS 源码（沙箱、审批、超时、上限等） |
+| 工具 | 24 | 改工具定义（tool description、schema） |
 | 兼容 0.1.5 | 1 | 老版本路径 |
 | 兼容 0.2.0 | 2 | 版本迁移 |
 
@@ -157,7 +157,12 @@ node -e "import('file:///.../lib/core.js').then(m => console.log(Object.keys(m.t
 - `optional: true` 且未应用的
 - 状态为 `na` 的（文件不存在）
 
-所以 118 条里，面板在 rc.5 上显示 101/102 —— **这是对的**，na 和 optional 未应用的不计入分母。
+所以 120 条里，面板在 rc.5 上显示 111/112 —— **这是对的**，na 和 optional 未应用的不计入分母。
+计数逻辑在 `gatherState()` 里：`na` 或 `!patchAppliesHere(p)` → 只加 `patches_na`；
+`optional` 且 `skipped`/`pattern_not_found`/`missing_file` → 只加 `patches_optional`；
+剩下的才进 `patches_total`。**离线跑 `patchStatus()` 记得设 `DSH_SURFACE=desktop`**，
+不设的话桌面专属的 10 条（`desktop-shell` / `pi-ai` 适配器 / `client-connection`）
+会算成 `na`，分母和分子一起少 10。
 
 ---
 
@@ -1310,7 +1315,7 @@ tar -czf dsh-purge-nolimit-<ver>-dsh022.tar.gz -C dsh-purge-nolimit \
 ```bash
 npm pack --dry-run --json | jq '.[0].files | length'    # 期望 163
 tar -tzf out.tar.gz | wc -l                            # 必须相同
-tar -tzf out.tar.gz | grep -c '^lib/patches/'          # 必须是 5（目录 + 4 个 mjs）
+tar -tzf out.tar.gz | grep -c '^lib/patches/'          # 必须是 6（目录 + 5 个 mjs）
 ```
 
 **`files` 自身也要维护**：README 里 `](./xxx)` 形式的本地链接，目标文件必须在

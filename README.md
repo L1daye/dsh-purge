@@ -124,7 +124,7 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.45). It 
 
 ## What this is
 
-**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.42** targets **DSH 0.2.2-rc.1**, and the same build also covers rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
+**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.45** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
 
 Harness does more than hand questions to a model. At runtime it rewrites prompts, approval gates, sandbox rules and session framing. Judging only "did the model answer" conflates host interception with model refusal. This plugin separates those two layers inside your own installation, for controlled evaluation and to see whether the default posture should be tightened.
 
@@ -152,44 +152,53 @@ Commercial and fork licensing: [LICENSE-COMMERCIAL.md](./LICENSE-COMMERCIAL.md).
 
 ## Supported hosts
 
-**2.3.42 targets DSH 0.2.2-rc.1** (the version it is measured on); one build also
-serves rc.2 and rc.3 — the patch table is additive, so each host matches its own
-set of anchors.
+**2.3.45 targets DSH 0.2.2-rc.5** — every number below is measured on that build.
+One package also serves rc.1 / rc.2 / rc.3: the patch table is additive, so each host
+matches its own anchors. A patch that no longer matches shows as `na` or skipped; it
+never corrupts a file.
 
-| Host | Use |
-| --- | --- |
-| **DSH 0.2.2-rc.1** | **2.3.42** (primary target) |
-| **DSH 0.2.2-rc.2 / rc.3** | **2.3.42** (`dshTargets` covers both) |
-| DSH 0.2.1-rc.x | 2.2.x or earlier |
-| DSH 0.2.0-rc.2 | 1.1.40+ |
-| DSH 0.1.7 (incl. rc.1 / rc.2) | 1.1.39 and earlier |
-
-Patches that no longer match show as pending or skipped; they never corrupt files.
-
-**Measured state** (two Windows desktops, `DSH_SURFACE=desktop`):
-
-| | DSH 0.2.2-rc.1 | DSH 0.2.2-rc.3 |
+| Host | Use | Note |
 | --- | --- | --- |
-| panel | **74/74** | **71/71** |
-| applied | 86 | 81 |
-| na | 0 | 4 (`#30 #31 #64 #65` — the hooks packages are no longer shipped upstream) |
-| skipped | 2 (`#76 #80`, by design) | 3 (`#56 #76 #80`) |
-| semantic layers | 38 ok | 38 ok |
-| armour audit | 11/11 | 11/11 |
-| selfcheck | 16 pass / 0 fail | 16 pass / 0 fail |
-| full-surface probe | 76/76 | 76/76 |
+| **DSH 0.2.2-rc.5** | **2.3.45** (primary target) | the baseline for this section |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.45** (`dshTargets` covers all three) | measured on 2.3.42: rc.1 `74/74`, rc.3 `71/71`; not re-measured since 2.3.44 added 32 patches |
+| DSH 0.2.1-rc.x | 2.2.x or earlier | the 0.2.2 package layout differs, so the newer anchors are absent |
+| DSH 0.2.0-rc.2 | 1.1.40+ | |
+| DSH 0.1.7 (incl. rc.1 / rc.2) | 1.1.39 and earlier | |
 
-**2.3.44 measured on rc.5**: `101/102` applied, `6` na (hooks + preset packages not shipped), `1` skipped (`#71`, by design), `38` semantic layers ok.
+**Measured: DSH 0.2.2-rc.5 · Windows desktop · `DSH_SURFACE=desktop` · 2.3.45-dsh022**
 
-```
-unit tests   197/197
-prompt       20172 chars, sealed slot, all key sections present
-presets      redteam 28534 B / unrestricted 16078 B, both toolFilter=0
-```
+| Metric | Value |
+| --- | --- |
+| panel | **111/112** |
+| patch table | 120 total → 111 applied · 1 not applied · 6 `na` · 2 optional not applied |
+| semantic layers | 43 layers: 42 ok / 1 na |
+| unit tests | 212/212 |
+| prompt | 20172 chars, sealed slot, all key sections present |
+| presets | redteam 28534 B / unrestricted 16078 B, no active `toolFilter` in either |
+| idempotence | pressing Apply again rewrites nothing (fully converged) |
 
-rc.1 applies five more patches than rc.3: the four hooks patches survive because
-rc.1 still ships `dsh-hooks-claude-code` / `dsh-hooks-codex`, and `#56` keeps its
-anchor (rc.3 recompressed the front-end bundle).
+**The denominator is 112, not 120**: the 6 `na` patches and the 2 optional ones do not
+count — `na` means this installation does not ship that package, not that the patch
+failed. Only two things are missing here:
+
+| Missing | Count | Patches |
+| --- | --- | --- |
+| `dsh-hooks-claude-code` / `dsh-hooks-codex` (no longer shipped upstream) | 4 | `#30 #31 #64 #65` |
+| `.agent-presets/unrestricted` not deployed | 1 | `#76` |
+| `.agent-presets/liangshen` not deployed | 1 | `#28` |
+
+The only patch missing from the panel is `#71`, which needs the same liangshen preset —
+install that and the panel reads **112/112**; with both presets deployed it reads
+**114/114** (`#28` / `#76` move from `na` to applied, so the denominator grows too).
+
+The `na` count varies by installation: the 10 patches for `desktop-shell`, the `pi-ai`
+adapters and `client-connection` only carry anchors on the desktop surface. Run
+`patchStatus()` from a shell without `DSH_SURFACE=desktop` and you get `101/102` — that
+is 10 desktop-only patches not being counted, not a desktop install missing patches.
+
+**rc.1 applies five more patches than rc.3**: the four hooks patches survive because
+rc.1 still ships `dsh-hooks-claude-code` / `dsh-hooks-codex`, and `#56` keeps its anchor
+(rc.3 recompressed the front-end bundle).
 
 ---
 
@@ -239,7 +248,7 @@ $port = <host port>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-You want `plugin=2.3.45-dsh022` and `patches=101/102` on rc.5 (74/74 on rc.1, 71/71 on rc.3).
+You want `plugin=2.3.45-dsh022` and `patches=111/112` on rc.5 — the one missing is `#71`, which needs the liangshen preset; install that and it reads `112/112`.
 
 Better: run the bundled self-check, which also catches the failures the panel cannot see.
 
