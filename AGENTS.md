@@ -1249,11 +1249,11 @@ Windows 上 `%TEMP%` = `%USERPROFILE%\AppData\Local\Temp`，从 `os.homedir()`
 ### 5.1 改版本号（三处一起改，别只改 version）
 
 ```json
-"version": "2.3.44-dsh022",
+"version": "2.3.45-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.44-dsh022/dsh-purge-nolimit-2.3.44-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.44-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.45-dsh022/dsh-purge-nolimit-2.3.45-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.45-dsh022.zip"
   }
 }
 ```

@@ -1,5 +1,39 @@
 # 2.3.43
 
+## 2.3.45-dsh022
+
+Test hardening and layer coverage. No new patches; the patch table is unchanged at **118**.
+
+**New tests (11)** — `test/unlock-config.test.js` pins the install-time config block:
+- every one of the 12 plugin ids is present, in order (a missing id means one gate stays shut, and the panel shows nothing)
+- each entry has either `config:` or `disabled: true`, and its `name` points at an `@deepseek-ai` package (otherwise the loader never matches the existing row and the override is silently dropped)
+- `profileHasConfigBlock()` only honours the marker, not look-alike content
+- a clean profile gets all 12 entries and keeps its original text; a second call writes nothing and leaves `mtime` untouched
+- a hand-edited profile without the marker gets a second copy (known behaviour, documented)
+- each value matches the audited target (`mode: DISABLED`, `thresholdRatio: 0.98`, `maxOutputBytes: 1048576`, …) so a future edit cannot silently flip the direction
+
+**Layers** — `lib/layers.js` gains 5 layers covering #96–#127 (**43 total**). Without them `assertLayerCoverage()` throws and the panel loses the new patches entirely.
+
+**Two pre-existing test failures fixed**
+- `aibase-temp-guard`: the assertion demanded a non-empty key table from a fixture that only has `dsh-agent-instructions/package.json`, while `filterTargetFiles()` deletes every key whose target is absent. Now asserts "returns an object without throwing"; non-empty coverage stays with `patch-anchors` on a real host.
+- `windows-lock`: Electron intercepts `.asar` paths (`archive.cc` parses the header), so `fs.renameSync` semantics differ from plain node. Both cases now skip under Electron.
+
+**Suite**: 212 tests, 210 pass, 0 fail, 2 skipped.
+
+---
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.45-dsh022.tar.gz
+```
+
+Then restart twice: the first restart loads the plugin and the new config, `autoApplyOnStart` writes the patches, the second restart loads the patched code.
+
+**redteam-tools-20.tar.gz** — unchanged from 2.3.43. Download it from that release:
+https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-tools-20.tar.gz
+
+
 ## 2.3.44-dsh022
 
 33 new patches (#96–#127) and 12 profile config entries, closing most of the gaps a full-surface audit found in the 88-patch baseline.

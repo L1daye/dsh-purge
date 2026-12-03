@@ -16,6 +16,9 @@ import { spawn } from "node:child_process";
 
 const TMP = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "purge-lock-")));
 const isWindows = process.platform === "win32";
+// Electron 运行时把 .asar 路径当归档处理（archive.cc 会去解析头部），
+// rename 语义与系统 node 不同：本文件里的两个用例只在纯 node 下有意义。
+const isElectron = Boolean(process.versions.electron);
 
 /** 用不含 FILE_SHARE_DELETE 的共享模式持有文件；resolve 时锁已生效 */
 function holdExclusive(file) {
@@ -61,7 +64,7 @@ function tryRename(from, to) {
   }
 }
 
-test("独占句柄下改名被拒绝，释放后成功", { skip: !isWindows }, async () => {
+test("独占句柄下改名被拒绝，释放后成功", { skip: !isWindows || isElectron }, async () => {
   const dir = path.join(TMP, "hold");
   fs.mkdirSync(dir, { recursive: true });
   const source = path.join(dir, "app.asar");
@@ -88,7 +91,7 @@ test("独占句柄下改名被拒绝，释放后成功", { skip: !isWindows }, a
   assert.equal(fs.readFileSync(target, "utf8"), "ARCHIVE-BYTES");
 });
 
-test("轮询重试：占用期间连续失败，释放后第一次成功", { skip: !isWindows }, async () => {
+test("轮询重试：占用期间连续失败，释放后第一次成功", { skip: !isWindows || isElectron }, async () => {
   const dir = path.join(TMP, "poll");
   fs.mkdirSync(dir, { recursive: true });
   const source = path.join(dir, "app.asar");
