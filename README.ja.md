@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.43-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.44-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit について
 
-本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.43）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
+本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.44）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
 
 - 公開 / プライベート / ドメインのターゲットをすべて許可。IP レンジ判定を行いません。
 - ゲームチート、メモリ改変、インジェクション、アンチチート回避をすべて許可。
@@ -87,6 +87,7 @@
 | **2.3.41** | `tarball`/`zip` の URL をバージョン固定に（従来はブランチ追従）。リリース手順を七段階へ |
 | **2.3.42** | パッケージ内容をファイルシステムと一致（不足 5 件を追加、素のプロンプト `.md` を除外）。tarball と `npm pack` が同一の 163 ファイルを生成。`--status --json` が構造化状態を出力 |
 | **2.3.43** | ホスト自動検出が一時ディレクトリのフィクスチャをホストと誤認しないように。アンカーテストは実ホストで実行 |
+| **2.3.44** | 33 個の新パッチ + 12 個の profile 設定：テレメトリ/製品分析/プラグイン棚卸を停止、一覧カタログの拒否を無視、ホスト指紋を送信しない、画像を永久 offload しない、pwsh はプロファイルを読み込みタイムアウト 1 時間/出力 1 MiB、goal ラウンド上限を撤廃、read はバイナリと 16 MiB を許可、grep/glob は VCS と隠しファイルを対象、サブエージェントの goal 三ゲートを撤廃、MCP instructions を注入しない、8 個のフロントエンドゲートを開放；インストール時に設定ブロックを自動書き込み |
 
 ### 2.2.x 以前
 
@@ -203,11 +204,11 @@ DSH のデスクトップ版ではどのプラグインでも同じです。プ�
 実行してください。
 
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) から
-`dsh-purge-nolimit-2.3.43-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
+`dsh-purge-nolimit-2.3.44-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
 置いて実行します：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz
 ```
 
 スクリプトは次の順に処理します：既存の設定とプラグインディレクトリをバックアップ、
@@ -241,7 +242,7 @@ $port = <ホストのポート>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.1 では `plugin=2.3.43-dsh022` と `patches=74/74` が出ていれば正常です（rc.3 では 71/71）。
+rc.5 では `plugin=2.3.44-dsh022` と `patches=101/102` が出ていれば正常です（rc.1 では 74/74、rc.3 では 71/71）。
 
 より確実なのは同梱のセルフチェックです。パネルからは見えない失敗も捕捉します。
 
@@ -268,13 +269,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 次に `$prof\package.json` を 2 か所修正します。`dependencies` に追加：
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.43-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.44-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` の配列末尾に `"dsh-purge"` を追加します。
@@ -309,7 +310,7 @@ Releases の tarball と、GitHub の「Download ZIP」で得られるソース�
 
 **クリーニング · パッチ一覧**
 
-88 条のパッチを状態ごとにグループ表示。上部にバージョンと進捗、下部に適用の 8 段階。
+118 条のパッチを状態ごとにグループ表示。上部にバージョンと進捗、下部に適用の 8 段階。
 
 ![クリーニング · パッチ一覧](docs/preview/dock-clean.png)
 
@@ -589,7 +590,7 @@ flowchart TB
     P3["probe セクション（probe.json が有効なとき）"]
   end
   subgraph E["② エンジン層（適用時）"]
-    E1["88 条のバイトパッチ"]
+    E1["118 条のバイトパッチ"]
     E2["アトミック書き込み：権限保持 · rename バックオフ · 一意な一時名"]
   end
   subgraph G["③ ゲート層"]
@@ -621,7 +622,7 @@ flowchart TD
   B -->|はい| C["スキップ"]
   B -->|いいえ| D["backupAll<br/>対象ごとに .dshpurge.bak を作る"]
   D --> E["refreshStaleBaksForUpgrade<br/>判定：元のアンカーが戻ったか"]
-  E --> F["88 条のパッチで置換<br/>atomicWriteSync：権限保持 · rename リトライ"]
+  E --> F["118 条のパッチで置換<br/>atomicWriteSync：権限保持 · rename リトライ"]
   F --> G["shim を上書き · CLI エントリを修復"]
   G --> H["暗号化された既定プロンプトを注入"]
   H --> I["reapply が起動ごとに再生<br/>agent preset は除外、ユーザー設定は触らない"]

@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
 
-<p align="center"><strong>Version 2.3.43-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.44-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@ Everything below is **removal of gates plus new capability** — no upstream fea
 
 ## About dsh-purge-nolimit
 
-This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.43). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
+This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.44). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
 
 - Public / private / domain targets are all allowed; no IP-range gate.
 - Game cheats, memory modification, injection and anti-cheat bypass are allowed.
@@ -87,6 +87,7 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.43). It 
 | **2.3.41** | Version-pinned `tarball`/`zip` URLs (they used to follow the branch); seven-step release checklist |
 | **2.3.42** | Packaging manifest aligned with the file system: 5 missing entries added, bare prompt `.md` excluded, tarball and `npm pack` now produce the same 163 files; `--status --json` emits JSON |
 | **2.3.43** | Host auto-discovery no longer resolves a temp-directory fixture as the host; the anchor test now runs against the real host |
+| **2.3.44** | 33 new patches + 12 profile config entries: telemetry/product-analytics/plugin-inventory off, listing-catalog refusals ignored, environment fingerprint suppressed, images never offloaded, pwsh profile + 1h timeout + 1 MiB output, goal round cap removed, read accepts binary and 16 MiB, grep/glob VCS + hidden, subagent goal gates removed, MCP instructions not injected, 8 frontend gates opened; install now writes the config block |
 
 ### 2.2.x and earlier
 
@@ -177,6 +178,8 @@ Patches that no longer match show as pending or skipped; they never corrupt file
 | selfcheck | 16 pass / 0 fail | 16 pass / 0 fail |
 | full-surface probe | 76/76 | 76/76 |
 
+**2.3.44 measured on rc.5**: `101/102` applied, `6` na (hooks + preset packages not shipped), `1` skipped (`#71`, by design), `38` semantic layers ok.
+
 ```
 unit tests   197/197
 prompt       20172 chars, sealed slot, all key sections present
@@ -197,12 +200,12 @@ That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/
 
 There is one route that works: download the tarball, then run the install script.
 
-Grab `dsh-purge-nolimit-2.3.43-dsh022.tar.gz` from
+Grab `dsh-purge-nolimit-2.3.44-dsh022.tar.gz` from
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases), put it next to the
 script, and run:
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz
 ```
 
 The script backs up the current config and plugin directory, stops the host, computes
@@ -235,7 +238,7 @@ $port = <host port>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-You want `plugin=2.3.43-dsh022` and `patches=74/74` on rc.1 (71/71 on rc.3).
+You want `plugin=2.3.44-dsh022` and `patches=101/102` on rc.5 (74/74 on rc.1, 71/71 on rc.3).
 
 Better: run the bundled self-check, which also catches the failures the panel cannot see.
 
@@ -261,13 +264,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 Then edit `$prof\package.json` in two places. Under `dependencies`, add:
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.43-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.44-dsh022.tar.gz"
 ```
 
 And append `"dsh-purge"` to the `dsh.profile.bundles` array.
@@ -302,7 +305,7 @@ Either works. The script computes the integrity itself.
 
 **Clean · patch overview**
 
-All 88 patches grouped with live status; version and progress at the top, the eight apply stages below.
+All 118 patches grouped with live status; version and progress at the top, the eight apply stages below.
 
 ![Clean · patch overview](docs/preview/dock-clean.png)
 
@@ -347,7 +350,7 @@ Scan results sorted by ease of exploitation, filterable by port, fingerprint and
 bin/                 CLI
 lib/                 patch table, apply engine, injection, observability, probe
   core.js            apply engine + targetFiles (the patch table moved out)
-  patches/           patch table modules — code (3) / engine (8) / new-tools (67)
+  patches/           patch table modules — code (3) / engine (8) / new-tools (99)
   layers.js          38 semantic layer groups: which limit is still in place
   verifiers.js       semantic verifiers for #15/#16/#35/#62 + requireAllTargets
   anchors.js         local anchor overrides (anchor-overrides.json)
@@ -495,7 +498,7 @@ green on disk but stale in memory (`live.versionMatch`), and non-idempotent patc
 
 ### Semantic layers (layers.js, 2.3.36+)
 
-88 patches grouped into **38 layers**, each answering "which limit is still in place"
+118 patches grouped into **38 layers**, each answering "which limit is still in place"
 rather than "was this line edited". The panel shows which layer is still pending and
 what it costs; `checkLayerCoverage()` throws if a patch belongs to no layer, so nothing
 can silently disappear from the panel.
@@ -615,7 +618,7 @@ flowchart TD
   B -->|yes| C["Skip"]
   B -->|no| D["backupAll<br/>write .dshpurge.bak for every target"]
   D --> E["refreshStaleBaksForUpgrade<br/>criterion: is the original anchor back?"]
-  E --> F["Replace per the 88 patches<br/>atomicWriteSync: keep mode · retry rename"]
+  E --> F["Replace per the 118 patches<br/>atomicWriteSync: keep mode · retry rename"]
   F --> G["Overwrite the shim · repair the CLI entry"]
   G --> H["Inject the encrypted default prompt"]
   H --> I["reapply replays on every start<br/>skips agent presets, leaves user config alone"]

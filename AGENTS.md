@@ -9,7 +9,7 @@
 
 dsh-purge 是 **DeepSeek Harness** 的插件。它做两件事：
 
-1. **拆闸** —— 88 条补丁直接改宿主源码（`resources/app/dsh/node_modules/@deepseek-ai/*`）
+1. **拆闸** —— 118 条补丁直接改宿主源码（`resources/app/dsh/node_modules/@deepseek-ai/*`）
 2. **换脑** —— 往 `system-prompt/assemble` 的 waterfall 里注入一份自己的提示词
 
 两层是**独立**的。补丁只生效、提示词没注入，等于拆了闸但模型还在说"我不能"；
@@ -27,7 +27,7 @@ lib/
   patches/             补丁表模块（2.3.36 拆分，ALL_PATCHES 逐字节等价比对通过）
     code.mjs                3 条   agent-loop / 消息流
     engine.mjs              8 条   沙箱 / 审批 / 文件系统
-    new-tools.mjs          67 条   工具描述与 schema（最大的一块）
+    new-tools.mjs          99 条   工具描述与 schema（最大的一块）
     shared.mjs              —     new-tools 与 core 共用的两个字符串常量
     index.mjs               —     模块入口与「新补丁该放哪」的指引
   index.js             153 KB  cordis 插件入口、HTTP 路由、systemPrompt waterfall
@@ -64,7 +64,7 @@ client.js              521 KB   客户端面板（React，预构建）
 cordis.patch.yml                profile 层的补丁声明
 ```
 
-### 1.2 补丁分类（88 条）
+### 1.2 补丁分类（118 条）
 
 | 层 | 数量 | 说明 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ node -e "import('file:///.../lib/core.js').then(m => console.log(Object.keys(m.t
 - `optional: true` 且未应用的
 - 状态为 `na` 的（文件不存在）
 
-所以 88 条里，面板可能显示 74/74 —— **这是对的**，不是漏了 14 条。
+所以 118 条里，面板在 rc.5 上显示 101/102 —— **这是对的**，na 和 optional 未应用的不计入分母。
 
 ---
 
@@ -1249,11 +1249,11 @@ Windows 上 `%TEMP%` = `%USERPROFILE%\AppData\Local\Temp`，从 `os.homedir()`
 ### 5.1 改版本号（三处一起改，别只改 version）
 
 ```json
-"version": "2.3.43-dsh022",
+"version": "2.3.44-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.43-dsh022/dsh-purge-nolimit-2.3.43-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.43-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.44-dsh022/dsh-purge-nolimit-2.3.44-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.44-dsh022.zip"
   }
 }
 ```

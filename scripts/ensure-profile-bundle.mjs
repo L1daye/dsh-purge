@@ -13,6 +13,7 @@ import {
   PURGE_NAME as NAME,
   ensureProfileBodyInsert,
   ensureProfileBundles,
+  ensureProfileConfigBlock,
   ensurePnpmAllowBuild,
   profileHasPurgeBodyInsert,
 } from "../lib/profile-insert.js";
@@ -74,6 +75,10 @@ function main() {
 
   try {
     ensureProfileInsert(profileDir);
+    const cfg = ensureProfileConfigBlock(profileDir);
+    process.stdout.write(cfg.wrote
+      ? `dsh-purge: wrote unlock config block (${cfg.path})\n`
+      : `dsh-purge: unlock config already in ${cfg.path}\n`);
     const pnpm = ensurePnpmAllowBuild(profileDir);
     if (pnpm.wrote) process.stdout.write(`dsh-purge: allowed pnpm build for ${NAME}\n`);
   } catch (e) {
