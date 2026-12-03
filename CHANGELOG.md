@@ -4,6 +4,16 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.49-dsh022
+
+One installer bug and one guard rail. No patch changes: the table stays at 120.
+
+**The installer left a stale version behind in `.modules.yaml`.** Step 7 rewrote `pnpm-lock.yaml` and `node_modules/.pnpm/lock.yaml` properly, but for `.modules.yaml` it only ensured a few fields existed and wrote the file back unchanged. That file's map keys embed the tarball name (`dsh-purge@file:../../packages/<name>`, `dsh-purge@https://.../download/v<ver>/<name>`), so installing 2.3.47 over 2.3.46 left `2.3.43` in two keys: the panel read fine while `pnpm list` reported another version. Step 7 now rewrites the tarball name and the `download/v<ver>/` segment in every key before parsing the JSON.
+
+**`selfcheck` gains `lock.versionMatch`** — it compares the installed version against every `dsh-purge-nolimit-<ver>.tar.gz` reference in the three lockfiles and WARNs on drift, so this class of mismatch cannot sit unnoticed again.
+
+Nothing else changed.
+
 ## 2.3.48-dsh022
 
 Documentation only. The compatibility section of all three READMEs is rewritten as user documentation instead of an internal audit trail.

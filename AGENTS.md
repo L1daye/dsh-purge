@@ -201,6 +201,7 @@ node scripts/selfcheck.mjs --http-port 58330
 | `prompt.slot` | 槽有没有重新 seal、关键段落齐不齐 |
 | `live.status` / `live.audit` | 带 `--http` 时查运行中宿主的真数字 |
 | `live.versionMatch` | 磁盘上的插件版本 ≠ 进程里加载的版本 → 装完没重启（陷阱 25） |
+| `lock.versionMatch` | 三个锁文件里的 tarball 名 ≠ 已装版本 → 换版本时 key 没换（陷阱 27） |
 
 **部署完先跑这个，再看下面几层。** 它挡的是「补丁报告全绿但没生效」——那是面板看不出来的。
 
@@ -1255,6 +1256,35 @@ Windows 上 `%TEMP%` = `%USERPROFILE%\AppData\Local\Temp`，从 `os.homedir()`
 临时目录、缓存目录、测试目录——它们天然会包含结构正确的残骸。
 测试夹具尤其危险：它就是为了长得像而造的。
 
+### 陷阱 27：`.modules.yaml` 的 key 里嵌着 tarball 名 → 换版本留下旧号
+
+**症状**：`/dsh-purge/status` 报 2.3.47，面板全绿；但 `pnpm list` / 插件管理器显示 2.3.43。
+
+**原因**：`.modules.yaml`（pnpm 9 里其实是 JSON）的 map key 形如
+
+```
+"dsh-purge@file:../../packages/dsh-purge-nolimit-2.3.43-dsh022.tar.gz": ["node_modules\\dsh-purge"]
+"dsh-purge@https://github.com/.../download/v2.3.43-dsh022/dsh-purge-nolimit-2.3.43-dsh022.tar.gz": true
+```
+
+**版本号在 key 里，不在 value 里。** `install-standalone.ps1` 的第 7 步原来只补几个缺失字段就把文件写回去，
+于是每装一次新版本，旧 key 原样留着 —— 2.3.47 覆盖 2.3.46 之后实测残留两处 `2.3.43`。
+
+**修法**（2.3.49）：解析前先对**文本**做两处替换，再 `ConvertFrom-Json`：
+
+```powershell
+$leaf = Split-Path $tarballPath -Leaf
+$cur = [regex]::Replace($cur, 'dsh-purge-nolimit-[0-9][0-9A-Za-z.\-]*?\.tar\.gz', $leaf)
+$cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v' + $verInTarball + '/'))
+```
+
+**防线**：`selfcheck` 的 `lock.versionMatch` 把三个锁文件里所有 `dsh-purge-nolimit-<ver>.tar.gz`
+与已装版本逐个比，漂移就 WARN。
+
+**教训**：**凡是「key 里嵌版本号」的结构（pnpm 的 `pkg@spec`、缓存目录名、快照目录名），
+换版本时必须改 key，改 value 没用。** 判断「换版成功」也别只看一个文件：`package.json`、
+两份 `lock.yaml`、`.modules.yaml` 四处都要对得上。
+
 ---
 
 ## 5. 发布流程
@@ -1262,11 +1292,11 @@ Windows 上 `%TEMP%` = `%USERPROFILE%\AppData\Local\Temp`，从 `os.homedir()`
 ### 5.1 改版本号（三处一起改，别只改 version）
 
 ```json
-"version": "2.3.45-dsh022",
+"version": "2.3.49-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.45-dsh022/dsh-purge-nolimit-2.3.45-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.45-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.49-dsh022/dsh-purge-nolimit-2.3.49-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.49-dsh022.zip"
   }
 }
 ```

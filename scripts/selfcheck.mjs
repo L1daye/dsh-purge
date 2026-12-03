@@ -79,6 +79,37 @@ async function main() {
   } catch { /* ignore */ }
   rec(pluginVersion ? "PASS" : "FAIL", "plugin.present", pluginVersion || "dsh-purge not found under profiles/*/node_modules");
 
+  // 锁文件版本漂移。
+  // install-standalone 早期版本只补 `.modules.yaml` 的字段、不换 key，
+  // 而 key 里嵌着 tarball 文件名，于是旧版本号一直留在文件里 —— 面板全绿，
+  // `pnpm list` 却报另一个版本。这里把三个锁文件里的 tarball 名逐个对一遍。
+  try {
+    for (const name of readdirSync(pluginDir)) {
+      const prof = path.join(pluginDir, name);
+      const installed = pkgVersion(path.join(prof, "node_modules", "dsh-purge"));
+      if (!installed) continue;
+      const stale = new Map(); // 旧版本号 -> 出现在哪些文件
+      for (const rel of ["pnpm-lock.yaml", "node_modules/.pnpm/lock.yaml", "node_modules/.modules.yaml"]) {
+        const fp = path.join(prof, rel);
+        if (!existsSync(fp)) continue;
+        let text = "";
+        try { text = readFileSync(fp, "utf8"); } catch { continue; }
+        for (const m of text.matchAll(/dsh-purge-nolimit-([0-9][0-9A-Za-z.\-]*?)\.tar\.gz/g)) {
+          if (m[1] === installed) continue;
+          if (!stale.has(m[1])) stale.set(m[1], new Set());
+          stale.get(m[1]).add(rel);
+        }
+      }
+      if (stale.size) {
+        const detail = [...stale].map(([v, files]) => `${v} in ${[...files].join(" + ")}`).join("; ");
+        rec("WARN", "lock.versionMatch", `${name}: installed ${installed}, lockfiles say ${detail}`,
+          "锁文件里的 tarball 名没跟着换版本；重跑 install-standalone.ps1，或手工把版本号统一");
+      } else {
+        rec("PASS", "lock.versionMatch", `${name}: ${installed}`);
+      }
+    }
+  } catch { /* profile 目录读不到就算了，plugin.present 已经报过 */ }
+
   const selfPkg = readJson(path.join(HERE, "..", "package.json"));
   rec("INFO", "plugin.self", `${selfPkg?.version ?? "?"} dshTarget=${selfPkg?.dshTarget ?? "?"}` + (Array.isArray(selfPkg?.dshTargets) && selfPkg.dshTargets.length > 1 ? ` (also: ${selfPkg.dshTargets.filter((v) => v !== selfPkg.dshTarget).join("/")})` : ""));
 

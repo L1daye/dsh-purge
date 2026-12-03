@@ -403,9 +403,19 @@ foreach ($lf in $lockFiles) {
     }
     else {
         # .modules.yaml is actually JSON in pnpm 9
+        #
+        # 它的 key 里带着 tarball 文件名（`file:../../packages/<name>` 与
+        # `https://.../releases/download/v<ver>/<name>` 两种历史形态）。只补字段、
+        # 不换 key，旧版本号会一直留在文件里 —— 2.3.46 装到 2.3.47 时实测过。
+        $cur = if (Test-Path $p) { Read-Text $p } else { '' }
+        if ($cur) {
+            $leaf = Split-Path $tarballPath -Leaf
+            $cur = [regex]::Replace($cur, 'dsh-purge-nolimit-[0-9][0-9A-Za-z.\-]*?\.tar\.gz', $leaf)
+            $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v' + $verInTarball + '/'))
+        }
         $obj = $null
-        if (Test-Path $p) {
-            try { $obj = Read-Text $p | ConvertFrom-Json } catch { $obj = $null }
+        if ($cur) {
+            try { $obj = $cur | ConvertFrom-Json } catch { $obj = $null }
         }
         if ($null -eq $obj) { $obj = [pscustomobject]@{} }
 
