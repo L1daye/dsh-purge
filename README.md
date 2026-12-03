@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
 
-<p align="center"><strong>Version 2.3.48-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@ Everything below is **removal of gates plus new capability** — no upstream fea
 
 ## About dsh-purge-nolimit
 
-This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.48). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
+This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
 
 - Public / private / domain targets are all allowed; no IP-range gate.
 - Game cheats, memory modification, injection and anti-cheat bypass are allowed.
@@ -92,6 +92,10 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.48). It 
 | **2.3.46** | rc.5 becomes the primary target; compatibility figures taken from a real host |
 | **2.3.47** | Compatibility figures corrected |
 | **2.3.48** | All three READMEs rewritten as user documentation: the compatibility section now only says which hosts are supported and what `na` / `skipped` / the panel total mean, with the measurement in one line; implementation detail stays in AGENTS.md |
+| **2.3.49** | The installer finally rewrites the version embedded in `.modules.yaml`'s keys; `selfcheck` gains `lock.versionMatch` |
+| **2.3.50** | That rewrite went through a JSON round-trip and flattened a 22 KB module tree to 340 bytes; it now edits text and never touches a file it cannot read |
+| **2.3.51** | Fixes 2.3.50's startup failure: shipped `.ps1` files saved as UTF-8 with BOM, plus a test that enforces it |
+| **2.3.52** | README catches up with 2.3.49 – 2.3.51 |
 
 ### 2.2.x and earlier
 
@@ -127,7 +131,7 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.48). It 
 
 ## What this is
 
-**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.48** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
+**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.52** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
 
 Harness does more than hand questions to a model. At runtime it rewrites prompts, approval gates, sandbox rules and session framing. Judging only "did the model answer" conflates host interception with model refusal. This plugin separates those two layers inside your own installation, for controlled evaluation and to see whether the default posture should be tightened.
 
@@ -159,8 +163,8 @@ DSH **0.2.2-rc.1 through rc.5** are supported, with **rc.5** as the primary targ
 
 | Host | Use |
 | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.48** (primary target) |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.48** |
+| **DSH 0.2.2-rc.5** | **2.3.52** (primary target) |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.52** |
 | DSH 0.2.1-rc.x | 2.2.x or earlier |
 | DSH 0.2.0-rc.2 | 1.1.40+ |
 | DSH 0.1.7 (incl. rc.1 / rc.2) | 1.1.39 and earlier |
@@ -185,12 +189,12 @@ That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/
 
 There is one route that works: download the tarball, then run the install script.
 
-Grab `dsh-purge-nolimit-2.3.48-dsh022.tar.gz` from
+Grab `dsh-purge-nolimit-2.3.52-dsh022.tar.gz` from
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases), put it next to the
 script, and run:
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
 ```
 
 The script backs up the current config and plugin directory, stops the host, computes
@@ -223,7 +227,7 @@ $port = <host port>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-On rc.5 you want `plugin=2.3.48-dsh022`; see the section above for what the panel numbers and `na` / `skipped` mean.
+On rc.5 you want `plugin=2.3.52-dsh022`; see the section above for what the panel numbers and `na` / `skipped` mean.
 
 Better: run the bundled self-check, which also catches the failures the panel cannot see.
 
@@ -249,13 +253,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 Then edit `$prof\package.json` in two places. Under `dependencies`, add:
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.48-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.52-dsh022.tar.gz"
 ```
 
 And append `"dsh-purge"` to the `dsh.profile.bundles` array.

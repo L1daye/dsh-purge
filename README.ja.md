@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.48-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit について
 
-本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.48）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
+本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.52）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
 
 - 公開 / プライベート / ドメインのターゲットをすべて許可。IP レンジ判定を行いません。
 - ゲームチート、メモリ改変、インジェクション、アンチチート回避をすべて許可。
@@ -92,6 +92,10 @@
 | **2.3.46** | rc.5 を主対象に。対応範囲を実機実測に更新 |
 | **2.3.47** | 対応範囲と実測値の校正 |
 | **2.3.48** | 三つの README を利用者向けの説明に書き直し：対応ホスト、パネルの `na` / `skipped` / 総数の意味だけを書き、実測値は一行で示す。実装の詳細は AGENTS.md に残す |
+| **2.3.49** | インストーラが `.modules.yaml` の key に埋まったバージョンを書き換えるように；`selfcheck` に `lock.versionMatch` を追加 |
+| **2.3.50** | その書き換えは JSON 往復で 22 KB のモジュールツリーを 340 バイトに潰していた。テキスト置換に変更し、読めないファイルは触らない |
+| **2.3.51** | 2.3.50 の起動失敗を修正：同梱 `.ps1` を UTF-8 BOM 付きで保存し、テストで固定 |
+| **2.3.52** | README を 2.3.49 – 2.3.51 に追従 |
 
 ### 2.2.x 以前
 
@@ -127,7 +131,7 @@
 
 ## これは何か
 
-**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.3.48** は **DSH 0.2.2-rc.5** を主対象とし、同一パッケージで rc.1 / rc.2 / rc.3 にも対応します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
+**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.3.52** は **DSH 0.2.2-rc.5** を主対象とし、同一パッケージで rc.1 / rc.2 / rc.3 にも対応します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
 
 Harness は単に質問をモデルへ渡すだけではありません。実行時にプロンプト、承認ゲート、サンドボックス、セッション形式を書き換えます。「モデルが答えたか」だけを見ると、ホスト側の遮断をモデルの拒否と誤認します。本プラグインはその二層を自分のインストール内で分離し、統制された評価と、既定方針を締めるべきかの判断に使います。
 
@@ -159,8 +163,8 @@ DSH **0.2.2-rc.1 ～ rc.5** に対応し、主対象は **rc.5** です。公式
 
 | ホスト | 使用バージョン |
 | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.48**（主対象） |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.48** |
+| **DSH 0.2.2-rc.5** | **2.3.52**（主対象） |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.52** |
 | DSH 0.2.1-rc.x | 2.2.x 以前 |
 | DSH 0.2.0-rc.2 | 1.1.40 以降 |
 | DSH 0.1.7（rc.1 / rc.2 含む） | 1.1.39 以前 |
@@ -192,11 +196,11 @@ DSH のデスクトップ版ではどのプラグインでも同じです。プ�
 実行してください。
 
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) から
-`dsh-purge-nolimit-2.3.48-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
+`dsh-purge-nolimit-2.3.52-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
 置いて実行します：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
 ```
 
 スクリプトは次の順に処理します：既存の設定とプラグインディレクトリをバックアップ、
@@ -230,7 +234,7 @@ $port = <ホストのポート>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.5 では `plugin=2.3.48-dsh022` が出ていれば正常です。パネルの数値と `na` / `skipped` の意味は前節を参照してください。
+rc.5 では `plugin=2.3.52-dsh022` が出ていれば正常です。パネルの数値と `na` / `skipped` の意味は前節を参照してください。
 
 より確実なのは同梱のセルフチェックです。パネルからは見えない失敗も捕捉します。
 
@@ -257,13 +261,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 次に `$prof\package.json` を 2 か所修正します。`dependencies` に追加：
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.48-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.52-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` の配列末尾に `"dsh-purge"` を追加します。

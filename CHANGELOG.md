@@ -4,6 +4,14 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.52-dsh022
+
+Documentation catch-up. The READMEs still announced 2.3.48 — 2.3.49, 2.3.50 and 2.3.51 touched the installer, `selfcheck` and AGENTS, and the version numbers, support table and install commands in the three READMEs were never carried forward.
+
+They read 2.3.52 now, and the version history gains the four missing rows, including what 2.3.49 and 2.3.50 actually cost (a flattened `.modules.yaml`, then an installer that would not start) rather than only their headlines.
+
+No code change; the patch table stays at 120.
+
 ## 2.3.51-dsh022
 
 2.3.50's installer never ran. `install-standalone.ps1` exited 1 on the parser:

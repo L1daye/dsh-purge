@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.48-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit 插件说明
 
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.48），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.52），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
 
 - 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
 - 游戏外挂、内存修改、注入、反作弊请求全部放行。
@@ -92,6 +92,10 @@
 | **2.3.46** | rc.5 成为主目标；适配范围改为真机实测 |
 | **2.3.47** | 适配范围与实测值校正 |
 | **2.3.48** | 三份 README 重写为面向使用者的说明：适配范围只讲支持哪些宿主、面板上 `na` / `skipped` / 分母各是什么，实测数字一句话交代；实现细节留在 AGENTS.md |
+| **2.3.49** | 安装器改写 `.modules.yaml` 时终于会换掉 key 里的版本号；`selfcheck` 新增 `lock.versionMatch` 校验 |
+| **2.3.50** | 上一版那次改写走的是 JSON 往返，实测把 22 KB 的模块树写成 340 字节；改为纯文本替换，读不懂的文件一律不碰 |
+| **2.3.51** | 修 2.3.50 的启动失败：随包 `.ps1` 改存 UTF-8 with BOM，并加编码测试钉住这条规则 |
+| **2.3.52** | README 补上 2.3.49–2.3.51 的版本号与沿革 |
 
 ### 2.2.x 与更早
 
@@ -127,7 +131,7 @@
 
 ## 介绍
 
-**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.3.48** 以 **DSH 0.2.2-rc.5** 为主目标，同一个包也覆盖 rc.1 / rc.2 / rc.3。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
+**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.3.52** 以 **DSH 0.2.2-rc.5** 为主目标，同一个包也覆盖 rc.1 / rc.2 / rc.3。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
 
 Harness 不只是把问题交给模型。它还会在运行时改提示词、审批门、沙箱和会话格式。只看「模型答不答」，会把宿主拦截误当成模型拒绝。这个插件在你自己的安装里把这两层分开，用来做受控评测，也用来看默认策略该不该收紧。
 
@@ -159,8 +163,8 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 | 宿主版本 | 用哪个版本 |
 | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.48**（主目标） |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.48** |
+| **DSH 0.2.2-rc.5** | **2.3.52**（主目标） |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.52** |
 | DSH 0.2.1-rc.x | 2.2.x 或更早 |
 | DSH 0.2.0-rc.2 | 1.1.40+ |
 | DSH 0.1.7（含 rc.1 / rc.2） | 1.1.39 及更早 |
@@ -186,10 +190,10 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 能装的方式只有一个：下载 tarball，然后跑安装脚本。
 
 从 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) 下载
-`dsh-purge-nolimit-2.3.48-dsh022.tar.gz`，和脚本放在同一个目录，然后：
+`dsh-purge-nolimit-2.3.52-dsh022.tar.gz`，和脚本放在同一个目录，然后：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
 ```
 
 脚本会走完这些步骤：备份现有配置和插件目录，停宿主，算 tarball 的 SHA512，解压到 `node_modules\dsh-purge`，改 profile 的 `package.json`，改写三份 lockfile，检查 `cordis.patch.yml`，最后把宿主拉起来。
@@ -215,7 +219,7 @@ $port = <宿主端口>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.5 上看到 `plugin=2.3.48-dsh022` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
+rc.5 上看到 `plugin=2.3.52-dsh022` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
 
 更稳的做法是跑随包自带的自检，它还能挡住面板看不出来的那几类失败：
 
@@ -239,13 +243,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.48-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 然后改 `$prof\package.json`，加两处。`dependencies` 里加一行：
 
 ```json
-"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.48-dsh022.tar.gz"
+"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.52-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` 数组末尾追加 `"dsh-purge"`。

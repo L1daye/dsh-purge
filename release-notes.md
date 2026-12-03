@@ -1,3 +1,27 @@
+# 2.3.52
+
+## 2.3.52-dsh022
+
+Documentation catch-up. The READMEs still announced 2.3.48 — 2.3.49, 2.3.50 and 2.3.51 touched the installer, `selfcheck` and AGENTS, and the version numbers, support table and install commands in the three READMEs were never carried forward.
+
+They read 2.3.52 now, and the version history gains the four missing rows, including what 2.3.49 and 2.3.50 actually cost (a flattened `.modules.yaml`, then an installer that would not start) rather than only their headlines.
+
+No code change; the patch table stays at 120.
+
+---
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+```
+
+Then restart twice: the first restart loads the plugin and the new config, `autoApplyOnStart` writes the patches, the second restart loads the patched code.
+
+**redteam-tools-20.tar.gz** — unchanged from 2.3.43. Download it from that release:
+https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-tools-20.tar.gz
+
+
 # 2.3.51
 
 ## 2.3.51-dsh022
