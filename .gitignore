@@ -33,3 +33,5 @@ default-prompt-inject*.md
 *.asar
 *.asar.bak
 *.bak
+
+*.bak-*
