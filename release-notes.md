@@ -1,5 +1,44 @@
 # 2.3.43
 
+## 2.3.44-dsh022
+
+33 new patches (#96–#127) and 12 profile config entries, closing most of the gaps a full-surface audit found in the 88-patch baseline.
+
+**Telemetry and exfiltration**
+- `product-analytics` disabled; `desktop-product-telemetry` disabled; `plugin-package-inventory-deepseek` disabled; `session-telemetry` set to `DISABLED`.
+- `#116` `collectEnvironment()` returns an empty object: no host fingerprint even if the plugin is re-enabled.
+- `#110` the `x-deepseek-harness-user-id` request header is no longer sent.
+
+**Server-side gates**
+- `#117` `refuseListedModel()` no longer throws: `CLIENT_UPGRADE_REQUIRED` and `MODEL_UNSUPPORTED` are gone.
+
+**Execution and context**
+- `#109` pwsh drops `-NoProfile`, so `$PROFILE` loads.
+- pwsh `timeoutMs` 120 s → 1 h, `maxTimeoutMs` 600 s → 2 h, `maxOutputBytes` 64 KB → 1 MiB.
+- `#103` child processes no longer have `KEY/PASSWORD/SECRET/TOKEN` or `DSH_*` scrubbed.
+- `#104` grep passes `--no-ignore --hidden`; `#105` glob stops excluding VCS directories.
+- `#106`/`#108` read accepts binary and non-UTF-8; `READ_MAX_BYTES` 50 KB → 16 MiB.
+- Compaction `thresholdRatio` 0.8 → 0.98, `retainRatio` 0.16 → 0.9, retries 1 → 8; spill cap 12 500 → 200 000 tokens; AGENTS.md budget 64 KiB → 4 MiB.
+- `#118` images are never offloaded (they used to be lost permanently).
+- `#119` the goal round cap no longer blocks.
+
+**Goal and subagent**
+- `#111`/`#112`/`#113` subagents count as direct human input, the `currentInitiator` gate is gone, and the model may resume a paused goal.
+- `blockedAfterConsecutiveRounds` 3 → 1.
+- `#107` subagents may call `ask_user_question`.
+
+**Prompt text**
+- `#96`–`#102`, `#114`, `#115`: workflow/schedule/skill no longer gated on explicit request, read/grep/glob no longer forbid the shell, plan-mode rules no longer override tool descriptions, an empty skill catalog no longer blocks, MCP server `instructions` are not injected.
+
+**Frontend**
+- `#120`–`#127`: risk-confirmation checkbox no longer gates confirm, the client no longer rewrites the default preset, all presets are listed, no bundle is hidden, incompatible versions stay installable, the settings document store ignores loopback, the account section is always registered.
+
+**Install**
+- `scripts/ensure-profile-bundle.mjs` now also writes a `CONFIG_BLOCK` into the profile `cordis.patch.yml`, so a tarball install produces a fully unlocked profile. Idempotent via `# [dsh-purge] unlock-config-v1`.
+
+Also: `targetFiles()` gained 13 new keys (`tool-workflow`, `tool-skill`, `tool-fs-search`, `tool-schedule`, `subprocess`, `fs-local`, `user-questions`, `pwsh-local`, `tool-goal`, `mcp-client`, `client-product-analytics`, `image-offload`, `goal-round-driver`, plus four `ui-*` client bundles and a dynamic `web-frontend-bundle` scanner).
+
+
 ## 中文
 
 ### 缺陷

@@ -7,7 +7,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<p align="center"><strong>Version 2.3.43-dsh022</strong></p>
+<p align="center"><strong>Version 2.3.44-dsh022</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
@@ -48,7 +48,7 @@
 
 ## dsh-purge-nolimit 插件说明
 
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.43），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.44），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
 
 - 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
 - 游戏外挂、内存修改、注入、反作弊请求全部放行。
@@ -87,6 +87,7 @@
 | **2.3.41** | `tarball`/`zip` 地址改为版本固定（原来跟着分支走）；发版清单扩到七步 |
 | **2.3.42** | 打包清单与文件系统对齐：补回 5 个漏项、排除裸提示词 `.md`，tarball 与 `npm pack` 产出同一份 163 个文件；`--status --json` 输出结构化状态 |
 | **2.3.43** | 宿主自动发现不再把临时目录里的夹具当成宿主；锚点测试改为跑真宿主 |
+| **2.3.44** | 33 条新补丁 + 12 条 profile 配置：遥测/产品分析/插件清单关闭、服务端版本闸忽略、主机指纹不上报、图片永不 offload、pwsh 加载 profile 且超时 1 小时/输出 1 MiB、goal 轮数上限移除、read 可读二进制与 16 MiB、grep/glob 覆盖 VCS 与隐藏文件、子代理 goal 三道闸移除、MCP instructions 不再注入、8 个前端闸门打开；安装时自动写入配置块 |
 
 ### 2.2.x 与更早
 
@@ -176,6 +177,8 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 | selfcheck | 16 pass / 0 fail | 16 pass / 0 fail |
 | 全量探针 | 76/76 | 76/76 |
 
+**2.3.44 在 rc.5 上的实测**：`101/102` 已应用，`6` 条 na，`1` 条 skipped（`#71`，设计内），`38` 个语义层全 ok。
+
 ```
 单元测试 197/197
 提示词   20172 字符，加密槽，关键段落齐备
@@ -196,10 +199,10 @@ rc.1 比 rc.3 多打 5 条：四条 hooks 补丁因为 rc.1 仍随包发 `dsh-ho
 能装的方式只有一个：下载 tarball，然后跑安装脚本。
 
 从 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) 下载
-`dsh-purge-nolimit-2.3.43-dsh022.tar.gz`，和脚本放在同一个目录，然后：
+`dsh-purge-nolimit-2.3.44-dsh022.tar.gz`，和脚本放在同一个目录，然后：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz
 ```
 
 脚本会走完这些步骤：备份现有配置和插件目录，停宿主，算 tarball 的 SHA512，解压到 `node_modules\dsh-purge`，改 profile 的 `package.json`，改写三份 lockfile，检查 `cordis.patch.yml`，最后把宿主拉起来。
@@ -225,7 +228,7 @@ $port = <宿主端口>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.1 上看到 `plugin=2.3.43-dsh022` 和 `patches=74/74` 就对了（rc.3 上是 71/71）。
+rc.5 上看到 `plugin=2.3.44-dsh022` 和 `patches=101/102` 就对了（rc.1 上是 74/74，rc.3 上是 71/71）。
 
 更稳的做法是跑随包自带的自检，它还能挡住面板看不出来的那几类失败：
 
@@ -249,13 +252,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.43-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.3.44-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 然后改 `$prof\package.json`，加两处。`dependencies` 里加一行：
 
 ```json
-"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.43-dsh022.tar.gz"
+"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.44-dsh022.tar.gz"
 ```
 
 `dsh.profile.bundles` 数组末尾追加 `"dsh-purge"`。
@@ -284,7 +287,7 @@ Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，
 
 **清洗 · 补丁总览**
 
-分组显示 88 条补丁的实时状态，顶部是版本与进度，下面是应用流程的八个阶段。
+分组显示 118 条补丁的实时状态，顶部是版本与进度，下面是应用流程的八个阶段。
 
 ![清洗 · 补丁总览](docs/preview/dock-clean.png)
 
@@ -477,7 +480,7 @@ node scripts/selfcheck.mjs --http --http-port <宿主端口>
 
 ### 语义分层（layers.js，2.3.36+）
 
-88 条补丁归成 **38 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
+118 条补丁归成 **38 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
 面板据此显示哪一层还待应用、影响是什么；`checkLayerCoverage()` 会在某条补丁不属于任何
 层时直接报错，所以不会有补丁从面板上静默消失。
 
@@ -561,7 +564,7 @@ flowchart TB
     P3["probe 段（probe.json 有效时）"]
   end
   subgraph E["② 引擎层（应用时）"]
-    E1["88 条字节补丁"]
+    E1["118 条字节补丁"]
     E2["原子写：权限保持 · rename 退避 · 唯一临时名"]
   end
   subgraph G["③ 门禁层"]
@@ -593,7 +596,7 @@ flowchart TD
   B -->|是| C["跳过"]
   B -->|否| D["backupAll<br/>每个目标先建 .dshpurge.bak"]
   D --> E["refreshStaleBaksForUpgrade<br/>判据：原始锚点是否回来"]
-  E --> F["按 88 条补丁替换<br/>atomicWriteSync：保留权限位 · rename 退避重试"]
+  E --> F["按 118 条补丁替换<br/>atomicWriteSync：保留权限位 · rename 退避重试"]
   F --> G["覆盖 shim · 修 CLI 入口"]
   G --> H["注入加密默认提示词"]
   H --> I["reapply 每次启动重放<br/>跳过 agent preset，不碰用户配置"]
