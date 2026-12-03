@@ -474,6 +474,28 @@ Invoke-Expression (Get-Content .\script.ps1 -Raw)
 **连带影响**：把中文写进 `.ps1` 上传到远端，ANSI 解码会**吞掉换行**，
 脚本静默跳过整段。**远端脚本一律纯英文。**
 
+**④ 本地 .ps1 也别乱存（2.3.50 踩过）**：只要文件里有中文，就必须存成
+**UTF-8 with BOM**。无 BOM 的 UTF-8 在 5.1 里同样按 ANSI 解码，这次不是吞行，
+而是把后面的花括号吃掉 —— `install-standalone.ps1` 在用户机器上直接 exit 1：
+
+```
+ParserError: ... install-standalone.ps1:441 字符: 1
++ }
++ ~  表达式或语句中包含意外的标记"}"
+```
+
+同一份文件 `pwsh 7` 解析 0 错，只有 5.1 报错 —— **所以"我用 pwsh 验过语法"不算验过**。
+判定方式（不依赖任何 PowerShell）：
+
+```js
+const buf = readFileSync(p);
+const nonAscii = buf.some((b) => b > 0x7f);
+const hasBom = buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
+if (nonAscii && !hasBom) throw new Error("5.1 会解析失败");
+```
+
+`test/ps1-encoding.test.mjs` 把这条钉住了；跑完 `npm test` 就不用再靠记忆。
+
 ### 陷阱 8：`dnsx` 被代理的 fake-ip 劫持
 
 **症状**：`subfinder` 回了十几条"子域"，`dnsx` 全是 `198.18.x.x`。
@@ -1292,11 +1314,11 @@ $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v
 ### 5.1 改版本号（三处一起改，别只改 version）
 
 ```json
-"version": "2.3.50-dsh022",
+"version": "2.3.51-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.50-dsh022/dsh-purge-nolimit-2.3.50-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.50-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.51-dsh022/dsh-purge-nolimit-2.3.51-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.51-dsh022.zip"
   }
 }
 ```

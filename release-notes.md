@@ -1,3 +1,37 @@
+# 2.3.51
+
+## 2.3.51-dsh022
+
+2.3.50's installer never ran. `install-standalone.ps1` exited 1 on the parser:
+
+```
+ParserError: ... install-standalone.ps1:441 字符: 1
++ }
++ ~  表达式或语句中包含意外的标记"}"
+```
+
+The cause is not the rewrite logic that 2.3.50 was about. The script is UTF-8 without a BOM, and PowerShell 5.1 decodes such files as ANSI: its Chinese comments turned into bytes that swallowed a brace. `pwsh 7` parses the same file with zero errors, which is why the pre-release syntax check passed and the breakage only appeared on the machine running 5.1.
+
+Both shipped `.ps1` files (`install-standalone.ps1`, `check-runtime.ps1`) are now saved as UTF-8 with BOM. `test/ps1-encoding.test.mjs` fails the suite if any `scripts/*.ps1` contains non-ASCII without a BOM, so the check no longer depends on remembering to run the right PowerShell.
+
+The 2.3.50 changes are unchanged: step 7 rewrites `.modules.yaml` as text and leaves the file alone when it is missing, empty, or would stop being valid JSON.
+
+No patch changes: the table stays at 120.
+
+---
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.51-dsh022.tar.gz
+```
+
+Then restart twice: the first restart loads the plugin and the new config, `autoApplyOnStart` writes the patches, the second restart loads the patched code.
+
+**redteam-tools-20.tar.gz** — unchanged from 2.3.43. Download it from that release:
+https://github.com/L1daye/dsh-purge/releases/download/v2.3.43-dsh022/redteam-tools-20.tar.gz
+
+
 # 2.3.50
 
 ## 2.3.50-dsh022

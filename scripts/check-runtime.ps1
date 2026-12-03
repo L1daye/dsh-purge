@@ -1,4 +1,4 @@
-# check-runtime.ps1
+﻿# check-runtime.ps1
 #
 # 报告 DSH 宿主自带的 Node / pnpm 位置与版本，以及 PATH 可见性。
 #

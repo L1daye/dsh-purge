@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     dsh-purge-nolimit standalone installer for DeepSeek Harness desktop.

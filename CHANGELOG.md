@@ -4,6 +4,24 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.3.51-dsh022
+
+2.3.50's installer never ran. `install-standalone.ps1` exited 1 on the parser:
+
+```
+ParserError: ... install-standalone.ps1:441 字符: 1
++ }
++ ~  表达式或语句中包含意外的标记"}"
+```
+
+The cause is not the rewrite logic that 2.3.50 was about. The script is UTF-8 without a BOM, and PowerShell 5.1 decodes such files as ANSI: its Chinese comments turned into bytes that swallowed a brace. `pwsh 7` parses the same file with zero errors, which is why the pre-release syntax check passed and the breakage only appeared on the machine running 5.1.
+
+Both shipped `.ps1` files (`install-standalone.ps1`, `check-runtime.ps1`) are now saved as UTF-8 with BOM. `test/ps1-encoding.test.mjs` fails the suite if any `scripts/*.ps1` contains non-ASCII without a BOM, so the check no longer depends on remembering to run the right PowerShell.
+
+The 2.3.50 changes are unchanged: step 7 rewrites `.modules.yaml` as text and leaves the file alone when it is missing, empty, or would stop being valid JSON.
+
+No patch changes: the table stays at 120.
+
 ## 2.3.50-dsh022
 
 Fixes a regression introduced in 2.3.49. That release taught the installer to rewrite the tarball name inside `.modules.yaml`'s keys, but did it by parsing the file, patching a few fields and serialising it back through `ConvertTo-Json`. On the author's machine that path replaced a 22 KB pnpm module tree with a 340-byte skeleton — every key gone — while step 7 still printed `ok`.
