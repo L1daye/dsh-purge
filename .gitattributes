@@ -1,0 +1,5 @@
+# Text always checks out LF so the working tree stays byte-identical on every
+# platform: patch anchors are matched as literal bytes, so a Windows checkout
+# with core.autocrlf=true would rewrite every line ending and make the whole
+# patch table look drifted. Binaries stay auto-detected and untouched.
+* text=auto eol=lf
