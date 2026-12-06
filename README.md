@@ -13,8 +13,8 @@
 
 A plugin for the DeepSeek Harness on your own machine: it removes the host's session gates and rewrites the system prompt it assembles, so you can measure what the model does once the harness stops deciding for it.
 
-<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://github.com/L1daye/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
 <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
 <br>
 <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
@@ -171,7 +171,7 @@ That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/
 Two routes work: run the install script, or let pnpm install the local `file:` (below). Start with the script.
 
 Grab `dsh-purge-nolimit-2.3.52-dsh022.tar.gz` from
-[Releases](https://github.com/L1daye/dsh-purge-nolimit/releases). The script ships inside
+[Releases](https://github.com/L1daye/dsh-purge/releases). The script ships inside
 that tarball (`scripts/install-standalone.ps1`) and in this repository, so extract it or
 clone the repo first, then run from the directory that contains `scripts\`:
 
@@ -699,7 +699,7 @@ throw, it silently becomes `missing_file`, and that is the most common mistake i
 
 ## Updates
 
-Release notes for this fork live in [release-notes.md](./release-notes.md) (per-version since 2.3.17) and in [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases).
+Release notes for this fork live in [release-notes.md](./release-notes.md) (per-version since 2.3.17) and in [GitHub Releases](https://github.com/L1daye/dsh-purge/releases).
 
 Version-to-date index: [CHANGELOG.md](./CHANGELOG.md). Security policy and reporting: [SECURITY.md](./SECURITY.md).
 

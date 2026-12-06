@@ -13,8 +13,8 @@
 
 自分のマシンの DeepSeek Harness に入れるプラグイン。ホストのセッションゲートを外し、組み立てるシステムプロンプトを書き換えて、ホストが代わりに決めなくなったときモデルが何をするかを測ります。
 
-<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://github.com/L1daye/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
 <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
 <br>
 <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
@@ -176,7 +176,7 @@ DSH のデスクトップ版ではどのプラグインでも同じです。プ�
 リモート URL は CLI のプラグインマネージャでは入りません。ローカルの `file:` なら入ります。
 経路は二つ：インストールスクリプトを実行するか、pnpm に `file:` を渡すか。まずスクリプトから。
 
-[Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) から
+[Releases](https://github.com/L1daye/dsh-purge/releases) から
 `dsh-purge-nolimit-2.3.52-dsh022.tar.gz` を取得します。スクリプトはその tarball の中
 （`scripts/install-standalone.ps1`）にもリポジトリにも入っているので、先に展開するか clone し、
 `scripts\` がある階層で実行してください：
@@ -706,7 +706,7 @@ flowchart TD
 
 ## 更新
 
-本フォークの更新とバージョン情報は [release-notes.md](./release-notes.md)（2.3.17 以降を逐次記録）と [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) を参照してください。
+本フォークの更新とバージョン情報は [release-notes.md](./release-notes.md)（2.3.17 以降を逐次記録）と [GitHub Releases](https://github.com/L1daye/dsh-purge/releases) を参照してください。
 
 版と日付の対応は [CHANGELOG.md](./CHANGELOG.md)、セキュリティ方針と報告先は [SECURITY.md](./SECURITY.md)。
 

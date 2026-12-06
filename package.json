@@ -64,11 +64,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/L1daye/dsh-purge-nolimit.git"
+    "url": "git+https://github.com/L1daye/dsh-purge.git"
   },
-  "homepage": "https://github.com/L1daye/dsh-purge-nolimit#readme",
+  "homepage": "https://github.com/L1daye/dsh-purge#readme",
   "bugs": {
-    "url": "https://github.com/L1daye/dsh-purge-nolimit/issues"
+    "url": "https://github.com/L1daye/dsh-purge/issues"
   },
   "dsh": {
     "bundle": {
@@ -86,9 +86,9 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz",
-      "zip": "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.52-dsh022.zip",
-      "git": "https://github.com/L1daye/dsh-purge-nolimit.git"
+      "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz",
+      "zip": "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.3.52-dsh022.zip",
+      "git": "https://github.com/L1daye/dsh-purge.git"
     }
   },
   "publishConfig": {

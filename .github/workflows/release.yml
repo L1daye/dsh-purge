@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'L1daye/dsh-purge-nolimit'
+    if: github.repository == 'L1daye/dsh-purge'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,4 +71,4 @@ jobs:
             release-notes.md AGENTS.md .gitattributes
           test -s "$tarball"
           gh release upload "$tag" "$zip" "$tarball" --clobber
-          echo "published https://github.com/L1daye/dsh-purge-nolimit/releases/tag/${tag}"
+          echo "published https://github.com/L1daye/dsh-purge/releases/tag/${tag}"

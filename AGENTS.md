@@ -1359,8 +1359,8 @@ $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v
 "version": "2.3.52-dsh022",
 "dsh": {
   "install": {
-    "tarball": "https://github.com/L1daye/dsh-purge-nolimit/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz",
-    "zip":     "https://github.com/L1daye/dsh-purge-nolimit/archive/refs/tags/v2.3.52-dsh022.zip"
+    "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz",
+    "zip":     "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.3.52-dsh022.zip"
   }
 }
 ```

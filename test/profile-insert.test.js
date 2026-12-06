@@ -17,8 +17,8 @@ import {
 const PKG = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const MASTER_URL = String(PKG.dsh.install.tarball);
 // 历史 lock 里可能残留的旧地址：只用于"如实保留"这一类断言，与当前 package.json 无关。
-const LEGACY_URL = "https://codeload.github.com/L1daye/dsh-purge-nolimit/tar.gz/refs/heads/main";
-const COMMIT_URL = "https://codeload.github.com/L1daye/dsh-purge-nolimit/tar.gz/abc1234567890";
+const LEGACY_URL = "https://codeload.github.com/L1daye/dsh-purge/tar.gz/refs/heads/main";
+const COMMIT_URL = "https://codeload.github.com/L1daye/dsh-purge/tar.gz/abc1234567890";
 
 function withTempProfile(lockText) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-purge-test-"));

@@ -13,8 +13,8 @@
 
 装在本机 DeepSeek Harness 上的插件：拆掉宿主的会话门禁、改写它组装的系统提示词，用来测「宿主不再替你决定之后，模型到底怎么做」。
 
-<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://github.com/L1daye/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
 <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
 <br>
 <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
@@ -170,7 +170,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 装的方式有两种：跑安装脚本，或让 pnpm 装本地 `file:`（见下）。先看脚本这条。
 
-从 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) 下载
+从 [Releases](https://github.com/L1daye/dsh-purge/releases) 下载
 `dsh-purge-nolimit-2.3.52-dsh022.tar.gz`。脚本就在这个 tarball 里
 （`scripts/install-standalone.ps1`），仓库里也有一份：先解压或先 clone，
 然后在含 `scripts\` 的那一层目录里执行：
@@ -680,7 +680,7 @@ flowchart TD
 
 ## 更新
 
-本仓库的更新与版本说明见 [release-notes.md](./release-notes.md)（2.3.17 起逐版记录）与 [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases)。
+本仓库的更新与版本说明见 [release-notes.md](./release-notes.md)（2.3.17 起逐版记录）与 [GitHub Releases](https://github.com/L1daye/dsh-purge/releases)。
 
 版本与日期对照见 [CHANGELOG.md](./CHANGELOG.md)；安全策略与上报渠道见 [SECURITY.md](./SECURITY.md)。
 
