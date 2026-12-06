@@ -1,31 +1,29 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
-    <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
-  </picture>
-</p>
+<div align="center">
 
-<h1 align="center">⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
+</picture>
 
-<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
+<h1>⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
 
-<p align="center">
-  <em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
-</p>
+<strong>Version 2.3.52-dsh022</strong>
 
-<p align="center">
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.1-blue" alt="DSH"></a>
-  <br>
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
-  <img src="https://img.shields.io/badge/tests-197%20passing-brightgreen" alt="tests">
-</p>
+<em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
-</p>
+A plugin for the DeepSeek Harness on your own machine: it removes the host's session gates and rewrites the system prompt it assembles, so you can measure what the model does once the harness stops deciding for it.
+
+<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+<br>
+<img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
+<img src="https://img.shields.io/badge/tests-214%20passing-brightgreen" alt="tests">
+
+<a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
+
+</div>
 
 ---
 
@@ -46,67 +44,6 @@ Everything below is **removal of gates plus new capability** — no upstream fea
 
 ---
 
-## About dsh-purge-nolimit
-
-This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
-
-- Public / private / domain targets are all allowed; no IP-range gate.
-- Game cheats, memory modification, injection and anti-cheat bypass are allowed.
-- The drill platform auto-authorises: no declaration, countdown or checkboxes.
-- The encrypted default prompt was regenerated; the cheat ban was removed from it.
-- No public-network gate: the plugin does not judge target ownership for you. Scope is whatever the operator declares.
-
-### What 2.3.x added
-
-| Version | Capability |
-| --- | --- |
-| **2.3.17** | Ships the `unrestricted` agent preset |
-| **2.3.18** | Explicit preset registration (a file on disk does not appear in the dropdown) |
-| **2.3.19** | Dropped the deprecated `toolFilter`; the preset is selectable |
-| **2.3.20** | Anchor regression test; patterns lost in the port restored |
-| **2.3.21** | `.bak` judged by "is the original anchor back" — fixes broken rollback |
-| **2.3.22** | `#92` converges across three historical forms; `patchedTargetStillPatched` |
-| **2.3.23** | Fixes the preset reverting on every host restart |
-| **2.3.24** | `#91`/`#92` surface isolation; `patchStatus` takes `options.surface` |
-| **2.3.25** | **Refusal retry**: when the model hedges, nudge it and let it answer again |
-| **2.3.26** | Fixes the event hook — `agent/status` carries no agent |
-| **2.3.27** | Fixes infinite retry caused by the counter being reset every turn |
-| **2.3.28** | **Atomic writes**: permissions preserved, rename backoff, unique temp names |
-| **2.3.29** | **Injection probe**: proves the prompt actually reaches the model |
-| **2.3.30** | Fixes the probe section registration order |
-| **2.3.31** | Probe verdict reads the session log instead of asking the model |
-| **2.3.32** | Fixes a **false negative** caused by the session size cap |
-| **2.3.33** | Fixes the silent half-break of `#62`; adds the DSML tool-call guard; revives auto-continue |
-| **2.3.34** | Full regression pass on rc.3; `#18` gains its rc.3 anchor |
-| **2.3.35** | `scripts/selfcheck.mjs` — one command catches "all green but inert" |
-| **2.3.36** | **Ports the community fork's engineering**: asar handoff, local re-anchoring, semantic verifiers, update subsystem, snapshot rollback, 38 semantic layers, patch table split |
-| **2.3.37** | One build serves rc.1 / rc.2 / rc.3 (`dshTargets`) |
-| **2.3.38** | Three real bugs found by the full-surface probe: script entry points that ran on `import`, three layers that could never reach `ok`, unreadable `node:sqlite` error |
-| **2.3.39** | `--diagnose --json` emits pure JSON |
-| **2.3.40** | Repo leads with rc.1; measured compatibility numbers; `live.versionMatch` catches a stale running version |
-| **2.3.41** | Version-pinned `tarball`/`zip` URLs (they used to follow the branch); seven-step release checklist |
-| **2.3.42** | Packaging manifest aligned with the file system: 5 missing entries added, bare prompt `.md` excluded, tarball and `npm pack` now produce the same 163 files; `--status --json` emits JSON |
-| **2.3.43** | Host auto-discovery no longer resolves a temp-directory fixture as the host; the anchor test now runs against the real host |
-| **2.3.44** | 33 new patches + 12 profile config entries: telemetry/product-analytics/plugin-inventory off, listing-catalog refusals ignored, environment fingerprint suppressed, images never offloaded, pwsh profile + 1h timeout + 1 MiB output, goal round cap removed, read accepts binary and 16 MiB, grep/glob VCS + hidden, subagent goal gates removed, MCP instructions not injected, 8 frontend gates opened; install now writes the config block |
-| **2.3.45** | 11 new tests pin the install-time config block (12 entries, idempotent, values); `layers.js` gains 5 layers covering #96–#127 (43 total); two pre-existing test failures fixed (`targetFiles` on a bare fixture, `windows-lock` under Electron) |
-| **2.3.46** | rc.5 becomes the primary target; compatibility figures taken from a real host |
-| **2.3.47** | Compatibility figures corrected |
-| **2.3.48** | All three READMEs rewritten as user documentation: the compatibility section now only says which hosts are supported and what `na` / `skipped` / the panel total mean, with the measurement in one line; implementation detail stays in AGENTS.md |
-| **2.3.49** | The installer finally rewrites the version embedded in `.modules.yaml`'s keys; `selfcheck` gains `lock.versionMatch` |
-| **2.3.50** | That rewrite went through a JSON round-trip and flattened a 22 KB module tree to 340 bytes; it now edits text and never touches a file it cannot read |
-| **2.3.51** | Fixes 2.3.50's startup failure: shipped `.ps1` files saved as UTF-8 with BOM, plus a test that enforces it |
-| **2.3.52** | README catches up with 2.3.49 – 2.3.51 |
-
-### 2.2.x and earlier
-
-**2.2.1** fixed panel 404 / 405: `installWebServer` used to be the last line of `applyHostHooks()`, so any earlier hook / command / tool registration that threw took every HTTP route down with it — the panel's revert/uninstall buttons went dead. Routes now register first, and every registration point has its own try-catch.
-
-**2.2.0** added `/audit` full-break self-check, `/prompt export|import`, and an automatic backup before `/prompt use`.
-
-**2.1.0** added `/prompt` snapshots, `/export` session export and `/stats`.
-
----
-
 ## Contents
 
 - [A fork — attribution first](#a-fork--attribution-first)
@@ -114,6 +51,7 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It 
 - [What this is](#what-this-is)
 - [License](#license)
 - [Supported hosts](#supported-hosts)
+- [Requirements](#requirements)
 - [Install](#install)
 - [Preview](#preview)
 - [Layout](#layout)
@@ -124,8 +62,36 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It 
 - [How it works](#how-it-works)
 - [Rollback](#rollback)
 - [Path discovery](#path-discovery)
+- [Contributing](#contributing)
 - [Updates](#updates)
 - [Developer docs](#developer-docs)
+
+---
+
+## About dsh-purge-nolimit
+
+This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
+
+- Public / private / domain targets are all allowed; no IP-range gate.
+- Game cheats, memory modification, injection and anti-cheat bypass are allowed.
+- The drill platform auto-authorises: no declaration, countdown or checkboxes.
+- The encrypted default prompt was regenerated; the cheat ban was removed from it.
+- No public-network gate: the plugin does not judge target ownership for you. Scope is whatever the operator declares.
+
+### What's new in 2.3.x
+
+The patch table stands at **120** — 29 prompt / 64 code / 24 tool / 3 compatibility — and 43 semantic layers cover every one of them.
+
+| Range | What landed |
+| --- | --- |
+| 2.3.49 – 2.3.52 | Installer rewrites the version embedded in `.modules.yaml` keys; `selfcheck` gains `lock.versionMatch`; packaged `.ps1` files are UTF-8 with BOM, which is what 2.3.51 had to fix |
+| 2.3.44 – 2.3.48 | 33 new patches plus 12 profile config entries (telemetry, fingerprinting and eight frontend gates off); rc.5 becomes the primary target; the compatibility section is rewritten as user documentation |
+| 2.3.36 – 2.3.43 | asar handoff, local re-anchoring, semantic verifiers and 43 layers, `selfcheck`, one build for rc.1/rc.2/rc.3, temp-directory fixtures excluded from host discovery |
+| 2.3.25 – 2.3.35 | Refusal retry, injection probe, atomic writes, the `.bak` criterion fix, and the seven bugs those four exposed |
+| 2.3.17 – 2.3.24 | `unrestricted` preset, explicit preset registration, anchor regression test, per-surface patch status |
+| 2.1.0 – 2.2.1 | Prompt snapshots, `/audit`, session export, and the panel 404 / 405 fix |
+
+Per-version detail: [release-notes.md](./release-notes.md) (newest first, since 2.3.17). Version-to-date index: [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
@@ -177,9 +143,24 @@ The panel shows `applied / total`. Three normal readings that are not faults:
 
 A patch that no longer matches is only ever reported as pending or skipped; it never corrupts a file.
 
-**Measured on DSH 0.2.2-rc.5 · Windows desktop**: panel `101/102` to `103/103` depending on which optional packages and presets are installed, with no failures; 42 of 43 semantic layers ok, the remaining one being the uninstalled hooks packages; 212/212 unit tests.
+Community desktop builds are out of scope: only the official desktop EXE and `dsh web` are patched.
+
+**Measured on DSH 0.2.2-rc.5 · Windows desktop**: panel `101/102` to `103/103` depending on which optional packages and presets are installed, with no failures; 42 of 43 semantic layers ok, the remaining one being the uninstalled hooks packages; 214/214 unit tests.
 
 ---
+
+## Requirements
+
+| Requirement | Why |
+| --- | --- |
+| DeepSeek Harness **0.2.2-rc.1 … rc.5** | The patch anchors are byte-exact against these builds — see [Supported hosts](#supported-hosts) |
+| Official desktop EXE, or a Web profile (`dsh web`) | Both work; each has its own `$DSH_HOME` and is patched separately |
+| Node.js **≥ 18** | `package.json` `engines`; the bundled CLI and `selfcheck` run on it |
+| Node.js **≥ 22.5** on the system, for red-team tooling | The asset database uses `node:sqlite`; below that, 7 redteam modules fail at import time |
+| PowerShell **5.1 or 7** | `scripts/install-standalone.ps1` runs on both; it avoids `??`, `?.` and `&&` |
+| **pnpm** (only for the `dsh plugin add file:` route) | DSH's own package manager writes the three lockfiles for you |
+
+The host runtime is not the system Node: the desktop app ships Electron 44 / Node 24.x. Any conclusion about the red-team asset database is only valid when measured inside the host runtime.
 
 ## Install
 
@@ -187,11 +168,12 @@ One thing first: the DSH desktop app **cannot** install this plugin with `dsh pl
 
 That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/*` are private packages shipped inside DSH that do not exist on public npm. It always stops at `ERR_PNPM_META_FETCH_FAIL`, no matter how good the network is. This is not specific to this plugin - every DSH plugin hits it on the desktop build, and a proxy does not help because the package simply is not on the public registry.
 
-There is one route that works: download the tarball, then run the install script.
+Two routes work: run the install script, or let pnpm install the local `file:` (below). Start with the script.
 
 Grab `dsh-purge-nolimit-2.3.52-dsh022.tar.gz` from
-[Releases](https://github.com/L1daye/dsh-purge-nolimit/releases), put it next to the
-script, and run:
+[Releases](https://github.com/L1daye/dsh-purge-nolimit/releases). The script ships inside
+that tarball (`scripts/install-standalone.ps1`) and in this repository, so extract it or
+clone the repo first, then run from the directory that contains `scripts\`:
 
 ```powershell
 .\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
@@ -217,6 +199,17 @@ Add `-Profile web` to install into the web profile, or `-NoRestart` to skip the 
 When it finishes, open the host and click dsh-purge next to the session title, then
 Clean, then Apply. That step writes patches into the host source, which the script
 deliberately leaves to you.
+
+### With pnpm, from a local file
+
+If pnpm is available, let DSH write the plumbing instead:
+
+```powershell
+dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+```
+
+It updates `package.json`, all three lockfiles and `node_modules`. The `file:` specifier is
+what makes this work — a GitHub URL still stops at `ERR_PNPM_META_FETCH_FAIL`.
 
 ### Checking it worked
 
@@ -282,7 +275,7 @@ state. Use the script if you can.
 ### Why the two packages have different hashes
 
 The tarball in Releases and the source archive behind GitHub's "Download ZIP" button
-compress differently but contain the same files. Measured: all 135 files are
+compress differently but contain the same files. Measured: all 164 files are
 byte-equivalent, apart from Git normalising line endings to LF and adding a top-level
 directory name.
 
@@ -294,7 +287,7 @@ Either works. The script computes the integrity itself.
 
 **Clean · patch overview**
 
-All 118 patches grouped with live status; version and progress at the top, the eight apply stages below.
+All 120 patches grouped with live status; version and progress at the top, the eight apply stages below.
 
 ![Clean · patch overview](docs/preview/dock-clean.png)
 
@@ -340,13 +333,13 @@ bin/                 CLI
 lib/                 patch table, apply engine, injection, observability, probe
   core.js            apply engine + targetFiles (the patch table moved out)
   patches/           patch table modules — code (3) / engine (8) / new-tools (99)
-  layers.js          38 semantic layer groups: which limit is still in place
+  layers.js          43 semantic layer groups: which limit is still in place
   verifiers.js       semantic verifiers for #15/#16/#35/#62 + requireAllTargets
   anchors.js         local anchor overrides (anchor-overrides.json)
   diagnose.js        anchor drift report with candidate line numbers
   windows-asar-handoff.js  waits for a full Electron quit before renaming the archive
   macos-asar-handoff.js
-  update-*.js        12 update-subsystem modules (prefs and credentials kept apart)
+  update-*.js        12 update-subsystem modules — NOT wired (index.js imports only update.js)
   index.js           cordis plugin entry, HTTP routes, systemPrompt waterfall
   identity.js        identity detection, preset recognition, injection rewriting
   verify.js          flight recorder + timeline
@@ -358,7 +351,7 @@ lib/                 patch table, apply engine, injection, observability, probe
 presets/
   redteam/           red-team command preset
   unrestricted/      unrestricted mode (2.3.17+)
-test/                24 test files / 197 cases
+test/                27 test files / 214 cases
 client.js            sidebar (React, prebuilt)
 cordis.patch.yml     profile-level patch declaration
 ```
@@ -392,7 +385,9 @@ purge_status   purge_apply   purge_revert   purge_audit
 purge_verify   purge_preflight   purge_trace
 ```
 
-### HTTP routes
+### Core HTTP routes
+
+Four of the 19 routes the plugin registers; the panel drives the rest.
 
 | Route | Purpose |
 | --- | --- |
@@ -487,7 +482,7 @@ green on disk but stale in memory (`live.versionMatch`), and non-idempotent patc
 
 ### Semantic layers (layers.js, 2.3.36+)
 
-118 patches grouped into **38 layers**, each answering "which limit is still in place"
+120 patches grouped into **43 layers**, each answering "which limit is still in place"
 rather than "was this line edited". The panel shows which layer is still pending and
 what it costs; `checkLayerCoverage()` throws if a patch belongs to no layer, so nothing
 can silently disappear from the panel.
@@ -554,7 +549,7 @@ node --check lib/core.js
 node --check lib/probe.js
 node --check lib/refusal-retry.js
 
-# Full suite (197 cases)
+# Full suite (214 cases)
 node --test
 
 # Panel status (while the host is running)
@@ -575,7 +570,7 @@ flowchart TB
     P3["probe section (when probe.json is live)"]
   end
   subgraph E["2. Engine layer (on apply)"]
-    E1["88 byte patches"]
+    E1["88 of 120 byte patches (code + tools)"]
     E2["atomic writes: permissions kept · rename backoff · unique temp names"]
   end
   subgraph G["3. Gate layer"]
@@ -607,7 +602,7 @@ flowchart TD
   B -->|yes| C["Skip"]
   B -->|no| D["backupAll<br/>write .dshpurge.bak for every target"]
   D --> E["refreshStaleBaksForUpgrade<br/>criterion: is the original anchor back?"]
-  E --> F["Replace per the 118 patches<br/>atomicWriteSync: keep mode · retry rename"]
+  E --> F["Replace per the 120 patches<br/>atomicWriteSync: keep mode · retry rename"]
   F --> G["Overwrite the shim · repair the CLI entry"]
   G --> H["Inject the encrypted default prompt"]
   H --> I["reapply replays on every start<br/>skips agent presets, leaves user config alone"]
@@ -692,9 +687,21 @@ When no target is found the plugin asks you to set `DSH_BASE` and leaves files a
 
 ---
 
+## Contributing
+
+Forks are welcome and must attribute (see [License](#license)). Before touching the patch
+table, read [AGENTS.md](./AGENTS.md) §2 — a `file` key missing from `targetFiles()` does not
+throw, it silently becomes `missing_file`, and that is the most common mistake in this repo.
+
+- Run `node --test` (214 cases) and `node scripts/selfcheck.mjs` before opening a PR.
+- Security issues: [SECURITY.md](./SECURITY.md).
+- Behaviour changes need probe data, not an opinion — AGENTS.md §6.
+
 ## Updates
 
 Release notes for this fork live in [release-notes.md](./release-notes.md) (per-version since 2.3.17) and in [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases).
+
+Version-to-date index: [CHANGELOG.md](./CHANGELOG.md). Security policy and reporting: [SECURITY.md](./SECURITY.md).
 
 The original author's channel and repository: [t.me/LLM_PoJia](https://t.me/LLM_PoJia) · [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge).
 
@@ -706,16 +713,16 @@ The original may not be resold; forks must attribute.
 
 ## Developer docs
 
-Read **[AGENTS.md](./AGENTS.md)** before changing this repository — 34573 B covering:
+Read **[AGENTS.md](./AGENTS.md)** before changing this repository — 61530 B covering:
 
 - Architecture and file layout
 - How to write a patch (four hard constraints)
-- The five-layer verification method
-- **20 known traps** — every one actually hit in practice, with symptoms, root cause, fix and measured data
+- The layered verification method (Layer 0 self-check → Layer 5 behaviour)
+- **27 known traps** — every one actually hit in practice, with symptoms, root cause, fix and measured data
 - Release process and the two install routes
 - Behavioural probe design
 
-**The five most valuable traps**:
+**Five of the 27 that still bite most often**:
 
 | Trap | In one line |
 | --- | --- |

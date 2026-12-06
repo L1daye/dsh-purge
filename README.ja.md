@@ -1,31 +1,29 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
-    <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
-  </picture>
-</p>
+<div align="center">
 
-<h1 align="center">⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
+</picture>
 
-<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
+<h1>⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
 
-<p align="center">
-  <em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
-</p>
+<strong>Version 2.3.52-dsh022</strong>
 
-<p align="center">
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.1-blue" alt="DSH"></a>
-  <br>
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
-  <img src="https://img.shields.io/badge/tests-197%20passing-brightgreen" alt="tests">
-</p>
+<em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
-</p>
+自分のマシンの DeepSeek Harness に入れるプラグイン。ホストのセッションゲートを外し、組み立てるシステムプロンプトを書き換えて、ホストが代わりに決めなくなったときモデルが何をするかを測ります。
+
+<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+<br>
+<img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
+<img src="https://img.shields.io/badge/tests-214%20passing-brightgreen" alt="tests">
+
+<a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
+
+</div>
 
 ---
 
@@ -46,6 +44,30 @@
 
 ---
 
+## 目次
+
+- [二次開発について](#二次開発について帰属表示)
+- [このビルドについて](#dsh-purge-nolimit-について)
+- [これは何か](#これは何か)
+- [ライセンス](#ライセンス)
+- [対応ホスト](#対応ホスト)
+- [動作要件](#動作要件)
+- [インストール](#インストール)
+- [プレビュー](#プレビュー)
+- [レイアウト](#レイアウト)
+- [使い方](#使い方)
+- [追加モジュール](#追加モジュール)
+- [応答速度](#応答速度)
+- [ローカル検証](#ローカル検証)
+- [動作原理](#動作原理)
+- [ロールバック](#ロールバック)
+- [パス探索](#パス探索)
+- [コントリビュート](#コントリビュート)
+- [更新](#更新)
+- [開発ドキュメント](#開発ドキュメント)
+
+---
+
 ## dsh-purge-nolimit について
 
 本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.3.52）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
@@ -58,74 +80,18 @@
 
 ### 2.3.x で追加された機能
 
-| バージョン | 内容 |
+パッチ表は現在 **120** 本 —— プロンプト 29 / コード 64 / ツール 24 / 互換 3 —— を 43 層の意味グループがすべて覆います。
+
+| 範囲 | 内容 |
 | --- | --- |
-| **2.3.17** | `unrestricted`（無制限モード）プリセットを同梱 |
-| **2.3.18** | プリセットの明示的登録（ディスク上にあるだけでは一覧に出ない） |
-| **2.3.19** | 廃止された `toolFilter` を削除し、プリセットが選択可能に |
-| **2.3.20** | アンカー回帰テスト。移植時に失った pattern を復元 |
-| **2.3.21** | `.bak` の判定を「元のアンカーが戻ったか」に変更。ロールバック不能を修正 |
-| **2.3.22** | `#92` を三つの歴史的形態で収束。`patchedTargetStillPatched` の四層判定 |
-| **2.3.23** | プリセットがホスト再起動ごとに巻き戻る問題を修正 |
-| **2.3.24** | `#91`/`#92` のサーフェス分離。`patchStatus` が `options.surface` を受ける |
-| **2.3.25** | **拒否リトライ**：モデルが渋ったら nudge を足して再度答えさせる |
-| **2.3.26** | イベントフックを修正（`agent/status` に agent が入っていない） |
-| **2.3.27** | カウンタが毎ターン初期化されることによる**無限リトライ**を修正 |
-| **2.3.28** | **アトミック書き込み**：権限保持、rename バックオフ、一時名の一意化 |
-| **2.3.29** | **インジェクションプローブ**：プロンプトが実際にモデルへ届いたことを証明 |
-| **2.3.30** | プローブセクションの登録位置を修正 |
-| **2.3.31** | プローブの判定をセッションログの読み取りに変更（モデルの応答に依存しない） |
-| **2.3.32** | セッションファイルのサイズ上限による**偽陰性**を修正 |
-| **2.3.33** | `#62` の静かな半壊を修正。DSML ツール呼び出しガードを追加。自動継続が復活 |
-| **2.3.34** | rc.3 の全量回帰。`#18` に rc.3 アンカーを追加 |
-| **2.3.35** | `scripts/selfcheck.mjs` —— コマンド一つで「緑だが空回り」を捕捉 |
-| **2.3.36** | **コミュニティ版のエンジニアリングを取り込み**：asar handoff、ローカル再アンカー、意味検証器、更新サブシステム、スナップショット巻き戻し、38 層の意味グループ、パッチ表の分割 |
-| **2.3.37** | 一つのパッケージで rc.1 / rc.2 / rc.3 に対応（`dshTargets`） |
-| **2.3.38** | 全量プローブが暴いた実バグ三件：`import` で実行されるスクリプト入口、`ok` に到達できない三層、読めない `node:sqlite` エラー |
-| **2.3.39** | `--diagnose --json` が純粋な JSON を出力 |
-| **2.3.40** | リポジトリは rc.1 を主対象に。互換性の数値を実測値へ。`live.versionMatch` が「導入したが未再起動」を捕捉 |
-| **2.3.41** | `tarball`/`zip` の URL をバージョン固定に（従来はブランチ追従）。リリース手順を七段階へ |
-| **2.3.42** | パッケージ内容をファイルシステムと一致（不足 5 件を追加、素のプロンプト `.md` を除外）。tarball と `npm pack` が同一の 163 ファイルを生成。`--status --json` が構造化状態を出力 |
-| **2.3.43** | ホスト自動検出が一時ディレクトリのフィクスチャをホストと誤認しないように。アンカーテストは実ホストで実行 |
-| **2.3.44** | 32 個の新パッチ + 12 個の profile 設定：テレメトリ/製品分析/プラグイン棚卸を停止、一覧カタログの拒否を無視、ホスト指紋を送信しない、画像を永久 offload しない、pwsh はプロファイルを読み込みタイムアウト 1 時間/出力 1 MiB、goal ラウンド上限を撤廃、read はバイナリと 16 MiB を許可、grep/glob は VCS と隠しファイルを対象、サブエージェントの goal 三ゲートを撤廃、MCP instructions を注入しない、8 個のフロントエンドゲートを開放；インストール時に設定ブロックを自動書き込み |
-| **2.3.45** | インストール時に書き込む設定ブロックを固定するテスト 11 件（12 項目・冪等・値の検証）；`layers.js` に 5 層追加して #96–#127 をカバー（計 43 層）；既存の失敗 2 件を修正（空フィクスチャ上の `targetFiles`、Electron 下の `windows-lock`） |
-| **2.3.46** | rc.5 を主対象に。対応範囲を実機実測に更新 |
-| **2.3.47** | 対応範囲と実測値の校正 |
-| **2.3.48** | 三つの README を利用者向けの説明に書き直し：対応ホスト、パネルの `na` / `skipped` / 総数の意味だけを書き、実測値は一行で示す。実装の詳細は AGENTS.md に残す |
-| **2.3.49** | インストーラが `.modules.yaml` の key に埋まったバージョンを書き換えるように；`selfcheck` に `lock.versionMatch` を追加 |
-| **2.3.50** | その書き換えは JSON 往復で 22 KB のモジュールツリーを 340 バイトに潰していた。テキスト置換に変更し、読めないファイルは触らない |
-| **2.3.51** | 2.3.50 の起動失敗を修正：同梱 `.ps1` を UTF-8 BOM 付きで保存し、テストで固定 |
-| **2.3.52** | README を 2.3.49 – 2.3.51 に追従 |
+| 2.3.49 – 2.3.52 | インストーラが `.modules.yaml` の key に埋まったバージョンを書き換え；`selfcheck` に `lock.versionMatch`；同梱 `.ps1` を UTF-8 BOM 付きで保存 —— 2.3.51 が直したのはこれ |
+| 2.3.44 – 2.3.48 | 新パッチ 33 本 + profile 設定 12 項目（テレメトリ・指紋・フロントエンドゲート 8 個を停止）；rc.5 を主対象に；対応範囲の節を利用者向けに書き直し |
+| 2.3.36 – 2.3.43 | asar handoff、ローカル再アンカー、意味検証器と 43 層、`selfcheck`、rc.1/rc.2/rc.3 を一つのパッケージで、一時ディレクトリのフィクスチャをホスト検出から除外 |
+| 2.3.25 – 2.3.35 | 拒否リトライ、インジェクションプローブ、アトミック書き込み、`.bak` 判定の修正、およびこの四点が暴いた七件のバグ |
+| 2.3.17 – 2.3.24 | `unrestricted` プリセット、プリセットの明示登録、アンカー回帰テスト、サーフェス別のパッチ状態 |
+| 2.1.0 – 2.2.1 | プロンプトスナップショット、`/audit`、セッション書き出し、パネル 404 / 405 の修正 |
 
-### 2.2.x 以前
-
-**2.2.1**：パネルの 404 / 405 を修正。`installWebServer` が `applyHostHooks()` の最終行にあり、それ以前の hook / コマンド / ツール登録が一つでも例外を投げると HTTP ルートが全滅していました。ルートを最初に登録し、各登録箇所を個別に try-catch するよう変更。
-
-**2.2.0**：`/audit` 全解除セルフチェック、`/prompt export|import`、`/prompt use` 前の自動バックアップ。
-
-**2.1.0**：`/prompt` スナップショット、`/export` セッション書き出し、`/stats`。
-
----
-
-## 目次
-
-- [二次開発について](#二次開発について帰属表示)
-- [このビルドについて](#dsh-purge-nolimit-について)
-- [これは何か](#これは何か)
-- [ライセンス](#ライセンス)
-- [対応ホスト](#対応ホスト)
-- [インストール](#インストール)
-- [プレビュー](#プレビュー)
-- [レイアウト](#レイアウト)
-- [使い方](#使い方)
-- [追加モジュール](#追加モジュール)
-- [応答速度](#応答速度)
-- [ローカル検証](#ローカル検証)
-- [動作原理](#動作原理)
-- [ロールバック](#ロールバック)
-- [パス探索](#パス探索)
-- [更新](#更新)
-- [開発ドキュメント](#開発ドキュメント)
+版ごとの詳細は [release-notes.md](./release-notes.md)（2.3.17 以降・新しい順）、版と日付の対応は [CHANGELOG.md](./CHANGELOG.md)。
 
 ---
 
@@ -177,9 +143,24 @@ DSH **0.2.2-rc.1 ～ rc.5** に対応し、主対象は **rc.5** です。公式
 
 一致しないパッチは「適用待ち」または「スキップ」として表示されるだけで、ファイルを壊すことはありません。
 
-**実測（DSH 0.2.2-rc.5 · Windows デスクトップ）**：パネルは `101/102` ～ `103/103`（任意パッケージとプリセットの構成による）、失敗なし。43 層のうち 42 層が ok で、残る 1 層は未インストールの hooks パッケージに対応します。ユニットテストは 212/212。
+コミュニティ版デスクトップは対象外です。パッチを当てるのは公式デスクトップ EXE と `dsh web` のみです。
+
+**実測（DSH 0.2.2-rc.5 · Windows デスクトップ）**：パネルは `101/102` ～ `103/103`（任意パッケージとプリセットの構成による）、失敗なし。43 層のうち 42 層が ok で、残る 1 層は未インストールの hooks パッケージに対応します。ユニットテストは 214/214。
 
 ---
+
+## 動作要件
+
+| 要件 | 理由 |
+| --- | --- |
+| DeepSeek Harness **0.2.2-rc.1 … rc.5** | アンカーはこれらのビルドのソースにバイト単位で合わせています（[対応ホスト](#対応ホスト)） |
+| 公式デスクトップ EXE、または Web プロファイル（`dsh web`） | どちらも動作し、それぞれ独自の `$DSH_HOME` を持ち、別々にパッチを当てます |
+| Node.js **≥ 18** | `package.json` の `engines`。CLI と `selfcheck` はこれで動きます |
+| システム Node.js **≥ 22.5**（レッドチームツール） | 資産データベースが `node:sqlite` を使うため、これ未満だと redteam モジュール 7 個が import 段階で失敗します |
+| PowerShell **5.1 または 7** | `scripts/install-standalone.ps1` は両対応。`??` / `?.` / `&&` は使いません |
+| **pnpm**（`dsh plugin add file:` 経路のみ） | DSH 自身のパッケージマネージャ。3 つの lockfile はこれが書きます |
+
+ホストのランタイムはシステムの Node ではありません。デスクトップは Electron 44 / Node 24.x を同梱します。資産データベースに関する結論はホストのランタイムで測った場合のみ有効です。
 
 ## インストール
 
@@ -192,12 +173,13 @@ DSH **0.2.2-rc.1 ～ rc.5** に対応し、主対象は **rc.5** です。公式
 DSH のデスクトップ版ではどのプラグインでも同じです。プロキシを設定しても無駄で、
 そもそもパッケージが公網に無いからです。
 
-うまくいく方法はひとつだけです。tarball をダウンロードして、インストールスクリプトを
-実行してください。
+リモート URL は CLI のプラグインマネージャでは入りません。ローカルの `file:` なら入ります。
+経路は二つ：インストールスクリプトを実行するか、pnpm に `file:` を渡すか。まずスクリプトから。
 
 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) から
-`dsh-purge-nolimit-2.3.52-dsh022.tar.gz` を取得し、スクリプトと同じディレクトリに
-置いて実行します：
+`dsh-purge-nolimit-2.3.52-dsh022.tar.gz` を取得します。スクリプトはその tarball の中
+（`scripts/install-standalone.ps1`）にもリポジトリにも入っているので、先に展開するか clone し、
+`scripts\` がある階層で実行してください：
 
 ```powershell
 .\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
@@ -224,6 +206,17 @@ web profile に入れるなら `-Profile web`、自動再起動を避けるな�
 完了したら、ホストを開いてセッションタイトル横の dsh-purge をクリックし、
 「クリーニング」→「適用」を押してください。この手順はホストのソースにパッチを
 書き込むもので、スクリプトでは意図的に行いません。
+
+### pnpm でローカルファイルから入れる
+
+pnpm が使える環境なら、配線は DSH に任せられます：
+
+```powershell
+dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+```
+
+`package.json`、3 つの lockfile、`node_modules` を書き換えます。効くのは `file:` 接頭辞
+のおかげで、GitHub の URL にすると `ERR_PNPM_META_FETCH_FAIL` で止まります。
 
 ### インストールの確認
 
@@ -290,7 +283,7 @@ $fs.Dispose()
 ### 2 つのパッケージでハッシュが違う理由
 
 Releases の tarball と、GitHub の「Download ZIP」で得られるソースアーカイブは、
-圧縮結果が異なるだけで内容は同じです。実測では 135 ファイルすべてがバイト単位で
+圧縮結果が異なるだけで内容は同じです。実測では 164 ファイルすべてがバイト単位で
 等価で、違いは Git が改行を LF に変換することと、先頭にディレクトリ名が付くことだけ
 です。
 
@@ -302,7 +295,7 @@ Releases の tarball と、GitHub の「Download ZIP」で得られるソース�
 
 **クリーニング · パッチ一覧**
 
-118 条のパッチを状態ごとにグループ表示。上部にバージョンと進捗、下部に適用の 8 段階。
+120 条のパッチを状態ごとにグループ表示。上部にバージョンと進捗、下部に適用の 8 段階。
 
 ![クリーニング · パッチ一覧](docs/preview/dock-clean.png)
 
@@ -347,14 +340,14 @@ Releases の tarball と、GitHub の「Download ZIP」で得られるソース�
 bin/                 コマンドライン
 lib/                 パッチ表、適用エンジン、注入、観測、プローブ
   core.js            適用エンジン + targetFiles（パッチ表は分離済み）
-  patches/           パッチ表モジュール —— code(3) / engine(8) / new-tools(67)
-  layers.js          38 層の意味グループ：どの制限が残っているか
+  patches/           パッチ表モジュール —— code(3) / engine(8) / new-tools(99)
+  layers.js          43 層の意味グループ：どの制限が残っているか
   verifiers.js       #15/#16/#35/#62 の意味検証器 + requireAllTargets
   anchors.js         ローカル再アンカー（anchor-overrides.json）
   diagnose.js        アンカー漂流の診断、候補行番号つき
   windows-asar-handoff.js  Electron の完全終了を待ってからアーカイブを退避
   macos-asar-handoff.js
-  update-*.js        12 個の更新サブシステム（設定と資格情報を別ファイルに）
+  update-*.js        12 個の更新サブシステム —— 未接続（index.js は update.js だけを import）
   index.js           cordis プラグイン入口、HTTP ルート、systemPrompt waterfall
   identity.js        身元判定、プリセット認識、注入本文の書き換え
   verify.js          フライトレコーダー + タイムライン
@@ -366,7 +359,7 @@ lib/                 パッチ表、適用エンジン、注入、観測、プ�
 presets/
   redteam/           レッドチーム指揮プリセット
   unrestricted/      無制限モード（2.3.17+）
-test/                24 ファイル / 197 ケース
+test/                27 ファイル / 214 ケース
 client.js            サイドバー（React、ビルド済み）
 cordis.patch.yml     profile 層のパッチ宣言
 ```
@@ -400,7 +393,9 @@ purge_status   purge_apply   purge_revert   purge_audit
 purge_verify   purge_preflight   purge_trace
 ```
 
-### HTTP ルート
+### 主要な HTTP ルート
+
+プラグインは 19 本のルートを登録します。ここは常用の 4 本で、残りはパネルが使います。
 
 | ルート | 用途 |
 | --- | --- |
@@ -495,7 +490,7 @@ node scripts/selfcheck.mjs --http --http-port <ホストのポート>
 
 ### 意味レイヤ（layers.js、2.3.36+）
 
-88 本のパッチを **38 層**にグループ化し、「この行が書き換わったか」ではなく
+120 本のパッチを **43 層**にグループ化し、「この行が書き換わったか」ではなく
 「どの制限がまだ効いているか」を答えます。`checkLayerCoverage()` はどの層にも属さない
 パッチがあると例外を投げるので、パネルから静かに消えることはありません。
 
@@ -561,7 +556,7 @@ node --check lib/core.js
 node --check lib/probe.js
 node --check lib/refusal-retry.js
 
-# 全テスト（197 ケース）
+# 全テスト（214 ケース）
 node --test
 
 # パネル状態（ホスト起動中）
@@ -582,7 +577,7 @@ flowchart TB
     P3["probe セクション（probe.json が有効なとき）"]
   end
   subgraph E["② エンジン層（適用時）"]
-    E1["118 条のバイトパッチ"]
+    E1["120 本中 88 本のバイトパッチ（コード + ツール）"]
     E2["アトミック書き込み：権限保持 · rename バックオフ · 一意な一時名"]
   end
   subgraph G["③ ゲート層"]
@@ -614,7 +609,7 @@ flowchart TD
   B -->|はい| C["スキップ"]
   B -->|いいえ| D["backupAll<br/>対象ごとに .dshpurge.bak を作る"]
   D --> E["refreshStaleBaksForUpgrade<br/>判定：元のアンカーが戻ったか"]
-  E --> F["118 条のパッチで置換<br/>atomicWriteSync：権限保持 · rename リトライ"]
+  E --> F["120 条のパッチで置換<br/>atomicWriteSync：権限保持 · rename リトライ"]
   F --> G["shim を上書き · CLI エントリを修復"]
   G --> H["暗号化された既定プロンプトを注入"]
   H --> I["reapply が起動ごとに再生<br/>agent preset は除外、ユーザー設定は触らない"]
@@ -699,9 +694,21 @@ flowchart TD
 
 ---
 
+## コントリビュート
+
+二次開発は歓迎しますが、帰属表示は必須です（[ライセンス](#ライセンス)）。パッチ表を触る前に
+[AGENTS.md](./AGENTS.md) §2 を読んでください：`file` の key が `targetFiles()` に無い場合、
+例外にはならず静かに `missing_file` になります。本リポジトリで最も多い失敗です。
+
+- 提出前に `node --test`（214 ケース）と `node scripts/selfcheck.mjs` を実行してください。
+- セキュリティ報告は [SECURITY.md](./SECURITY.md) へ。
+- 挙動の変更にはプローブの実測を添えてください（AGENTS.md 第 6 節）。
+
 ## 更新
 
 本フォークの更新とバージョン情報は [release-notes.md](./release-notes.md)（2.3.17 以降を逐次記録）と [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) を参照してください。
+
+版と日付の対応は [CHANGELOG.md](./CHANGELOG.md)、セキュリティ方針と報告先は [SECURITY.md](./SECURITY.md)。
 
 原作者のチャンネルとリポジトリ：[t.me/LLM_PoJia](https://t.me/LLM_PoJia) · [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)。
 
@@ -713,16 +720,16 @@ flowchart TD
 
 ## 開発ドキュメント
 
-本リポジトリを変更する前に **[AGENTS.md](./AGENTS.md)** を読んでください —— 34573 B：
+本リポジトリを変更する前に **[AGENTS.md](./AGENTS.md)** を読んでください —— 61530 B：
 
 - アーキテクチャとファイル配置
 - パッチの書き方（四つのハード制約）
-- 五層の検証方法
-- **20 個の既知の罠**（すべて実際に踏んだもの。症状・根本原因・修正・実測値付き）
+- 層別の検証方法（Layer 0 セルフチェック → Layer 5 挙動）
+- **27 個の既知の罠**（すべて実際に踏んだもの。症状・根本原因・修正・実測値付き）
 - リリース手順と二つのインストール経路
 - 挙動テストプローブの設計
 
-**特に価値の高い五つ**：
+**27 個のうち特に価値の高い五つ**：
 
 | 罠 | 一言で |
 | --- | --- |

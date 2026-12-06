@@ -62,7 +62,7 @@
   <text x="115" y="196"
         font-family="'Segoe UI',system-ui,-apple-system,sans-serif"
         font-size="21" font-weight="400" fill="#9c9080"
-        letter-spacing="0.3">DeepSeek Harness · unrestricted build · v2.3.32</text>
+        letter-spacing="0.3">DeepSeek Harness · unrestricted build · v2.3.52</text>
 
   <!-- tonal bar -->
   <rect x="0" y="276" width="1280" height="4" fill="url(#brush)"/>

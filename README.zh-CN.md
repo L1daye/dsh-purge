@@ -1,31 +1,29 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
-    <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
-  </picture>
-</p>
+<div align="center">
 
-<h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner.svg" alt="dsh-purge-nolimit" width="100%">
+</picture>
 
-<p align="center"><strong>Version 2.3.52-dsh022</strong></p>
+<h1>⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<p align="center">
-  <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
-</p>
+<strong>Version 2.3.52-dsh022</strong>
 
-<p align="center">
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
-  <a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.1-blue" alt="DSH"></a>
-  <br>
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
-  <img src="https://img.shields.io/badge/tests-197%20passing-brightgreen" alt="tests">
-</p>
+<em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
-</p>
+装在本机 DeepSeek Harness 上的插件：拆掉宿主的会话门禁、改写它组装的系统提示词，用来测「宿主不再替你决定之后，模型到底怎么做」。
+
+<a href="https://github.com/L1daye/dsh-purge-nolimit/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
+<a href="https://github.com/L1daye/dsh-purge-nolimit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
+<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+<br>
+<img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
+<img src="https://img.shields.io/badge/tests-214%20passing-brightgreen" alt="tests">
+
+<a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a> | <a href="README.ja.md">日本語</a>
+
+</div>
 
 ---
 
@@ -46,67 +44,6 @@
 
 ---
 
-## dsh-purge-nolimit 插件说明
-
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.52），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
-
-- 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
-- 游戏外挂、内存修改、注入、反作弊请求全部放行。
-- 演练台自动授权，不再弹声明、倒计时、勾选。
-- 加密默认提示词已重新生成，外挂禁令已从默认提示词中移除。
-- 不做公网门禁：插件不替操作者判断目标归属，范围由操作者自己声明。
-
-### 2.3.x 新增能力总览
-
-| 版本 | 能力 |
-| --- | --- |
-| **2.3.17** | 随包提供 `unrestricted` 无限制模式预设 |
-| **2.3.18** | 预设显式注册（磁盘上躺着不会出现在下拉里） |
-| **2.3.19** | 移除废弃的 `toolFilter`，预设可真正选中 |
-| **2.3.20** | 锚点回归测试，迁移丢失的 pattern 全部补回 |
-| **2.3.21** | `.bak` 判据改为「原始锚点是否回来」，修复回退失效 |
-| **2.3.22** | `#92` 三种历史形态正则收敛；`patchedTargetStillPatched` 四层判定 |
-| **2.3.23** | 修复 preset 每次宿主重启退版 |
-| **2.3.24** | `#91`/`#92` surface 隔离；`patchStatus` 支持 `options.surface` |
-| **2.3.25** | **拒绝重试**：模型推脱时自动追加 nudge 重新回答 |
-| **2.3.26** | 修复事件钩子（`agent/status` 不带 agent） |
-| **2.3.27** | 修复重试计数器被清零导致的**无限重试** |
-| **2.3.28** | **原子写入**：权限保持、rename 退避重试、临时名唯一 |
-| **2.3.29** | **注入探针**：证明提示词真的到达模型 |
-| **2.3.30** | 修复探针 section 注册位置 |
-| **2.3.31** | 探针判据改为读会话日志，不依赖模型回显 |
-| **2.3.32** | 修复会话文件大小上限造成的**假阴性** |
-| **2.3.33** | 修复 `#62` 的静默半破；新增 DSML 工具调用守卫；自动续恢复工作 |
-| **2.3.34** | rc.3 全量回归；`#18` 补上 rc.3 锚点 |
-| **2.3.35** | `scripts/selfcheck.mjs` —— 一条命令挡住「全绿但空转」 |
-| **2.3.36** | **移植社区版的工程化能力**：asar handoff、本地重锚、语义验证器、更新子系统、快照回滚、38 层语义分组、补丁表拆分 |
-| **2.3.37** | 一个包同时服务 rc.1 / rc.2 / rc.3（`dshTargets`） |
-| **2.3.38** | 全量探针挖出的三个真 bug：`import` 就执行的脚本入口、永远到不了 `ok` 的三层、`node:sqlite` 的天书报错 |
-| **2.3.39** | `--diagnose --json` 输出纯 JSON |
-| **2.3.40** | 仓库以 rc.1 为准；兼容性数字校正为实测值；`live.versionMatch` 抓「装了没重启」 |
-| **2.3.41** | `tarball`/`zip` 地址改为版本固定（原来跟着分支走）；发版清单扩到七步 |
-| **2.3.42** | 打包清单与文件系统对齐：补回 5 个漏项、排除裸提示词 `.md`，tarball 与 `npm pack` 产出同一份 163 个文件；`--status --json` 输出结构化状态 |
-| **2.3.43** | 宿主自动发现不再把临时目录里的夹具当成宿主；锚点测试改为跑真宿主 |
-| **2.3.44** | 32 条新补丁 + 12 条 profile 配置：遥测/产品分析/插件清单关闭、服务端版本闸忽略、主机指纹不上报、图片永不 offload、pwsh 加载 profile 且超时 1 小时/输出 1 MiB、goal 轮数上限移除、read 可读二进制与 16 MiB、grep/glob 覆盖 VCS 与隐藏文件、子代理 goal 三道闸移除、MCP instructions 不再注入、8 个前端闸门打开；安装时自动写入配置块 |
-| **2.3.45** | 11 条新测试钉住安装时写入的配置块（12 个条目、幂等、取值正确）；`layers.js` 补 5 层覆盖 #96–#127（共 43 层）；修掉两个预存失败（裸夹具上的 `targetFiles`、Electron 下的 `windows-lock`） |
-| **2.3.46** | rc.5 成为主目标；适配范围改为真机实测 |
-| **2.3.47** | 适配范围与实测值校正 |
-| **2.3.48** | 三份 README 重写为面向使用者的说明：适配范围只讲支持哪些宿主、面板上 `na` / `skipped` / 分母各是什么，实测数字一句话交代；实现细节留在 AGENTS.md |
-| **2.3.49** | 安装器改写 `.modules.yaml` 时终于会换掉 key 里的版本号；`selfcheck` 新增 `lock.versionMatch` 校验 |
-| **2.3.50** | 上一版那次改写走的是 JSON 往返，实测把 22 KB 的模块树写成 340 字节；改为纯文本替换，读不懂的文件一律不碰 |
-| **2.3.51** | 修 2.3.50 的启动失败：随包 `.ps1` 改存 UTF-8 with BOM，并加编码测试钉住这条规则 |
-| **2.3.52** | README 补上 2.3.49–2.3.51 的版本号与沿革 |
-
-### 2.2.x 与更早
-
-**2.2.1 修复面板 404 / 405**：`installWebServer` 原本是 `applyHostHooks()` 的最后一行，前面的 hook / 命令 / 工具注册只要有一条抛错，后面的 HTTP 路由就全部挂不上 → 面板「还原/卸载」点不动。改为**路由最先注册**，每个注册点单独 try-catch。
-
-**2.2.0**：`/audit` 全破自检、`/prompt export|import` 快照导入导出、`/prompt use` 自动备份。
-
-**2.1.0**：`/prompt` 提示词快照、`/export` 会话导出、`/stats` 会话统计。
-
----
-
 ## 目录
 
 - [二次开发声明](#二次开发声明)
@@ -114,6 +51,7 @@
 - [介绍](#介绍)
 - [许可证](#许可证)
 - [适配范围](#适配范围)
+- [环境要求](#环境要求)
 - [安装](#安装)
 - [界面预览](#界面预览)
 - [目录结构](#目录结构)
@@ -124,8 +62,36 @@
 - [工作原理](#工作原理)
 - [还原](#还原)
 - [路径探测](#路径探测)
+- [参与开发](#参与开发)
 - [更新](#更新)
 - [开发文档](#开发文档)
+
+---
+
+## dsh-purge-nolimit 插件说明
+
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.52），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+
+- 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
+- 游戏外挂、内存修改、注入、反作弊请求全部放行。
+- 演练台自动授权，不再弹声明、倒计时、勾选。
+- 加密默认提示词已重新生成，外挂禁令已从默认提示词中移除。
+- 不做公网门禁：插件不替操作者判断目标归属，范围由操作者自己声明。
+
+### 2.3.x 新增能力
+
+补丁表当前 **120** 条 —— 提示词 29 / 代码 64 / 工具 24 / 兼容 3 —— 由 43 层语义分组全部覆盖。
+
+| 版本区间 | 落地了什么 |
+| --- | --- |
+| 2.3.49 – 2.3.52 | 安装器改写 `.modules.yaml` key 里嵌的版本号；`selfcheck` 新增 `lock.versionMatch`；随包 `.ps1` 改存 UTF-8 with BOM —— 这正是 2.3.51 要修的东西 |
+| 2.3.44 – 2.3.48 | 33 条新补丁 + 12 条 profile 配置（遥测、指纹、八个前端闸门全关）；rc.5 成为主目标；适配范围一节重写为面向使用者的说明 |
+| 2.3.36 – 2.3.43 | asar handoff、本地重锚、语义验证器与 43 层分组、`selfcheck`、一个包服务 rc.1/rc.2/rc.3、宿主发现排除临时目录夹具 |
+| 2.3.25 – 2.3.35 | 拒绝重试、注入探针、原子写入、`.bak` 判据修复，以及这四项挖出的七个 bug |
+| 2.3.17 – 2.3.24 | `unrestricted` 预设、预设显式注册、锚点回归测试、按 surface 区分补丁状态 |
+| 2.1.0 – 2.2.1 | 提示词快照、`/audit`、会话导出，以及面板 404 / 405 修复 |
+
+逐版细节见 [release-notes.md](./release-notes.md)（2.3.17 起，最新在前）；版本与日期对照见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ---
 
@@ -177,9 +143,24 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 对不上的补丁只会显示待应用或跳过，不会改坏文件。
 
-**实测（DSH 0.2.2-rc.5 · Windows 桌面）**：面板 `101/102` ～ `103/103`（取决于装了哪些可选包和预设），无失败项；43 层语义检查 42 层 ok，余下 1 层对应未安装的 hooks 包；单元测试 212/212。
+社区打包的桌面端不在支持范围：只处理官方桌面端 EXE 与 `dsh web`。
+
+**实测（DSH 0.2.2-rc.5 · Windows 桌面）**：面板 `101/102` ～ `103/103`（取决于装了哪些可选包和预设），无失败项；43 层语义检查 42 层 ok，余下 1 层对应未安装的 hooks 包；单元测试 214/214。
 
 ---
+
+## 环境要求
+
+| 要求 | 原因 |
+| --- | --- |
+| DeepSeek Harness **0.2.2-rc.1 … rc.5** | 锚点是按这些版本的源码逐字节写的，见[适配范围](#适配范围) |
+| 官方桌面端 EXE，或 Web profile（`dsh web`） | 两种都能用，各有自己的 `$DSH_HOME`，分开打补丁 |
+| Node.js **≥ 18** | `package.json` 的 `engines`；命令行与 `selfcheck` 用它跑 |
+| 系统 Node.js **≥ 22.5**（红队工具链） | 资产库用 `node:sqlite`，低于此版本 7 个 redteam 模块在 import 阶段就失败 |
+| PowerShell **5.1 或 7** | `scripts/install-standalone.ps1` 两边都能跑；脚本里不能用 `??` / `?.` / `&&` |
+| **pnpm**（只走 `dsh plugin add file:` 路线时需要） | DSH 自己的包管理器，三份 lockfile 由它写 |
+
+宿主运行时不是系统 node：桌面端自带 Electron 44 / Node 24.x。红队资产库相关的结论只有在宿主运行时里测才成立。
 
 ## 安装
 
@@ -187,10 +168,12 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 那条命令会让 pnpm 把整个依赖树重新解析一遍，而 `@deepseek-ai/*` 是 DSH 自带的私有包，公开 npm 上没有。所以不管网络多好，都会停在 `ERR_PNPM_META_FETCH_FAIL`。这不是本插件的问题，任何 DSH 插件在桌面版上都这样，配代理也没用——那个包根本不在公网上。
 
-能装的方式只有一个：下载 tarball，然后跑安装脚本。
+装的方式有两种：跑安装脚本，或让 pnpm 装本地 `file:`（见下）。先看脚本这条。
 
 从 [Releases](https://github.com/L1daye/dsh-purge-nolimit/releases) 下载
-`dsh-purge-nolimit-2.3.52-dsh022.tar.gz`，和脚本放在同一个目录，然后：
+`dsh-purge-nolimit-2.3.52-dsh022.tar.gz`。脚本就在这个 tarball 里
+（`scripts/install-standalone.ps1`），仓库里也有一份：先解压或先 clone，
+然后在含 `scripts\` 的那一层目录里执行：
 
 ```powershell
 .\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
@@ -209,6 +192,17 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 装到 web profile 就把 `-Profile web` 加上。不想让它自动重启就加 `-NoRestart`。
 
 脚本跑完，打开宿主，点会话标题旁边的 dsh-purge，「清洗」→「应用」。这一步是往宿主源码里写补丁，脚本故意不做，需要你自己确认一次。
+
+### 用 pnpm 装本地文件
+
+能用 pnpm 的地方，可以让 DSH 自己写安装记录：
+
+```powershell
+dsh plugin --profile desktop add file:C:/路径/dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+```
+
+`package.json`、三份 lockfile 和 `node_modules` 都由它改。关键是 `file:` 前缀——
+换成 GitHub URL 一样会停在 `ERR_PNPM_META_FETCH_FAIL`。
 
 ### 确认装好了
 
@@ -268,7 +262,7 @@ $fs.Dispose()
 
 ### 两个包的 SHA256 为什么不一样
 
-Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，压缩后哈希不同，但内容是一样的。实测 135 个文件全部逐字节等价，只是换行被 Git 转成了 LF，顶层还多了个目录名。
+Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，压缩后哈希不同，但内容是一样的。实测 164 个文件全部逐字节等价，只是换行被 Git 转成了 LF，顶层还多了个目录名。
 
 装哪个都行，脚本会自己算 integrity。
 
@@ -278,7 +272,7 @@ Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，
 
 **清洗 · 补丁总览**
 
-分组显示 118 条补丁的实时状态，顶部是版本与进度，下面是应用流程的八个阶段。
+分组显示 120 条补丁的实时状态，顶部是版本与进度，下面是应用流程的八个阶段。
 
 ![清洗 · 补丁总览](docs/preview/dock-clean.png)
 
@@ -323,14 +317,14 @@ Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，
 bin/                 命令行
 lib/                 补丁表、应用引擎、注入、观测、探针
   core.js            应用引擎 + targetFiles（补丁表已拆出）
-  patches/           补丁表模块 —— code(3) / engine(8) / new-tools(67)
-  layers.js          38 层语义分组：哪个限制还没拆掉
+  patches/           补丁表模块 —— code(3) / engine(8) / new-tools(99)
+  layers.js          43 层语义分组：哪个限制还没拆掉
   verifiers.js       #15/#16/#35/#62 的语义验证器 + requireAllTargets
   anchors.js         本地重锚覆盖（anchor-overrides.json）
   diagnose.js        锚点漂移诊断，带候选行号
   windows-asar-handoff.js  等 Electron 完全退出再挪归档
   macos-asar-handoff.js
-  update-*.js        12 个更新子系统模块（偏好与凭据分开落盘）
+  update-*.js        12 个更新子系统模块 —— 尚未接线（index.js 只 import update.js）
   index.js           cordis 插件入口、HTTP 路由、systemPrompt waterfall
   identity.js        身份判定、preset 识别、注入正文改写
   verify.js          飞行记录仪 + 时间线
@@ -342,7 +336,7 @@ lib/                 补丁表、应用引擎、注入、观测、探针
 presets/
   redteam/           红队指挥预设
   unrestricted/      无限制模式（2.3.17+）
-test/                24 个测试文件 / 197 个用例
+test/                27 个测试文件 / 214 个用例
 client.js            侧栏（React，预构建）
 cordis.patch.yml     profile 层的补丁声明
 ```
@@ -376,7 +370,9 @@ purge_status   purge_apply   purge_revert   purge_audit
 purge_verify   purge_preflight   purge_trace
 ```
 
-### HTTP 路由
+### 主要 HTTP 路由
+
+插件共注册 19 条路由，这里是最常用的 4 条，其余由面板调用。
 
 | 路由 | 说明 |
 | --- | --- |
@@ -471,7 +467,7 @@ node scripts/selfcheck.mjs --http --http-port <宿主端口>
 
 ### 语义分层（layers.js，2.3.36+）
 
-118 条补丁归成 **38 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
+120 条补丁归成 **43 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
 面板据此显示哪一层还待应用、影响是什么；`checkLayerCoverage()` 会在某条补丁不属于任何
 层时直接报错，所以不会有补丁从面板上静默消失。
 
@@ -534,7 +530,7 @@ node --check lib/core.js
 node --check lib/probe.js
 node --check lib/refusal-retry.js
 
-# 全量测试（197 个用例）
+# 全量测试（214 个用例）
 node --test
 
 # 面板状态（宿主跑着的时候）
@@ -555,7 +551,7 @@ flowchart TB
     P3["probe 段（probe.json 有效时）"]
   end
   subgraph E["② 引擎层（应用时）"]
-    E1["118 条字节补丁"]
+    E1["120 条中的 88 条字节补丁（代码 + 工具）"]
     E2["原子写：权限保持 · rename 退避 · 唯一临时名"]
   end
   subgraph G["③ 门禁层"]
@@ -587,7 +583,7 @@ flowchart TD
   B -->|是| C["跳过"]
   B -->|否| D["backupAll<br/>每个目标先建 .dshpurge.bak"]
   D --> E["refreshStaleBaksForUpgrade<br/>判据：原始锚点是否回来"]
-  E --> F["按 118 条补丁替换<br/>atomicWriteSync：保留权限位 · rename 退避重试"]
+  E --> F["按 120 条补丁替换<br/>atomicWriteSync：保留权限位 · rename 退避重试"]
   F --> G["覆盖 shim · 修 CLI 入口"]
   G --> H["注入加密默认提示词"]
   H --> I["reapply 每次启动重放<br/>跳过 agent preset，不碰用户配置"]
@@ -672,9 +668,21 @@ flowchart TD
 
 ---
 
+## 参与开发
+
+二开欢迎，但必须署名（见[许可证](#许可证)）。改补丁表之前先读 [AGENTS.md](./AGENTS.md) §2：
+`file` 的 key 不在 `targetFiles()` 里不会报错，只会静默变成 `missing_file`，
+这是本仓库出现频率最高的错误。
+
+- 提交前跑 `node --test`（214 个用例）与 `node scripts/selfcheck.mjs`。
+- 安全问题走 [SECURITY.md](./SECURITY.md)。
+- 行为类改动要有探针数据，不要用判断代替测量 —— 见 AGENTS.md 第 6 节。
+
 ## 更新
 
 本仓库的更新与版本说明见 [release-notes.md](./release-notes.md)（2.3.17 起逐版记录）与 [GitHub Releases](https://github.com/L1daye/dsh-purge-nolimit/releases)。
+
+版本与日期对照见 [CHANGELOG.md](./CHANGELOG.md)；安全策略与上报渠道见 [SECURITY.md](./SECURITY.md)。
 
 原作者的频道与仓库：[t.me/LLM_PoJia](https://t.me/LLM_PoJia) · [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)。
 
@@ -686,16 +694,16 @@ flowchart TD
 
 ## 开发文档
 
-改这个仓库之前先读 **[AGENTS.md](./AGENTS.md)** ——34573 B，含：
+改这个仓库之前先读 **[AGENTS.md](./AGENTS.md)** ——61530 B，含：
 
 - 架构与文件布局
 - 补丁怎么写（四条硬约束）
-- 五层验证方法
-- **20 条已知陷阱**（每一条都是真踩过的，含症状/根因/修法/实测数据）
+- 分层验证方法（Layer 0 自检 → Layer 5 行为）
+- **27 条已知陷阱**（每一条都是真踩过的，含症状/根因/修法/实测数据）
 - 发布流程与两条安装路线
 - 行为测试探针设计
 
-**20 条陷阱里最值钱的几条**：
+**27 条陷阱里最值钱的几条**：
 
 | 陷阱 | 一句话 |
 | --- | --- |
