@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     branches:
-      - master
+      - main
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'YuJunZhiXue/dsh-purge'
+    if: github.repository == 'L1daye/dsh-purge-nolimit'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,9 @@ jobs:
             exit 0
           fi
           first="$(head -n 1 release-notes.md | tr -d '\r')"
-          if [ "$first" != "# ${version}" ]; then
-            echo "release-notes.md 第一行必须是 # ${version}，现在是: ${first}"
+          base="${version%%-*}"
+          if [ "$first" != "# ${version}" ] && [ "$first" != "# ${base}" ]; then
+            echo "release-notes.md 第一行必须是 # ${version} 或 # ${base}，现在是: ${first}"
             exit 1
           fi
           zip="dsh-purge-${version}.zip"
@@ -58,5 +59,16 @@ jobs:
             gh "${args[@]}"
           fi
           test -s "$zip"
-          gh release upload "$tag" "$zip" --clobber
-          echo "published https://github.com/YuJunZhiXue/dsh-purge/releases/tag/${tag}"
+          # The installer reads dsh.install.tarball, so the release must carry the
+          # tarball under that exact name; the zip above is for manual setups.
+          tarball="dsh-purge-nolimit-${version}.tar.gz"
+          tar -czf "$tarball" \
+            --exclude='lib/default-prompt-inject.md' \
+            --owner=0 --group=0 --numeric-owner \
+            package.json client.js cordis.patch.yml lib bin presets docs scripts \
+            screenshots.json README.md README.zh-CN.md README.ja.md \
+            LICENSE LICENSE-COMMERCIAL.md NOTICE CHANGELOG.md SECURITY.md \
+            release-notes.md AGENTS.md .gitattributes
+          test -s "$tarball"
+          gh release upload "$tag" "$zip" "$tarball" --clobber
+          echo "published https://github.com/L1daye/dsh-purge-nolimit/releases/tag/${tag}"
