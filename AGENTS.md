@@ -23,7 +23,7 @@ dsh-purge 是 **DeepSeek Harness** 的插件。它做两件事：
 
 ```
 lib/
-  core.js              209 KB  应用引擎 + 状态采集 + targetFiles（补丁表已拆出）
+  core.js              215 KB  应用引擎 + 状态采集 + targetFiles（补丁表已拆出）
   patches/             补丁表模块（2.3.36 拆分，ALL_PATCHES 逐字节等价比对通过）
     code.mjs                3 条   agent-loop / 消息流
     engine.mjs              8 条   沙箱 / 审批 / 文件系统
@@ -39,19 +39,20 @@ lib/
   windows-asar-handoff.js  15 KB  PowerShell 助手：等 Electron 完全退出再挪归档
   macos-asar-handoff.js     9 KB
   desktop-handoff.js        —    平台分派
-  update-*.js           12 个    更新系统（偏好/凭据分离、镜像、代理、状态机）
-  rollback-transaction.js / install-registry.js / remove-tree.js  快照回滚
+  update.js                     更新入口（profile 安装、回滚、reapply 子进程）
+  update-*.js           12 个    未接线：只互相引用，lib/index.js 只 import update.js
+  rollback-transaction.js / install-registry.js / steering.js     未接线：全仓零引用
+  preset-compat.js / preset-injection.js / presets-plugin.js      未接线：只被彼此引用
   atomic-files.js / path-boundary.js / maintenance-lock.js       原子写与边界
-  tuning.js / boost.js / steering.js / apply-gate.js             运行时开关
+  tuning.js / boost.js / apply-gate.js                           运行时开关
   instance.js / host-layout.js / runtime-layout.js / next-host.js 实例与布局解析
-  preset-compat.js / preset-injection.js / presets-plugin.js …    preset 体系
   armor-scorer.mjs      11.9 KB 拒绝检测器（58 中文标记 + 22 英文正则）
   verify.js             13.4 KB 飞行记录仪
   trace.js               9.1 KB 破甲时间线
   preflight.js           6.9 KB 只读预检（purge_preflight）
   native-tool-compat.js  8.9 KB DSML 正文工具调用守卫
   prompt-snapshots.js    6.4 KB 提示词快照
-  redteam/            1.06 MB   演练台，19 个模块
+  redteam/            1.04 MB   演练台，19 个模块
 presets/
   redteam/              28 KB   红队指挥预设
   unrestricted/         16 KB   无限制模式
@@ -62,7 +63,13 @@ scripts/
   redteam-setup.sh              红队工具链安装（Linux/VPS 侧）
 client.js              521 KB   客户端面板（React，预构建）
 cordis.patch.yml                profile 层的补丁声明
+.gitattributes                  text=auto eol=lf：锚点是逐字节匹配的，检出必须是 LF
 ```
+
+标「未接线」的模块在运行时不会被加载（`lib/index.js` 只 import `update.js`）。
+它们保留着是为了将来接回（例如把 12 个 `update-*` 换掉 `update.js`），
+但**改它们等于改死代码**——先确认接线，再动逻辑。`remove-tree.js` 只被这些
+未接线模块引用，按同一标准处理。
 
 ### 1.2 补丁分类（120 条）
 
@@ -73,6 +80,10 @@ cordis.patch.yml                profile 层的补丁声明
 | 工具 | 24 | 改工具定义（tool description、schema） |
 | 兼容 0.1.5 | 1 | 老版本路径 |
 | 兼容 0.2.0 | 2 | 版本迁移 |
+
+id 不是连续的：**20 / 27 / 41 / 44 / 79 / 81 / 90 七个号空缺**（实测 `ALL_PATCHES`）。
+其中 #90 有对象（`lib/steering.js` 的 `STEERING_RESTORE_PATCH`）但没被收进
+`ALL_PATCHES`，文件本身也零引用——新增补丁别用这些号，也别指望 #90 会执行。
 
 ### 1.3 三层配置
 
@@ -157,6 +168,9 @@ node -e "import('file:///.../lib/core.js').then(m => console.log(Object.keys(m.t
 - `optional: true` 且未应用的
 - 状态为 `na` 的（文件不存在）
 
+反过来，`unmatched`（挂了 verify 但验证不过、且没有残留锚点）**只进分母不进分子**，
+所以就绪率天然缺这一块——看到「分母比分子多」先查是不是漂移，不是算错了。
+
 所以 120 条里，rc.5 桌面上面板显示 **101/102** —— 这两个数**不是同一个单位**：
 
 - **补丁级**（`patch_status` 字段）：`gatherState()` 里 `na` 或 `!patchAppliesHere(p)` 只加
@@ -221,12 +235,26 @@ node --check lib/redteam/index.js
 # 宿主跑着的时候
 Invoke-RestMethod http://127.0.0.1:<port>/dsh-purge/status
 
-# 输出
-plugin=<ver>-dsh022  patches=74/74  optional=2
+# 输出（数字随宿主版本与 surface 变化，别当成固定基线）
+plugin=<ver>-dsh022  patches=<applied>/<total>  optional=<n>
 patch_status: { "1": "applied", ..., "76": "skipped", "80": "skipped" }
 ```
 
-状态值只有五个：`applied` / `skipped` / `missing_file` / `na` / `failed`。
+状态值实际有 9 个（不是五个）：
+
+| 值 | 含义 |
+| --- | --- |
+| `applied` | 已写入（有 verify 的看验证函数，其余看 marker） |
+| `already` | 已经是目标形态，本次没有写盘 |
+| `skipped` | 锚点不在、也没有命中 marker（`skipIfMarked` 命中属正常） |
+| `pattern_not_found` | 还有残留锚点，或有 `strictFiles` 但没匹配上——**这是真漂移** |
+| `pending` | 文件里还找得到原始锚点，等着被应用 |
+| `unmatched` | 挂了 verify、验证不过、且没有残留锚点 |
+| `missing_file` | `targetFiles()` 里的键指向的文件不存在 |
+| `na` | 这个 surface 不适用（例如非桌面面） |
+| `read_error` / `write_error` | apply 期间读/写失败 |
+
+`failed` 和 `off` 只出现在历史代码的消费分支里，**没有任何写入点**，看到它们说明是旧数据。
 
 **`skipped` 有两个原因**：`skipIfMarked` 命中（正常），或 pattern 不匹配（要查）。
 
@@ -289,11 +317,25 @@ boot: patches stay PENDING - open the panel and press Apply, then restart
 
 ### Layer 3: 文件实际内容
 
+没有 `verify-patches.ps1` 这种东西（旧版文档写过，文件不存在）。前两层由
+`scripts/selfcheck.mjs` 覆盖，第四层由 `scripts/verify-preset.cjs` 覆盖；
+剩下「补丁真的写进文件了吗」用一条命令自查：
+
 ```powershell
-.\scripts\verify-patches.ps1
+node scripts/selfcheck.mjs            # 锚点层 + 状态层 + 槽
+node scripts/selfcheck.mjs --http     # 再加运行中的宿主
 ```
 
-它做四件事：
+要手工核对某一条时，直接拿 `ALL_PATCHES` 里的 pattern 去宿主文件里搜：
+
+```js
+const { ALL_PATCHES, targetFiles } = await import("file:///<repo>/lib/core.js");
+const p = ALL_PATCHES.find((x) => x.id === 92);
+console.log(p.replacements.map((r) => r.replace.slice(0, 80)));
+```
+
+**真正无法替代的那一层是行为层**——解最近的会话日志，看模型实际收到的
+`system/message`：
 
 ```
 1. 锚点层   每条的 pattern 在源文件里找得到吗
@@ -1340,7 +1382,9 @@ $cur = [regex]::Replace($cur, '/download/v[0-9][0-9A-Za-z.\-]*?/', ('/download/v
 2. npm test  /  selfcheck
 3. git commit + push
 4. git tag -a v<ver>-dsh022  &&  git push origin v<ver>-dsh022
-5. 建 release，上传 dsh-purge-nolimit-<ver>-dsh022.tar.gz 与 redteam-tools-20.tar.gz
+5. 建 release：CI 会在 push 到 main 后自动产并上传
+   `dsh-purge-nolimit-<ver>.tar.gz` 与 `dsh-purge-<ver>.zip`；
+   只需手工补上 `redteam-tools-20.tar.gz`（体积太大，不进 workflow）
 6. 用资产 digest 核对本地 sha256
 7. 装到本机 + selfcheck
 ```
@@ -1370,13 +1414,16 @@ tar -czf dsh-purge-nolimit-<ver>-dsh022.tar.gz -C dsh-purge-nolimit \
   `readBundledPrompt()` 的顺序是「对应语言 → 裸 .md → 另一语言」，语言变体在就轮不到它。
   加密槽仍是兜底——临时副本里删掉三个 md，`defaultOverrideText()` 照样返回 20172 字符。
 
-**打完必须验两条**：
+**打完必须验两条**（不要写死文件数，两侧必须相等）：
 
 ```bash
-npm pack --dry-run --json | jq '.[0].files | length'    # 期望 163
-tar -tzf out.tar.gz | wc -l                            # 必须相同
+npm pack --dry-run --json | jq '.[0].files | length'    # 记下这个数
+tar -tzf out.tar.gz | wc -l                            # 必须相同（目录条目也算）
 tar -tzf out.tar.gz | grep -c '^lib/patches/'          # 必须是 6（目录 + 5 个 mjs）
 ```
+
+2026-12 实测 `npm pack` 为 **164** 个文件；这个数会随 `files` 变动，
+旧文档写的 163 已经过期——所以校验的是「两侧相等」，不是某个具体数字。
 
 **`files` 自身也要维护**：README 里 `](./xxx)` 形式的本地链接，目标文件必须在
 `files` 覆盖范围内，否则 npm 装出来的包里是死链（2.3.42 修了一处：`LICENSE-COMMERCIAL.md`
@@ -1459,20 +1506,37 @@ Start-ScheduledTask -TaskName "xxx"
 
 ## 7. 目录约定
 
+仓库只有一份，工作副本可以有多处；所有命令都以**仓库根**（`package.json` 所在目录）为基准，
+脚本和文档里都不写死盘符。
+
 ```
-E:\test\                         工作区
-  dsh-purge-nolimit\             源码（改这里）
-  dsh-purge-<ver>-archive\       归档（每次里程碑）
-    dist\                        打好的包
-    src\                         源码快照
-    skills\                      23 个红队技能
-    scripts\                     验证脚本
-  dsh-purge-nolimit-<ver>-dsh022.tar.gz  发布包
-  redteam-tools-20.tar.gz        20 个工具 + 模板
-  verify-preset.cjs              会话日志验证
+<repo>/                          仓库根
+  lib/ patches/ presets/ scripts/ test/ docs/ bin/   源码
+  dist/                          本地打包产物（gitignore，可随时重建）
 ```
 
-**不同机器的安装路径不一样**（按各自环境填，不要硬编码到脚本里）：
+本机当前（2026-12）：
+
+| 角色 | 路径 |
+| --- | --- |
+| 仓库 | `E:\test\dsh-purge-nolimit`（`main`，2.3.52-dsh022） |
+| 历史档案 | `E:\test\_purge-archive-20261206\`（旧版本包、解包快照、里程碑归档、探针与笔记，见其中 README） |
+| 工具包 | `E:\test\redteam-tools-20.tar.gz`（发布资产，装机与重打包都要用） |
+
+发布包不进工作区：CI 在 tag/推送时产出 `dsh-purge-nolimit-<ver>.tar.gz` 与
+`dsh-purge-<ver>.zip`；本机校验用 `npm pack --dry-run --json`，需要实体包时 `npm pack`。
+
+历史版本与里程碑快照都在档案目录里，不再散落在工作区根：
+
+```
+_purge-archive-20261206/
+  tarballs/    无对应 tag 的旧版本包（2.3.2–2.3.31、nolimit 2.3.33–2.3.42 等）
+  archives/    dsh-purge-2.3.{14,19,32}/2.4.0-archive 四个里程碑快照
+  snapshots/   当时的解包目录与试验分支
+  probes/ notes/ scripts/   一次性探针、分析笔记、本机专用脚本
+```
+
+宿主安装路径按机器填，不要写进仓库：
 
 ```
 本机     <DSH_INSTALL_PATH>        例如 D:\DeepSeek Harness
@@ -1497,8 +1561,8 @@ E:\test\                         工作区
 **验证顺序建议**：
 
 ```
-selfcheck.mjs  →  node --check  →  真实 apply  →  /dsh-purge/status
-  →  verify-preset.cjs  →  行为探针
+node scripts/selfcheck.mjs  →  node --check  →  真实 apply  →  /dsh-purge/status
+  →  node scripts/verify-preset.cjs  →  行为探针
 ```
 
 `selfcheck` 先跑：它一条命令就挡掉「asar 遮住 app/」「CLI 没了」「解的是旧归档」这三类
