@@ -45,14 +45,24 @@ jobs:
             echo "release-notes.md 第一行必须是 # ${version} 或 # ${base}，现在是: ${first}"
             exit 1
           fi
+          # GitHub caps a release body at 125000 characters. release-notes.md is the
+          # full historical record and is larger than that, so publish only the
+          # current version's section (from the first heading to the next heading).
+          awk 'NR > 1 && /^# /{exit} {print}' release-notes.md | tr -d '\r' > release-body.md
+          test -s release-body.md
+          body_bytes="$(wc -c < release-body.md)"
+          if [ "$body_bytes" -gt 120000 ]; then
+            echo "current release section is ${body_bytes} bytes, too close to GitHub's 125000 limit"
+            exit 1
+          fi
           zip="dsh-purge-${version}.zip"
           if git rev-parse -q --verify "refs/tags/${tag}^{}" >/dev/null; then
             commit="$(git rev-parse "refs/tags/${tag}^{}")"
             git archive --format=zip --prefix="dsh-purge-${version}/" --output="$zip" "$commit"
-            gh release create "$tag" --title "$tag" --notes-file release-notes.md
+            gh release create "$tag" --title "$tag" --notes-file release-body.md
           else
             git archive --format=zip --prefix="dsh-purge-${version}/" --output="$zip" HEAD
-            args=(release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file release-notes.md)
+            args=(release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file release-body.md)
             case "$version" in
               *beta*|*alpha*|*rc*) args+=(--prerelease) ;;
             esac
