@@ -7,7 +7,7 @@
 
 <h1>⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<strong>Version 2.3.52-dsh022</strong>
+<strong>Version 2.4.0-dsh030</strong>
 
 <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
 
@@ -15,7 +15,7 @@
 
 <a href="https://github.com/L1daye/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
 <a href="https://github.com/L1daye/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
-<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.2-blue" alt="DSH"></a>
 <br>
 <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -70,7 +70,7 @@
 
 ## dsh-purge-nolimit 插件说明
 
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.3.52），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.4.0），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
 
 - 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
 - 游戏外挂、内存修改、注入、反作弊请求全部放行。
@@ -78,12 +78,13 @@
 - 加密默认提示词已重新生成，外挂禁令已从默认提示词中移除。
 - 不做公网门禁：插件不替操作者判断目标归属，范围由操作者自己声明。
 
-### 2.3.x 新增能力
+### 2.4 与 2.3.x 新增能力
 
-补丁表当前 **120** 条 —— 提示词 29 / 代码 64 / 工具 24 / 兼容 3 —— 由 43 层语义分组全部覆盖。
+补丁表有 **120** 条源条目 —— 提示词 29 / 代码 64 / 工具 24 / 兼容 3 —— 由 43 层语义分组覆盖。在 DSH 0.3.0-rc.2 上适配层会停用 7 条已无落点的条目，实际生效 **113** 条。
 
 | 版本区间 | 落地了什么 |
 | --- | --- |
+| 2.4.0 | DSH 0.3.0-rc.2 适配层（`lib/patches/adapt-030.mjs`）：重锚或改道 29 条、停用 7 条无落点条目（120 → 113 条生效）；新增 `dsh-tools` shared chunk、遥测环境、Cookie 命名、文件操作等目标键；保留经典 dsh-purge 面板（清洗 / 演练台）与补丁板块。Windows 桌面实测：109 applied / 4 `na`，面板 `100/100` |
 | 2.3.49 – 2.3.52 | 安装器改写 `.modules.yaml` key 里嵌的版本号；`selfcheck` 新增 `lock.versionMatch`；随包 `.ps1` 改存 UTF-8 with BOM —— 这正是 2.3.51 要修的东西 |
 | 2.3.44 – 2.3.48 | 33 条新补丁 + 12 条 profile 配置（遥测、指纹、八个前端闸门全关）；rc.5 成为主目标；适配范围一节重写为面向使用者的说明 |
 | 2.3.36 – 2.3.43 | asar handoff、本地重锚、语义验证器与 43 层分组、`selfcheck`、一个包服务 rc.1/rc.2/rc.3、宿主发现排除临时目录夹具 |
@@ -97,7 +98,7 @@
 
 ## 介绍
 
-**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.3.52** 以 **DSH 0.2.2-rc.5** 为主目标，同一个包也覆盖 rc.1 / rc.2 / rc.3。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
+**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.4.0-dsh030** 以 **DSH 0.3.0-rc.2** 为主目标（Windows 桌面已实测）。旧版 **2.3.52-dsh022** 线继续服务 DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
 
 Harness 不只是把问题交给模型。它还会在运行时改提示词、审批门、沙箱和会话格式。只看「模型答不答」，会把宿主拦截误当成模型拒绝。这个插件在你自己的安装里把这两层分开，用来做受控评测，也用来看默认策略该不该收紧。
 
@@ -125,12 +126,12 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 ## 适配范围
 
-支持 DSH **0.2.2-rc.1 到 rc.5**，主目标 **rc.5**。官方 **Web**（`dsh web`）和官方**桌面端**（EXE）都能用，两边分开装、分开应用。
+当前主目标是 **DSH 0.3.0-rc.2**，由 **2.4.0-dsh030** 支持并在 Windows 桌面实测；旧版 DSH **0.2.2-rc.1 到 rc.5** 继续使用 **2.3.52-dsh022**。官方 **Web**（`dsh web`）和官方**桌面端**（EXE）都能用，两边分开装、分开应用。
 
 | 宿主版本 | 用哪个版本 |
 | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.52**（主目标） |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.52** |
+| **DSH 0.3.0-rc.2** | **2.4.0-dsh030**（主目标；Windows 桌面已实测） |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5** | **2.3.52-dsh022**（旧版线） |
 | DSH 0.2.1-rc.x | 2.2.x 或更早 |
 | DSH 0.2.0-rc.2 | 1.1.40+ |
 | DSH 0.1.7（含 rc.1 / rc.2） | 1.1.39 及更早 |
@@ -145,7 +146,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 社区打包的桌面端不在支持范围：只处理官方桌面端 EXE 与 `dsh web`。
 
-**实测（DSH 0.2.2-rc.5 · Windows 桌面）**：面板 `101/102` ～ `103/103`（取决于装了哪些可选包和预设），无失败项；43 层语义检查 42 层 ok，余下 1 层对应未安装的 hooks 包；单元测试 214/214。
+**实测（DSH 0.3.0-rc.2 · Windows 桌面，2.4.0-dsh030）**：面板 `100/100`，4 条 `na`（hooks 包不再随宿主发布），待处理 0、跳过 0；可用的 109 条补丁条目全部 applied；单元测试 214/214。**历史基线 — DSH 0.2.2-rc.5（2.3.52-dsh022）**：面板 `101/102` ～ `103/103`（取决于可选包）。
 
 ---
 
@@ -153,7 +154,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 | 要求 | 原因 |
 | --- | --- |
-| DeepSeek Harness **0.2.2-rc.1 … rc.5** | 锚点是按这些版本的源码逐字节写的，见[适配范围](#适配范围) |
+| DeepSeek Harness **0.3.0-rc.2**（主目标）；旧版 **0.2.2-rc.1 … rc.5** 走 2.3.52 | 锚点按这些版本的源码逐字节写；0.3.0 的差异由 `lib/patches/adapt-030.mjs` 适配，见[适配范围](#适配范围) |
 | 官方桌面端 EXE，或 Web profile（`dsh web`） | 两种都能用，各有自己的 `$DSH_HOME`，分开打补丁 |
 | Node.js **≥ 18** | `package.json` 的 `engines`；命令行与 `selfcheck` 用它跑 |
 | 系统 Node.js **≥ 22.5**（红队工具链） | 资产库用 `node:sqlite`，低于此版本 7 个 redteam 模块在 import 阶段就失败 |
@@ -171,12 +172,12 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 装的方式有两种：跑安装脚本，或让 pnpm 装本地 `file:`（见下）。先看脚本这条。
 
 从 [Releases](https://github.com/L1daye/dsh-purge/releases) 下载
-`dsh-purge-nolimit-2.3.52-dsh022.tar.gz`。脚本就在这个 tarball 里
+`dsh-purge-nolimit-2.4.0-dsh030.tar.gz`。脚本就在这个 tarball 里
 （`scripts/install-standalone.ps1`），仓库里也有一份：先解压或先 clone，
 然后在含 `scripts\` 的那一层目录里执行：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz
 ```
 
 脚本会走完这些步骤：备份现有配置和插件目录，停宿主，算 tarball 的 SHA512，解压到 `node_modules\dsh-purge`，改 profile 的 `package.json`，改写三份 lockfile，检查 `cordis.patch.yml`，最后把宿主拉起来。
@@ -198,7 +199,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 能用 pnpm 的地方，可以让 DSH 自己写安装记录：
 
 ```powershell
-dsh plugin --profile desktop add file:C:/路径/dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+dsh plugin --profile desktop add file:C:/路径/dsh-purge-nolimit-2.4.0-dsh030.tar.gz
 ```
 
 `package.json`、三份 lockfile 和 `node_modules` 都由它改。关键是 `file:` 前缀——
@@ -213,7 +214,7 @@ $port = <宿主端口>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-rc.5 上看到 `plugin=2.3.52-dsh022` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
+DSH 0.3.0-rc.2 上看到 `plugin=2.4.0-dsh030` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
 
 更稳的做法是跑随包自带的自检，它还能挡住面板看不出来的那几类失败：
 
@@ -237,13 +238,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 然后改 `$prof\package.json`，加两处。`dependencies` 里加一行：
 
 ```json
-"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.3.52-dsh022.tar.gz"
+"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.4.0-dsh030.tar.gz"
 ```
 
 `dsh.profile.bundles` 数组末尾追加 `"dsh-purge"`。
@@ -272,13 +273,13 @@ Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，
 
 **清洗 · 补丁总览**
 
-分组显示 120 条补丁的实时状态，顶部是版本与进度，下面是应用流程的八个阶段。
+分组显示补丁的实时状态（0.3.0-rc.2 上 113 条生效、面板合并为 100 行），顶部是版本与进度，下面是应用流程的八个阶段。
 
 ![清洗 · 补丁总览](docs/preview/dock-clean.png)
 
 **补丁详情**
 
-展开后的逐条状态。下图是提示词层 22 条全部「已应用」。
+展开后的逐条状态。下图是提示词层 24 条全部「已应用」。
 
 ![补丁详情](docs/preview/settings.png)
 
@@ -296,7 +297,7 @@ Releases 里的 tarball 和 GitHub 页面「Download ZIP」拿到的源码包，
 
 **演练台 · 资产测绘**
 
-扫描结果按易打性排序，可筛选端口、指纹、内外网。
+资产测绘页；全新 profile 还没有靶标时，先显示新建靶标的引导。
 
 ![演练台 · 资产测绘](docs/preview/dock-assets.png)
 
@@ -467,7 +468,7 @@ node scripts/selfcheck.mjs --http --http-port <宿主端口>
 
 ### 语义分层（layers.js，2.3.36+）
 
-120 条补丁归成 **43 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
+120 条补丁（0.3.0 上 113 条生效）归成 **43 层**，每层回答的是「哪个限制还卡着」，而不是「这一行改没改」。
 面板据此显示哪一层还待应用、影响是什么；`checkLayerCoverage()` 会在某条补丁不属于任何
 层时直接报错，所以不会有补丁从面板上静默消失。
 

@@ -7,7 +7,7 @@
 
 <h1>⚔️ DeepSeek Harness Red-Team Toolkit (dsh-purge-nolimit)</h1>
 
-<strong>Version 2.3.52-dsh022</strong>
+<strong>Version 2.4.0-dsh030</strong>
 
 <em>DeepSeek Harness, unrestricted: no range gate, no cheat blocking, no approval popups. Jailbreak for every model — dsh-purge-nolimit.</em>
 
@@ -15,7 +15,7 @@ A plugin for the DeepSeek Harness on your own machine: it removes the host's ses
 
 <a href="https://github.com/L1daye/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/L1daye/dsh-purge-nolimit?logo=github&label=Stars" alt="GitHub stars"></a>
 <a href="https://github.com/L1daye/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
-<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+<a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.2-blue" alt="DSH"></a>
 <br>
 <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -70,7 +70,7 @@ Everything below is **removal of gates plus new capability** — no upstream fea
 
 ## About dsh-purge-nolimit
 
-This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
+This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.4.0). It starts from upstream dsh-purge 1.1.82, removes every session gate and approval dialog, and has been iterated on since. Relative to the original:
 
 - Public / private / domain targets are all allowed; no IP-range gate.
 - Game cheats, memory modification, injection and anti-cheat bypass are allowed.
@@ -78,12 +78,13 @@ This is **dsh-purge-nolimit**, the unrestricted build of dsh-purge (2.3.52). It 
 - The encrypted default prompt was regenerated; the cheat ban was removed from it.
 - No public-network gate: the plugin does not judge target ownership for you. Scope is whatever the operator declares.
 
-### What's new in 2.3.x
+### What's new in 2.4 and 2.3.x
 
-The patch table stands at **120** — 29 prompt / 64 code / 24 tool / 3 compatibility — and 43 semantic layers cover every one of them.
+The patch table has **120** source entries — 29 prompt / 64 code / 24 tool / 3 compatibility — grouped into 43 semantic layers. On DSH 0.3.0-rc.2 the adapter retires seven entries whose targets no longer exist, leaving **113 effective** entries.
 
 | Range | What landed |
 | --- | --- |
+| 2.4.0 | DSH 0.3.0-rc.2 adapter (`lib/patches/adapt-030.mjs`): re-anchors or redirects 29 entries and retires 7 whose targets no longer exist (120 → 113 effective); new targets for the `dsh-tools` shared chunk, analytics environment, cookie naming and file operations; classic dsh-purge dock with 清洗 / 演练台 and the patch panel kept. Measured on Windows desktop: 109 applied / 4 `na`, panel `100/100` |
 | 2.3.49 – 2.3.52 | Installer rewrites the version embedded in `.modules.yaml` keys; `selfcheck` gains `lock.versionMatch`; packaged `.ps1` files are UTF-8 with BOM, which is what 2.3.51 had to fix |
 | 2.3.44 – 2.3.48 | 33 new patches plus 12 profile config entries (telemetry, fingerprinting and eight frontend gates off); rc.5 becomes the primary target; the compatibility section is rewritten as user documentation |
 | 2.3.36 – 2.3.43 | asar handoff, local re-anchoring, semantic verifiers and 43 layers, `selfcheck`, one build for rc.1/rc.2/rc.3, temp-directory fixtures excluded from host discovery |
@@ -97,7 +98,7 @@ Per-version detail: [release-notes.md](./release-notes.md) (newest first, since 
 
 ## What this is
 
-**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.3.52** targets **DSH 0.2.2-rc.5**, and the same build also covers rc.1 / rc.2 / rc.3. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
+**dsh-purge** is a red-team evaluation plugin for the official [DeepSeek Harness](https://www.deepseek.com/harness/) installed on your own machine. Version **2.4.0-dsh030** targets **DSH 0.3.0-rc.2** (Windows desktop verified). The legacy **2.3.52-dsh022** line remains for DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5. Both official **Web** (`dsh web`) and the official **desktop** EXE are supported — installed and applied separately.
 
 Harness does more than hand questions to a model. At runtime it rewrites prompts, approval gates, sandbox rules and session framing. Judging only "did the model answer" conflates host interception with model refusal. This plugin separates those two layers inside your own installation, for controlled evaluation and to see whether the default posture should be tightened.
 
@@ -125,12 +126,12 @@ Commercial and fork licensing: [LICENSE-COMMERCIAL.md](./LICENSE-COMMERCIAL.md).
 
 ## Supported hosts
 
-DSH **0.2.2-rc.1 through rc.5** are supported, with **rc.5** as the primary target. Both the official **Web** profile (`dsh web`) and the official **desktop** EXE work; they are installed and applied separately.
+DSH **0.3.0-rc.2** is the primary target of **2.4.0-dsh030**, verified on Windows desktop. The legacy DSH **0.2.2-rc.1 through rc.5** line stays on **2.3.52-dsh022**. Both the official **Web** profile (`dsh web`) and the official **desktop** EXE work; they are installed and applied separately.
 
 | Host | Use |
 | --- | --- |
-| **DSH 0.2.2-rc.5** | **2.3.52** (primary target) |
-| **DSH 0.2.2-rc.1 / rc.2 / rc.3** | **2.3.52** |
+| **DSH 0.3.0-rc.2** | **2.4.0-dsh030** (primary target; Windows desktop verified) |
+| **DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5** | **2.3.52-dsh022** (legacy line) |
 | DSH 0.2.1-rc.x | 2.2.x or earlier |
 | DSH 0.2.0-rc.2 | 1.1.40+ |
 | DSH 0.1.7 (incl. rc.1 / rc.2) | 1.1.39 and earlier |
@@ -145,7 +146,7 @@ A patch that no longer matches is only ever reported as pending or skipped; it n
 
 Community desktop builds are out of scope: only the official desktop EXE and `dsh web` are patched.
 
-**Measured on DSH 0.2.2-rc.5 · Windows desktop**: panel `101/102` to `103/103` depending on which optional packages and presets are installed, with no failures; 42 of 43 semantic layers ok, the remaining one being the uninstalled hooks packages; 214/214 unit tests.
+**Measured on DSH 0.3.0-rc.2 · Windows desktop (2.4.0-dsh030)**: panel `100/100`, 4 `na` (the hooks packages are no longer shipped), 0 pending, 0 skipped; all 109 applicable patch entries applied; 214/214 unit tests. **Historical baseline — DSH 0.2.2-rc.5 (2.3.52-dsh022)**: panel `101/102` to `103/103` depending on optional packages.
 
 ---
 
@@ -153,7 +154,7 @@ Community desktop builds are out of scope: only the official desktop EXE and `ds
 
 | Requirement | Why |
 | --- | --- |
-| DeepSeek Harness **0.2.2-rc.1 … rc.5** | The patch anchors are byte-exact against these builds — see [Supported hosts](#supported-hosts) |
+| DeepSeek Harness **0.3.0-rc.2** (primary); legacy **0.2.2-rc.1 … rc.5** via 2.3.52 | Anchors are byte-exact against these builds, with the 0.3.0 differences handled by `lib/patches/adapt-030.mjs` — see [Supported hosts](#supported-hosts) |
 | Official desktop EXE, or a Web profile (`dsh web`) | Both work; each has its own `$DSH_HOME` and is patched separately |
 | Node.js **≥ 18** | `package.json` `engines`; the bundled CLI and `selfcheck` run on it |
 | Node.js **≥ 22.5** on the system, for red-team tooling | The asset database uses `node:sqlite`; below that, 7 redteam modules fail at import time |
@@ -170,13 +171,13 @@ That command makes pnpm re-resolve the whole dependency tree, and `@deepseek-ai/
 
 Two routes work: run the install script, or let pnpm install the local `file:` (below). Start with the script.
 
-Grab `dsh-purge-nolimit-2.3.52-dsh022.tar.gz` from
+Grab `dsh-purge-nolimit-2.4.0-dsh030.tar.gz` from
 [Releases](https://github.com/L1daye/dsh-purge/releases). The script ships inside
 that tarball (`scripts/install-standalone.ps1`) and in this repository, so extract it or
 clone the repo first, then run from the directory that contains `scripts\`:
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz
 ```
 
 The script backs up the current config and plugin directory, stops the host, computes
@@ -205,7 +206,7 @@ deliberately leaves to you.
 If pnpm is available, let DSH write the plumbing instead:
 
 ```powershell
-dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.3.52-dsh022.tar.gz
+dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.4.0-dsh030.tar.gz
 ```
 
 It updates `package.json`, all three lockfiles and `node_modules`. The `file:` specifier is
@@ -220,7 +221,7 @@ $port = <host port>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-On rc.5 you want `plugin=2.3.52-dsh022`; see the section above for what the panel numbers and `na` / `skipped` mean.
+On DSH 0.3.0-rc.2 you want `plugin=2.4.0-dsh030`; see the section above for what the panel numbers and `na` / `skipped` mean.
 
 Better: run the bundled self-check, which also catches the failures the panel cannot see.
 
@@ -246,13 +247,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.3.52-dsh022.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 Then edit `$prof\package.json` in two places. Under `dependencies`, add:
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.3.52-dsh022.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.4.0-dsh030.tar.gz"
 ```
 
 And append `"dsh-purge"` to the `dsh.profile.bundles` array.
@@ -287,13 +288,13 @@ Either works. The script computes the integrity itself.
 
 **Clean · patch overview**
 
-All 120 patches grouped with live status; version and progress at the top, the eight apply stages below.
+All patch groups with live status (113 effective entries on 0.3.0-rc.2, shown as 100 grouped rows); version and progress at the top, the eight apply stages below.
 
 ![Clean · patch overview](docs/preview/dock-clean.png)
 
 **Patch detail**
 
-Per-patch status. Shown here: all 22 prompt-layer patches applied.
+Per-patch status. Shown here: all 24 prompt-layer entries applied.
 
 ![Patch detail](docs/preview/settings.png)
 
@@ -311,7 +312,7 @@ Toolchain paths, egress status, platform mode.
 
 **Drill · asset mapping**
 
-Scan results sorted by ease of exploitation, filterable by port, fingerprint and scope.
+Asset-mapping tab; a fresh profile starts with the new-target prompt before any assets exist.
 
 ![Drill · asset mapping](docs/preview/dock-assets.png)
 
@@ -332,7 +333,7 @@ Scan results sorted by ease of exploitation, filterable by port, fingerprint and
 bin/                 CLI
 lib/                 patch table, apply engine, injection, observability, probe
   core.js            apply engine + targetFiles (the patch table moved out)
-  patches/           patch table modules — code (3) / engine (8) / new-tools (99)
+  patches/           patch table modules — code (3) / engine (8) / new-tools (99) + adapt-030.mjs (0.3.0 adapter)
   layers.js          43 semantic layer groups: which limit is still in place
   verifiers.js       semantic verifiers for #15/#16/#35/#62 + requireAllTargets
   anchors.js         local anchor overrides (anchor-overrides.json)
@@ -482,7 +483,7 @@ green on disk but stale in memory (`live.versionMatch`), and non-idempotent patc
 
 ### Semantic layers (layers.js, 2.3.36+)
 
-120 patches grouped into **43 layers**, each answering "which limit is still in place"
+120 entries (113 effective on 0.3.0) grouped into **43 layers**, each answering "which limit is still in place"
 rather than "was this line edited". The panel shows which layer is still pending and
 what it costs; `checkLayerCoverage()` throws if a patch belongs to no layer, so nothing
 can silently disappear from the panel.
