@@ -4,6 +4,10 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## 2.4.0-dsh030
+
+DeepSeek Harness 0.3.0-rc.2 support. Adds the host-version adapter (`lib/patches/adapt-030.mjs`): 29 entries re-anchor or redirect the original patch table to the 0.3.0 file layout, 7 entries are dropped with the surfaces they targeted (120 → 113 effective). `applyPatches` / `patchStatus` adapt their input table and are idempotent; new target keys cover `dsh-tools-shared`, file operations, analytics environment and browser cookie naming; SDK preset paths join `shippedPresetYml`. The classic `dsh-purge` dock, its 清洗 / 演练台 tabs and the patch panel stay as before (the ModuleLoader id must remain `dsh-purge`). Verified on Windows desktop 0.3.0-rc.2: 109 applied / 4 na / 0 pending / 0 skipped, panel 100/100, 214/214 tests. Full notes: [release-notes.md](./release-notes.md).
+
 ## 2.3.52-dsh022
 
 Documentation catch-up. The READMEs still announced 2.3.48 — 2.3.49, 2.3.50 and 2.3.51 touched the installer, `selfcheck` and AGENTS, and the version numbers, support table and install commands in the three READMEs were never carried forward.

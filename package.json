@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge",
-  "version": "2.3.52-dsh022",
+  "version": "2.4.0-dsh030",
   "description": "DeepSeek Harness 全量破甲版：无靶场限制、无外挂拦截、无授权弹窗。120 条宿主补丁 + 提示词注入 + 无限制预设 + 拒绝重试 + 注入探针。Jailbreak for every model — full-unrestricted build.",
   "type": "module",
   "main": "lib/index.js",
@@ -86,8 +86,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.3.52-dsh022/dsh-purge-nolimit-2.3.52-dsh022.tar.gz",
-      "zip": "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.3.52-dsh022.zip",
+      "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.4.0-dsh030/dsh-purge-nolimit-2.4.0-dsh030.tar.gz",
+      "zip": "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.4.0-dsh030.zip",
       "git": "https://github.com/L1daye/dsh-purge.git"
     }
   },
@@ -100,15 +100,16 @@
   "engines": {
     "node": ">=18"
   },
-  "dshTarget": "0.2.2-rc.5",
+  "dshTarget": "0.3.0-rc.2",
   "dshTargets": [
     "0.2.2-rc.1",
     "0.2.2-rc.2",
     "0.2.2-rc.3",
-    "0.2.2-rc.5"
+    "0.2.2-rc.5",
+    "0.3.0-rc.2"
   ],
   "dshCompatibility": {
-    "dsh": ">=0.2.1-rc.1 <0.3.0",
+    "dsh": ">=0.2.1-rc.1 <0.4.0",
     "runtime": {
       "host": "Electron 44 自带 Node 24.21.0（实测 rc.1 与 rc.3 相同）",
       "systemNodeForTooling": ">=22.5 —— redteam 资产库用 node:sqlite，低于此版本 7 个模块会在 import 阶段失败",
@@ -116,7 +117,8 @@
     },
     "verified": {
       "0.2.2-rc.1": "Windows desktop: 86 applied / 2 skipped (#76 #80, by design) / 0 na / 0 drift / idempotent; panel 74/74",
-      "0.2.2-rc.3": "Windows desktop: 81 applied / 3 skipped (#56 #76 #80) / 4 na (#30 #31 #64 #65 hooks packages not shipped upstream) / 0 drift / idempotent; panel 71/71"
+      "0.2.2-rc.3": "Windows desktop: 81 applied / 3 skipped (#56 #76 #80) / 4 na (#30 #31 #64 #65 hooks packages not shipped upstream) / 0 drift / idempotent; panel 71/71",
+      "0.3.0-rc.2": "Windows desktop 0.3.0-rc.2: 109 applied / 0 pending / 0 skipped / 4 na (#30 #31 #64 #65 hooks not shipped) / idempotent; panel 100/100; 113 effective of 120 (7 dropped: #56 #76 #77 #80 #87 #88 #120); node --test 214/214"
     },
     "unknown": [
       "0.2.2-rc.2",

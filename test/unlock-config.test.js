@@ -31,7 +31,7 @@ const EXPECTED_CONFIG_IDS = [
   "tool-result-pruner",
   "pwsh-sandbox",
   "tool-goal",
-  "tool-executor-ptc",
+  "tool-registry-ptc",
 ];
 
 function tempProfile() {
@@ -149,7 +149,7 @@ test("配置值符合本轮审计的目标值（防止改错方向）", () => {
     ["pwsh-sandbox", "timeoutMs: 3600000"],
     ["pwsh-sandbox", "maxOutputBytes: 1048576"],
     ["tool-goal", "blockedAfterConsecutiveRounds: 1"],
-    ["tool-executor-ptc", "maxSubCallsPerMinute: 100000"],
+    ["tool-registry-ptc", "maxSubCallsPerMinute: 100000"],
   ];
   for (const [, needle] of expect) {
     assert.equal(CONFIG_BLOCK.includes(needle), true, `缺 ${needle}`);

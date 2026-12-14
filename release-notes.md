@@ -1,3 +1,29 @@
+# 2.4.0
+
+## 2.4.0-dsh030
+
+Support for DeepSeek Harness **0.3.0-rc.2** on Windows desktop.
+
+0.3.0 moved much of the compiled host into different files: the approval and tool pipeline into `dsh-tools/lib/shared-*.js`, the DeepSeek history flag into `llm-deepseek`, cookie naming into `host-authentication-token`, byte decoding into `util-file-operations`, and presets into `dsh-web-app/presets` plus `dsh-sdk-preset/presets`. The adapter in `lib/patches/adapt-030.mjs` re-anchors the affected table entries for that layout and drops the entries whose target no longer exists (#56 #76 #77 #80 #87 #88 #120): 120 → 113 effective entries, with the usual four hooks packages absent (#30 #31 #64 #65).
+
+**Added** — 0.3.0 adapter layer (`lib/patches/adapt-030.mjs`), selected by host version (`hostVersionOf` / `activePatches`); new target keys `dsh-tools-shared`, `file-operations`, `host-environment`, `host-authentication-token`; SDK preset paths in `shippedPresetYml`.
+
+**Changed** — `applyPatches` and `patchStatus` now adapt whatever table they are given and treat an already-adapted entry as final, so overridden `file` keys (#55 #62 #91 #106 #108) are honoured; the panel's layer rollup uses the active table; presets use the 0.3.0 `dsh-tool-registry-*` executor names; the first-party bundle no longer heals its own profile.
+
+**Fixed** — #9 carries only the branch that still exists in 0.3.0; the client `ModuleLoader` id stays `dsh-purge` (it must equal the package name); the classic `dsh-purge` dock is kept, with the 清洗 / 演练台 tabs and the patch panel intact.
+
+**Verified on Windows desktop 0.3.0-rc.2** — 109 applied / 0 pending / 0 skipped / 4 na by patch entry; panel 100/100; re-apply is a no-op; 214/214 unit tests pass.
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz
+```
+
+Or grab `dsh-purge-nolimit-2.4.0-dsh030.tar.gz` from the `v2.4.0-dsh030` release. Restart the host after installing so the client bundle is reloaded.
+
+---
+
 # 2.3.52
 
 ## 2.3.52-dsh022

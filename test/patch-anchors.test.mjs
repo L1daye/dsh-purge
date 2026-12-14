@@ -16,10 +16,13 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import {
-  ALL_PATCHES,
+  ALL_PATCHES as RAW_PATCHES,
   targetFiles,
   findAiBase,
   applyReplacementsToText,
+  activePatches,
+  hostVersionOf,
+  setHostVersion,
 } from "../lib/core.js";
 
 function resolveAiBase() {
@@ -34,6 +37,9 @@ function resolveAiBase() {
 
 const AI_BASE = resolveAiBase();
 const HAS_HOST = AI_BASE !== "";
+// 0.3.0 宿主的锚点由适配层（lib/patches/adapt-030.mjs）提供；按宿主版本选表。
+setHostVersion(HAS_HOST ? hostVersionOf(AI_BASE) : null);
+const ALL_PATCHES = activePatches(RAW_PATCHES);
 
 function files() {
   if (!HAS_HOST) return {};
