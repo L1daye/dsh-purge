@@ -42,9 +42,16 @@
   "scripts": {
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
     "build:client": "node scripts/build-client.mjs",
+    "build:m3e": "node scripts/build-m3e-panel.mjs",
     "postinstall": "node scripts/ensure-profile-bundle.mjs",
     "test": "node --test",
     "selfcheck": "node scripts/selfcheck.mjs"
+  },
+  "devDependencies": {
+    "@m3e/web": "2.13.8",
+    "esbuild": "0.25.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "license": "Apache-2.0",
   "keywords": [

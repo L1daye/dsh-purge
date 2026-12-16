@@ -104,7 +104,7 @@ Harness does more than hand questions to a model. At runtime it rewrites prompts
 
 | What you use | What it does |
 | --- | --- |
-| **dsh-purge sidebar** | Button next to the session title opens the right panel: Clean and Drill |
+| **dsh-purge floating panel** | Button next to the session title opens the M3E Expressive floating panel: Clean and Drill |
 | **Clean** | Grouped patch view; apply, revert, uninstall; edit the prompt and rule sets |
 | **Drill** | Asset and environment view after authorisation |
 | **Host policy** | Adjust default wording, permission policy and tool limits |
@@ -284,17 +284,17 @@ Either works. The script computes the integrity itself.
 
 ## Preview
 
-**dsh-purge** sits next to the session title. Clicking it opens the right panel with two pages: **Clean** and **Drill**. Light / dark switchable. Patches expand in groups; progress counts only what is really applied.
+**dsh-purge** sits next to the session title. Clicking it opens the Material 3 Expressive floating panel with two pages, **Clean** and **Drill**. Drag and resize the dock; patch groups expand with the fast expressive spring. The palette icon in the top-right opens a drawer at the dock's bottom edge with six schemes (default Ember · dark; every README screenshot uses Monochrome · dark).
 
 **Clean · patch overview**
 
-All patch groups with live status (113 effective entries on 0.3.0-rc.2, shown as 100 grouped rows); version and progress at the top, the eight apply stages below.
+Grouped live patch status (113 effective entries on 0.3.0-rc.2, shown as 100 grouped rows). The hero carries the patch-health ring, version and counts; Apply, Revert and Uninstall sit underneath. While an operation runs, a Timewarp-style wavy strip appears and drives the ring, bar and count from the same progress; everything settles back to `100 / 100`.
 
 ![Clean · patch overview](docs/preview/dock-clean.png)
 
 **Patch detail**
 
-Per-patch status. Shown here: all 24 prompt-layer entries applied.
+Per-patch status after expanding a layer, with a spring fold transition. Shown here: all 24 prompt-layer entries applied.
 
 ![Patch detail](docs/preview/settings.png)
 
@@ -306,21 +306,36 @@ Workspace policy plus enabling and editing local `AGENTS.md` / `CLAUDE.md`.
 
 **Drill · environment**
 
-Toolchain paths, egress status, platform mode.
+Toolchain paths, egress status, platform mode. The adapted Drill views use M3E buttons, selects, tabs and cards.
 
 ![Drill · environment](docs/preview/dock-drill.png)
 
 **Drill · asset mapping**
 
-Asset-mapping tab; a fresh profile starts with the new-target prompt before any assets exist.
+A fresh profile without a target starts with the create-target prompt.
 
 ![Drill · asset mapping](docs/preview/dock-assets.png)
 
+### All color palettes
+
+The same dock and components under each set of M3E theme inputs: only `color`, `variant`, `contrast` and `scheme` change. Default is Ember · dark; switch from the palette icon in the top-right, which opens inside the dock's bottom edge.
+
+![All six M3E color palettes](docs/preview/palettes.png)
+
+| Palette | Color | Variant | Contrast | Scheme |
+| --- | --- | --- | --- | --- |
+| Ember · dark (default) | `#8b5000` | `expressive` | `standard` | `dark` |
+| Vermilion · dark | `#b3261e` | `tonal-spot` | `standard` | `dark` |
+| Monochrome · dark (README screenshots) | `#b3261e` | `monochrome` | `standard` | `dark` |
+| Dusk · dark | `#6750a4` | `expressive` | `standard` | `dark` |
+| Ember · light | `#8b5000` | `expressive` | `standard` | `light` |
+| Vermilion · light | `#b3261e` | `expressive` | `standard` | `light` |
+
 | Area | Purpose |
 | --- | --- |
-| dsh-purge | Button next to the session title; opens or collapses the right panel |
-| Clean | Patches, prompt, rule sets |
-| Drill | Environment and asset-mapping pages (auto-authorised, no countdown) |
+| dsh-purge | Button next to the session title; opens or collapses the M3E floating panel |
+| Clean | Patches (grouped, with run strip), prompt, rule sets, system and updates |
+| Drill | Environment, asset mapping and related views (M3E controls; auto-authorised, no countdown) |
 | Patches | Grouped status; apply, revert or uninstall |
 | Prompt | Edit `prompt-inject.md`, used as the session override section |
 | Rule sets | Multiple `AGENTS.md` / `CLAUDE.md`; enabling writes to `$DSH_HOME`, deleting removes from the list |
@@ -353,7 +368,7 @@ presets/
   redteam/           red-team command preset
   unrestricted/      unrestricted mode (2.3.17+)
 test/                27 test files / 214 cases
-client.js            sidebar (React, prebuilt)
+client.js            M3E floating panel bundle (React, prebuilt)
 cordis.patch.yml     profile-level patch declaration
 ```
 
