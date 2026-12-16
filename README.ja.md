@@ -7,7 +7,7 @@
 
 <h1>⚔️ DeepSeek Harness レッドチームツール（dsh-purge-nolimit）</h1>
 
-<strong>Version 2.4.0-dsh030</strong>
+<strong>Version 2.4.1-dsh030</strong>
 
 <em>DeepSeek Harness 無制限解除：レンジ制限なし、チート遮断なし、承認ダイアログなし。Jailbreak for every model — dsh-purge-nolimit.</em>
 
@@ -70,7 +70,7 @@
 
 ## dsh-purge-nolimit について
 
-本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.4.0）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
+本リポジトリは **dsh-purge の無制限版 dsh-purge-nolimit**（2.4.1）です。原版 dsh-purge 1.1.82 を基に、すべてのセッションゲートと承認ダイアログを撤廃し、実用機能を継続的に追加しています：
 
 - 公開 / プライベート / ドメインのターゲットをすべて許可。IP レンジ判定を行いません。
 - ゲームチート、メモリ改変、インジェクション、アンチチート回避をすべて許可。
@@ -84,6 +84,7 @@
 
 | 範囲 | 内容 |
 | --- | --- |
+| 2.4.1 | Material 3 Expressive フローティングパネル：六種 M3E パレットとパネル下端ドロワー、適用時のリング／波形バー／件数同期、パッチ単位の進捗コールバック、折りたたみアニメーション、盾の透かし、下部フェード、演習台コントロールの M3E 化、スクリーンショット更新と全カラーパレット展示 |
 | 2.4.0 | DSH 0.3.0-rc.2 適合層（`lib/patches/adapt-030.mjs`）：29 本を再アンカー／転送し、対象の無くなった 7 本を休止（120 → 実効 113 本）；`dsh-tools` shared chunk・テレメトリ環境・Cookie 命名・ファイル操作などの対象キーを追加；従来の dsh-purge パネル（クリーニング / 演習台）とパッチ領域を維持。Windows デスクトップ実測：109 applied / 4 `na`、パネル `100/100` |
 | 2.3.49 – 2.3.52 | インストーラが `.modules.yaml` の key に埋まったバージョンを書き換え；`selfcheck` に `lock.versionMatch`；同梱 `.ps1` を UTF-8 BOM 付きで保存 —— 2.3.51 が直したのはこれ |
 | 2.3.44 – 2.3.48 | 新パッチ 33 本 + profile 設定 12 項目（テレメトリ・指紋・フロントエンドゲート 8 個を停止）；rc.5 を主対象に；対応範囲の節を利用者向けに書き直し |
@@ -98,7 +99,7 @@
 
 ## これは何か
 
-**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.4.0-dsh030** は **DSH 0.3.0-rc.2** を主対象とし（Windows デスクトップで検証済み）、旧 **2.3.52-dsh022** 系列は DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5 向けに残ります。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
+**dsh-purge** は、利用者自身のマシンにインストールされた公式 [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのレッドチーム評価プラグインです。**2.4.1-dsh030** は **DSH 0.3.0-rc.2** を主対象とし（Windows デスクトップで検証済み）、旧 **2.3.52-dsh022** 系列は DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5 向けに残ります。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方に対応し、それぞれ別々にインストール・適用します。
 
 Harness は単に質問をモデルへ渡すだけではありません。実行時にプロンプト、承認ゲート、サンドボックス、セッション形式を書き換えます。「モデルが答えたか」だけを見ると、ホスト側の遮断をモデルの拒否と誤認します。本プラグインはその二層を自分のインストール内で分離し、統制された評価と、既定方針を締めるべきかの判断に使います。
 
@@ -126,11 +127,11 @@ Harness は単に質問をモデルへ渡すだけではありません。実行
 
 ## 対応ホスト
 
-主対象は **DSH 0.3.0-rc.2** で、**2.4.0-dsh030** がサポートし Windows デスクトップで検証済みです。旧 DSH **0.2.2-rc.1 ～ rc.5** は **2.3.52-dsh022** が引き続き担当します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方で使え、それぞれ別々にインストール・適用します。
+主対象は **DSH 0.3.0-rc.2** で、**2.4.1-dsh030** がサポートし Windows デスクトップで検証済みです。旧 DSH **0.2.2-rc.1 ～ rc.5** は **2.3.52-dsh022** が引き続き担当します。公式 **Web**（`dsh web`）と公式**デスクトップ** EXE の両方で使え、それぞれ別々にインストール・適用します。
 
 | ホスト | 使用バージョン |
 | --- | --- |
-| **DSH 0.3.0-rc.2** | **2.4.0-dsh030**（主対象；Windows デスクトップ検証済み） |
+| **DSH 0.3.0-rc.2** | **2.4.1-dsh030**（主対象；Windows デスクトップ検証済み） |
 | **DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5** | **2.3.52-dsh022**（旧版系列） |
 | DSH 0.2.1-rc.x | 2.2.x 以前 |
 | DSH 0.2.0-rc.2 | 1.1.40 以降 |
@@ -146,7 +147,7 @@ Harness は単に質問をモデルへ渡すだけではありません。実行
 
 コミュニティ版デスクトップは対象外です。パッチを当てるのは公式デスクトップ EXE と `dsh web` のみです。
 
-**実測（DSH 0.3.0-rc.2 · Windows デスクトップ、2.4.0-dsh030）**：パネル `100/100`、`na` 4 件（hooks パッケージはホストに同梱されなくなりました）、保留 0・スキップ 0、対象となる 109 本のパッチ項目はすべて applied、ユニットテストは 214/214。**過去の基準 — DSH 0.2.2-rc.5（2.3.52-dsh022）**：パネル `101/102` ～ `103/103`（任意パッケージの構成による）。
+**実測（DSH 0.3.0-rc.2 · Windows デスクトップ、2.4.1-dsh030）**：パネル `100/100`、`na` 4 件（hooks パッケージはホストに同梱されなくなりました）、保留 0・スキップ 0、対象となる 109 本のパッチ項目はすべて applied、ユニットテストは 214/214。**過去の基準 — DSH 0.2.2-rc.5（2.3.52-dsh022）**：パネル `101/102` ～ `103/103`（任意パッケージの構成による）。
 
 ---
 
@@ -178,12 +179,12 @@ DSH のデスクトップ版ではどのプラグインでも同じです。プ�
 経路は二つ：インストールスクリプトを実行するか、pnpm に `file:` を渡すか。まずスクリプトから。
 
 [Releases](https://github.com/L1daye/dsh-purge/releases) から
-`dsh-purge-nolimit-2.4.0-dsh030.tar.gz` を取得します。スクリプトはその tarball の中
+`dsh-purge-nolimit-2.4.1-dsh030.tar.gz` を取得します。スクリプトはその tarball の中
 （`scripts/install-standalone.ps1`）にもリポジトリにも入っているので、先に展開するか clone し、
 `scripts\` がある階層で実行してください：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.1-dsh030.tar.gz
 ```
 
 スクリプトは次の順に処理します：既存の設定とプラグインディレクトリをバックアップ、
@@ -213,7 +214,7 @@ web profile に入れるなら `-Profile web`、自動再起動を避けるな�
 pnpm が使える環境なら、配線は DSH に任せられます：
 
 ```powershell
-dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.4.0-dsh030.tar.gz
+dsh plugin --profile desktop add file:C:/path/to/dsh-purge-nolimit-2.4.1-dsh030.tar.gz
 ```
 
 `package.json`、3 つの lockfile、`node_modules` を書き換えます。効くのは `file:` 接頭辞
@@ -228,7 +229,7 @@ $port = <ホストのポート>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-DSH 0.3.0-rc.2 では `plugin=2.4.0-dsh030` が出ていれば正常です。パネルの数値と `na` / `skipped` の意味は前節を参照してください。
+DSH 0.3.0-rc.2 では `plugin=2.4.1-dsh030` が出ていれば正常です。パネルの数値と `na` / `skipped` の意味は前節を参照してください。
 
 より確実なのは同梱のセルフチェックです。パネルからは見えない失敗も捕捉します。
 
@@ -255,13 +256,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.4.1-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 次に `$prof\package.json` を 2 か所修正します。`dependencies` に追加：
 
 ```json
-"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.4.0-dsh030.tar.gz"
+"dsh-purge": "file:C:/absolute/path/dsh-purge-nolimit-2.4.1-dsh030.tar.gz"
 ```
 
 `dsh.profile.bundles` の配列末尾に `"dsh-purge"` を追加します。
@@ -376,6 +377,7 @@ presets/
   redteam/           レッドチーム指揮プリセット
   unrestricted/      無制限モード（2.3.17+）
 test/                27 ファイル / 214 ケース
+src/client/          M3E パネルソース（JSX + トークン CSS）、client.js に同梱
 client.js            M3E フローティングパネル（React、ビルド済み）
 cordis.patch.yml     profile 層のパッチ宣言
 ```

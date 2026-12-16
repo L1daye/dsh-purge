@@ -75,7 +75,7 @@ jobs:
           tar -czf "$tarball" \
             --exclude='lib/default-prompt-inject.md' \
             --owner=0 --group=0 --numeric-owner \
-            package.json client.js cordis.patch.yml lib bin presets docs scripts \
+            package.json client.js cordis.patch.yml lib bin presets docs scripts src \
             screenshots.json README.md README.zh-CN.md README.ja.md \
             LICENSE LICENSE-COMMERCIAL.md NOTICE CHANGELOG.md SECURITY.md \
             release-notes.md AGENTS.md .gitattributes

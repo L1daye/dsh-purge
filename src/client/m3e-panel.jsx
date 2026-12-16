@@ -745,7 +745,7 @@ export function PurgeDock(props) {
   const rawTotal = rawIds.length
   const located = Boolean(state && state.ai_base)
   const hostLabel = state && state.surface === 'desktop' ? L('桌面端', 'Desktop') : state && state.surface === 'web' ? 'Web' : L('未知宿主', 'Unknown host')
-  const version = (state && (state.plugin_version || state.boot_version)) || props.version || '2.4.0-dsh030'
+  const version = (state && (state.plugin_version || state.boot_version)) || props.version || '2.4.1-dsh030'
   const grouped = useMemo(() => {
     const map = new Map()
     for (const row of rows) {

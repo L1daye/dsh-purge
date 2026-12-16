@@ -1,3 +1,27 @@
+# 2.4.1
+
+## 2.4.1-dsh030
+
+Material 3 Expressive redesign of the `dsh-purge` dock on DeepSeek Harness 0.3.0-rc.2.
+
+**Added** — M3E floating panel with six complete theme inputs (`#8b5000 expressive dark` default; `#b3261e monochrome dark` used by the README screenshots; vermilion, dusk and the two light schemes), a palette drawer inside the dock's bottom edge, M3E controls through the Clean views and the adapted Drill console, shield watermark, bottom fade and expressive page transitions. The apply run strip uses wavy determinate progress with a smoothed value, a morph loading indicator and a synchronized hero ring/count (`100 / 100` at rest). Applying patches now reports per-patch `done/total` through `options.onPatch` into `apply_progress`.
+
+**Changed** — spacing follows a 4/8/12/16/24px rhythm; action rows use equal-height buttons with the primary pair on the first row and uninstall/restart on the second; patch groups fold with the fast expressive spring; palette changes no longer emit a snackbar, and transient notices clear when the dock closes. README screenshots were fully refreshed in Monochrome dark and a six-palette gallery was added.
+
+**Fixed** — the theme host is transparent, so opening the dock no longer tints the whole window; the decorative partial ring is replaced by the shield+check mark; the hero ring uses a 38px wavelength with 2.5px amplitude for fewer, smaller petals; Drill selects no longer lose their empty “不限” option or open a light menu outside the active palette.
+
+**Unchanged** — patch table remains 113 effective entries (100 grouped panel rows; 109 applied, 4 `na` on DSH 0.3.0-rc.2). Installer and CLI behavior are unchanged.
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.1-dsh030.tar.gz
+```
+
+Or grab `dsh-purge-nolimit-2.4.1-dsh030.tar.gz` from the `v2.4.1-dsh030` release. Restart the host after installing so the client bundle and updated core/index modules are reloaded.
+
+---
+
 # 2.4.0
 
 ## 2.4.0-dsh030

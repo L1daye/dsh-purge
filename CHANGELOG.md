@@ -4,6 +4,10 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## [2.4.1-dsh030] - 2026-12-16
+
+Material 3 Expressive panel release. **Added** — M3E floating dock with six theme inputs (default `#8b5000 · expressive · dark`; README screenshots use `#b3261e · monochrome · dark`), local palette drawer at the dock bottom, synchronized apply ring/bar/count driven by per-patch progress, morph loading indicators, spring fold animation, shield watermark, bottom fade and page transitions; drill controls adapted to M3E buttons, selects, tabs, checkboxes and cards. **Changed** — unified spacing and button heights, palette changes emit no toast, lightweight run strip appears only while busy. **Fixed** — transparent theme host adds no page scrim; wavy hero ring uses 38px wavelength and 2.5px amplitude for fewer, smaller petals. READMEs refreshed with Monochrome-dark screenshots and an all-palette gallery. Patch table unchanged (113 effective / 100 grouped rows; 109 applied and 4 `na` on DSH 0.3.0-rc.2). Full notes: [release-notes.md](./release-notes.md).
+
 ## 2.4.0-dsh030
 
 DeepSeek Harness 0.3.0-rc.2 support. Adds the host-version adapter (`lib/patches/adapt-030.mjs`): 29 entries re-anchor or redirect the original patch table to the 0.3.0 file layout, 7 entries are dropped with the surfaces they targeted (120 → 113 effective). `applyPatches` / `patchStatus` adapt their input table and are idempotent; new target keys cover `dsh-tools-shared`, file operations, analytics environment and browser cookie naming; SDK preset paths join `shippedPresetYml`. The classic `dsh-purge` dock, its 清洗 / 演练台 tabs and the patch panel stay as before (the ModuleLoader id must remain `dsh-purge`). Verified on Windows desktop 0.3.0-rc.2: 109 applied / 4 na / 0 pending / 0 skipped, panel 100/100, 214/214 tests. Full notes: [release-notes.md](./release-notes.md).

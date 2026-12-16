@@ -7,7 +7,7 @@
 
 <h1>⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-nolimit）</h1>
 
-<strong>Version 2.4.0-dsh030</strong>
+<strong>Version 2.4.1-dsh030</strong>
 
 <em>DeepSeek Harness 无限制破甲：无靶场限制、无外挂拦截、无授权弹窗。Jailbreak for every model — dsh-purge-nolimit.</em>
 
@@ -70,7 +70,7 @@
 
 ## dsh-purge-nolimit 插件说明
 
-本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.4.0），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
+本仓库是 **dsh-purge 无限制破甲版 dsh-purge-nolimit**（2.4.1），在原版 dsh-purge 1.1.82 基础上移除了所有会话门禁与授权弹窗，并持续迭代实用功能：
 
 - 公网 / 私网 / 域名目标全部放行，不再做 IP 范围拦截。
 - 游戏外挂、内存修改、注入、反作弊请求全部放行。
@@ -84,6 +84,7 @@
 
 | 版本区间 | 落地了什么 |
 | --- | --- |
+| 2.4.1 | Material 3 Expressive 浮窗：六套 M3E 配色与面板底部抽屉、应用时同步圆环/波浪条/计数、逐补丁进度回调、折叠动画、盾牌水印、底部渐隐；演练台控件 M3E 化；重拍 README 截图并新增全部配色展示 |
 | 2.4.0 | DSH 0.3.0-rc.2 适配层（`lib/patches/adapt-030.mjs`）：重锚或改道 29 条、停用 7 条无落点条目（120 → 113 条生效）；新增 `dsh-tools` shared chunk、遥测环境、Cookie 命名、文件操作等目标键；保留经典 dsh-purge 面板（清洗 / 演练台）与补丁板块。Windows 桌面实测：109 applied / 4 `na`，面板 `100/100` |
 | 2.3.49 – 2.3.52 | 安装器改写 `.modules.yaml` key 里嵌的版本号；`selfcheck` 新增 `lock.versionMatch`；随包 `.ps1` 改存 UTF-8 with BOM —— 这正是 2.3.51 要修的东西 |
 | 2.3.44 – 2.3.48 | 33 条新补丁 + 12 条 profile 配置（遥测、指纹、八个前端闸门全关）；rc.5 成为主目标；适配范围一节重写为面向使用者的说明 |
@@ -98,7 +99,7 @@
 
 ## 介绍
 
-**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.4.0-dsh030** 以 **DSH 0.3.0-rc.2** 为主目标（Windows 桌面已实测）。旧版 **2.3.52-dsh022** 线继续服务 DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
+**dsh-purge** 是装在本机官方 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件。当前 **2.4.1-dsh030** 以 **DSH 0.3.0-rc.2** 为主目标（Windows 桌面已实测）。旧版 **2.3.52-dsh022** 线继续服务 DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5。官方 **Web**（`dsh web`）和官方 **桌面端**（EXE）都支持，两边分开装、分开应用。
 
 Harness 不只是把问题交给模型。它还会在运行时改提示词、审批门、沙箱和会话格式。只看「模型答不答」，会把宿主拦截误当成模型拒绝。这个插件在你自己的安装里把这两层分开，用来做受控评测，也用来看默认策略该不该收紧。
 
@@ -126,11 +127,11 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 ## 适配范围
 
-当前主目标是 **DSH 0.3.0-rc.2**，由 **2.4.0-dsh030** 支持并在 Windows 桌面实测；旧版 DSH **0.2.2-rc.1 到 rc.5** 继续使用 **2.3.52-dsh022**。官方 **Web**（`dsh web`）和官方**桌面端**（EXE）都能用，两边分开装、分开应用。
+当前主目标是 **DSH 0.3.0-rc.2**，由 **2.4.1-dsh030** 支持并在 Windows 桌面实测；旧版 DSH **0.2.2-rc.1 到 rc.5** 继续使用 **2.3.52-dsh022**。官方 **Web**（`dsh web`）和官方**桌面端**（EXE）都能用，两边分开装、分开应用。
 
 | 宿主版本 | 用哪个版本 |
 | --- | --- |
-| **DSH 0.3.0-rc.2** | **2.4.0-dsh030**（主目标；Windows 桌面已实测） |
+| **DSH 0.3.0-rc.2** | **2.4.1-dsh030**（主目标；Windows 桌面已实测） |
 | **DSH 0.2.2-rc.1 / rc.2 / rc.3 / rc.5** | **2.3.52-dsh022**（旧版线） |
 | DSH 0.2.1-rc.x | 2.2.x 或更早 |
 | DSH 0.2.0-rc.2 | 1.1.40+ |
@@ -146,7 +147,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 社区打包的桌面端不在支持范围：只处理官方桌面端 EXE 与 `dsh web`。
 
-**实测（DSH 0.3.0-rc.2 · Windows 桌面，2.4.0-dsh030）**：面板 `100/100`，4 条 `na`（hooks 包不再随宿主发布），待处理 0、跳过 0；可用的 109 条补丁条目全部 applied；单元测试 214/214。**历史基线 — DSH 0.2.2-rc.5（2.3.52-dsh022）**：面板 `101/102` ～ `103/103`（取决于可选包）。
+**实测（DSH 0.3.0-rc.2 · Windows 桌面，2.4.1-dsh030）**：面板 `100/100`，4 条 `na`（hooks 包不再随宿主发布），待处理 0、跳过 0；可用的 109 条补丁条目全部 applied；单元测试 214/214。**历史基线 — DSH 0.2.2-rc.5（2.3.52-dsh022）**：面板 `101/102` ～ `103/103`（取决于可选包）。
 
 ---
 
@@ -172,12 +173,12 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 装的方式有两种：跑安装脚本，或让 pnpm 装本地 `file:`（见下）。先看脚本这条。
 
 从 [Releases](https://github.com/L1daye/dsh-purge/releases) 下载
-`dsh-purge-nolimit-2.4.0-dsh030.tar.gz`。脚本就在这个 tarball 里
+`dsh-purge-nolimit-2.4.1-dsh030.tar.gz`。脚本就在这个 tarball 里
 （`scripts/install-standalone.ps1`），仓库里也有一份：先解压或先 clone，
 然后在含 `scripts\` 的那一层目录里执行：
 
 ```powershell
-.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.1-dsh030.tar.gz
 ```
 
 脚本会走完这些步骤：备份现有配置和插件目录，停宿主，算 tarball 的 SHA512，解压到 `node_modules\dsh-purge`，改 profile 的 `package.json`，改写三份 lockfile，检查 `cordis.patch.yml`，最后把宿主拉起来。
@@ -199,7 +200,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 能用 pnpm 的地方，可以让 DSH 自己写安装记录：
 
 ```powershell
-dsh plugin --profile desktop add file:C:/路径/dsh-purge-nolimit-2.4.0-dsh030.tar.gz
+dsh plugin --profile desktop add file:C:/路径/dsh-purge-nolimit-2.4.1-dsh030.tar.gz
 ```
 
 `package.json`、三份 lockfile 和 `node_modules` 都由它改。关键是 `file:` 前缀——
@@ -214,7 +215,7 @@ $port = <宿主端口>
 (Invoke-WebRequest "http://127.0.0.1:$port/dsh-purge/status" -UseBasicParsing).Content
 ```
 
-DSH 0.3.0-rc.2 上看到 `plugin=2.4.0-dsh030` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
+DSH 0.3.0-rc.2 上看到 `plugin=2.4.1-dsh030` 就对了；面板数字和 `na` / `skipped` 的含义见上一节。
 
 更稳的做法是跑随包自带的自检，它还能挡住面板看不出来的那几类失败：
 
@@ -238,13 +239,13 @@ $home = "$env:USERPROFILE\.dsh"
 $prof = "$home\profiles\desktop"
 Remove-Item "$prof\node_modules\dsh-purge" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$prof\node_modules\dsh-purge" -Force | Out-Null
-tar -xzf .\dsh-purge-nolimit-2.4.0-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
+tar -xzf .\dsh-purge-nolimit-2.4.1-dsh030.tar.gz -C "$prof\node_modules\dsh-purge"
 ```
 
 然后改 `$prof\package.json`，加两处。`dependencies` 里加一行：
 
 ```json
-"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.4.0-dsh030.tar.gz"
+"dsh-purge": "file:C:/绝对路径/dsh-purge-nolimit-2.4.1-dsh030.tar.gz"
 ```
 
 `dsh.profile.bundles` 数组末尾追加 `"dsh-purge"`。
@@ -353,6 +354,7 @@ presets/
   redteam/           红队指挥预设
   unrestricted/      无限制模式（2.3.17+）
 test/                27 个测试文件 / 214 个用例
+src/client/          M3E 面板源码（JSX + token CSS），构建进 client.js
 client.js            M3E 浮窗（React，预构建）
 cordis.patch.yml     profile 层的补丁声明
 ```
