@@ -341,7 +341,10 @@ function loadPalette() {
     const n = Number(window.localStorage.getItem(PAL_KEY))
     if (Number.isInteger(n) && n >= 0 && n < PALETTES.length) return n
   } catch (e) { /* ignore */ }
-  return 0
+  // New installs default to 玄赤 · 深色 (monochrome dark). Existing users keep
+  // whatever palette index they already saved under PAL_KEY.
+  const fallback = PALETTES.findIndex((p) => p.id === 'monochrome')
+  return fallback >= 0 ? fallback : 0
 }
 
 const LAYER_KEY = { '提示词': 'prompt', Prompt: 'prompt', '代码': 'code', Code: 'code', '工具': 'tools', Tools: 'tools', '0.1.5 兼容': 'compat', '0.1.5 compat': 'compat', '0.2.0': 'dsh20', '0.2.0 兼容': 'dsh20', '0.2.0 compat': 'dsh20' }
@@ -750,7 +753,7 @@ export function PurgeDock(props) {
   const sealedPending = Boolean(!located && state && state.surface === 'desktop' && state.asar_still_sealed)
   const canApply = located || sealedPending
   const hostLabel = state && state.surface === 'desktop' ? L('桌面端', 'Desktop') : state && state.surface === 'web' ? 'Web' : L('未知宿主', 'Unknown host')
-  const version = (state && (state.plugin_version || state.boot_version)) || props.version || '2.4.1-dsh030'
+  const version = (state && (state.plugin_version || state.boot_version)) || props.version || '2.4.2-dsh030'
   const grouped = useMemo(() => {
     const map = new Map()
     for (const row of rows) {

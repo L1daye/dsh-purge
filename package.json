@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge",
-  "version": "2.4.1-dsh030",
+  "version": "2.4.2-dsh030",
   "description": "DeepSeek Harness 全量破甲版：无靶场限制、无外挂拦截、无授权弹窗。120 条宿主补丁 + 提示词注入 + 无限制预设 + 拒绝重试 + 注入探针。Jailbreak for every model — full-unrestricted build.",
   "type": "module",
   "main": "lib/index.js",
@@ -94,8 +94,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.4.1-dsh030/dsh-purge-nolimit-2.4.1-dsh030.tar.gz",
-      "zip": "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.4.1-dsh030.zip",
+      "tarball": "https://github.com/L1daye/dsh-purge/releases/download/v2.4.2-dsh030/dsh-purge-nolimit-2.4.2-dsh030.tar.gz",
+      "zip": "https://github.com/L1daye/dsh-purge/archive/refs/tags/v2.4.2-dsh030.zip",
       "git": "https://github.com/L1daye/dsh-purge.git"
     }
   },
@@ -114,7 +114,8 @@
     "0.2.2-rc.2",
     "0.2.2-rc.3",
     "0.2.2-rc.5",
-    "0.3.0-rc.2"
+    "0.3.0-rc.2",
+    "0.3.0-rc.3"
   ],
   "dshCompatibility": {
     "dsh": ">=0.2.1-rc.1 <0.4.0",

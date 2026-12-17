@@ -24,3 +24,10 @@ test("built client keeps lit-html whitespace class intact (space, tab, newline, 
 test("sealedPending requires no located ai_base, so post-apply stats are not hidden", () => {
   assert.match(src, /const sealedPending = Boolean\(!located && state && state\.surface === 'desktop' && state\.asar_still_sealed\)/);
 });
+test("new installs default to monochrome dark while saved palette indices still win", () => {
+  assert.match(src, /localStorage\.getItem\(PAL_KEY\)/);
+  assert.match(src, /findIndex\(\(p\) => p\.id === 'monochrome'\)/);
+  const pal = src.slice(src.indexOf("export const PALETTES"), src.indexOf("const PAL_KEY"));
+  assert.ok(pal.indexOf("id: 'monochrome'") > 0);
+  assert.match(src, /return fallback >= 0 \? fallback : 0/);
+});

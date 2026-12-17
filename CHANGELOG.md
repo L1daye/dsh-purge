@@ -4,6 +4,10 @@ Per-version notes live in [release-notes.md](./release-notes.md), which is the
 canonical record (bilingual 中文 / English, newest first). This file only maps
 versions to dates and points at it.
 
+## [2.4.2-dsh030] - 2026-12-17
+
+Real rc3 reliability release. **Fixed** — lit-html whitespace class preserved by trimming only CSS template lines (restores M3E button/chip labels and layout); fresh profile `[]` normalized and bundle owns the main `dsh-purge` row; sealed desktop Apply enabled and real counts kept after apply; Windows asar-swap helper launched via WMI outside the host Job Object so restart completes. **Changed** — hero shield shows X until all patches are applied; new installs default to 玄赤 · 深色 (saved choices preserved). Full notes: [release-notes.md](./release-notes.md).
+
 ## [2.4.1-dsh030] - 2026-12-16
 
 Material 3 Expressive panel release. **Added** — M3E floating dock with six theme inputs (default `#8b5000 · expressive · dark`; README screenshots use `#b3261e · monochrome · dark`), local palette drawer at the dock bottom, synchronized apply ring/bar/count driven by per-patch progress, morph loading indicators, spring fold animation, shield watermark, bottom fade and page transitions; drill controls adapted to M3E buttons, selects, tabs, checkboxes and cards. **Changed** — unified spacing and button heights, palette changes emit no toast, lightweight run strip appears only while busy. **Fixed** — transparent theme host adds no page scrim; wavy hero ring uses 38px wavelength and 2.5px amplitude for fewer, smaller petals. READMEs refreshed with Monochrome-dark screenshots and an all-palette gallery. Patch table unchanged (113 effective / 100 grouped rows; 109 applied and 4 `na` on DSH 0.3.0-rc.2). Full notes: [release-notes.md](./release-notes.md).

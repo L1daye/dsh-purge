@@ -1,3 +1,25 @@
+# 2.4.2
+
+## 2.4.2-dsh030
+
+Compatibility and reliability fixes verified on the real **DeepSeek Harness 0.3.0-rc.3** Windows desktop.
+
+**Fixed** — M3E controls on real rc3 no longer render `true`/`false` or break layout: the build trims trailing whitespace only inside CSS template literals, preserving lit-html's whitespace character class so `?disabled=` and other attribute bindings are parsed. Fresh rc3 profiles with an empty `cordis.patch.yml` (`[]`) now normalize cleanly, and the `dsh-purge` bundle inserts its own main row instead of depending on a pre-existing queued entry. The Windows sealed-host restart helper is now created through local WMI `Win32_Process.Create`, so it survives the host Job Object, moves `app.asar` aside and relaunches from the unpacked `resources/app`.
+
+**Changed** — sealed desktop hosts without an `ai_base` can enable Apply directly; status copy asks the user to confirm the restart instead of promising an automatic one. After apply, real counts remain visible (`sealedPending` only applies before a host is located). The hero shield shows `X` until every patch is in place and the check mark only when complete. New installs default to the **玄赤 · 深色** palette (`#b3261e · monochrome · dark`); saved palette choices are preserved.
+
+**Verified on Windows desktop 0.3.0-rc.3** — M3E buttons, chips and shadow DOM render normally; sealed Apply unpacks and writes patches; WMI helper completes the swap and relaunches the patched host. Panel count depends on optional third-party targets: a machine with `dsh-liangshen` installed shows `100/100` (108/109 raw entries, 4 `na`), while a fresh rc3 profile without it shows `99/99` (106/108 raw, 5 `na`) because patch #71 has no target file. Related regression tests pass; the full suite's two remaining failures are existing local-host fixture checks unrelated to these changes.
+
+**Install**
+
+```powershell
+.\scripts\install-standalone.ps1 -Tarball .\dsh-purge-nolimit-2.4.2-dsh030.tar.gz
+```
+
+Or grab `dsh-purge-nolimit-2.4.2-dsh030.tar.gz` from the `v2.4.2-dsh030` release. Restart the host after installing so the client bundle and host modules reload.
+
+---
+
 # 2.4.1
 
 ## 2.4.1-dsh030
