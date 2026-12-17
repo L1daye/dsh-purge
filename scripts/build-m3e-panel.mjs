@@ -11,6 +11,40 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// esbuild emits imported .css files as JS template literals. We trim trailing
+// spaces/tabs only on continuation lines of CSS template literals so git diff
+// stays clean. Never run /[ \t]+$/gm over the whole bundle: lit-html's template
+// parser contains a JS template literal whose trailing whitespace is significant
+// (the whitespace class includes a real space and tab). Trimming it drops them
+// from the regex, so attribute parts such as ?disabled= are never recognised and
+// render as literal "true"/"false" text in shadow DOM (real rc3 Electron).
+// lit-html's Kp starts with "[" (not CSS); leave every non-CSS template literal
+// byte-for-byte untouched. Note: embedded CSS template literals may contain
+// ${...} interpolations, so don't require their absence.
+export function trimCssTemplateTrailingWhitespace(source) {
+  const out = []
+  let i = 0
+  while (i < source.length) {
+    const tick = source.indexOf('`', i)
+    if (tick < 0) { out.push(source.slice(i)); break }
+    let j = tick + 1
+    while (j < source.length) {
+      if (source[j] === '\\') { j += 2; continue }
+      if (source[j] === '`') break
+      j++
+    }
+    const body = source.slice(tick + 1, j)
+    out.push(source.slice(i, tick + 1))
+    const firstLine = body.split('\n')[0].trim()
+    const isCss = body.includes('{') && body.includes('}') && firstLine.length > 0 && !firstLine.startsWith('[') && !body.startsWith('[')
+    if (isCss) out.push(body.replace(/[ \t]+$/gm, ''))
+    else out.push(body)
+    out.push('`')
+    i = j + 1
+  }
+  return out.join('')
+}
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const entry = join(root, 'src', 'client', 'm3e-panel.jsx')
 const clientPath = join(root, 'client.js')
@@ -32,9 +66,18 @@ const out = await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   logLevel: 'warning',
 })
-// Trim trailing spaces on generated lines so `git diff --check` stays clean; inside
-// the embedded CSS template literals this only drops insignificant indentation.
-const bundled = out.outputFiles[0].text.replace(/[ \t]+$/gm, '')
+// Trim trailing spaces only inside the embedded CSS template literals. Do NOT
+// run a global /[ \t]+$/gm over the whole bundle: lit-html's template parser
+// contains a JS template literal spanning lines whose trailing whitespace is
+// significant (`Kp = `[ \t\n\f\r]``). Trimming it turns the regex into
+// `[ \n\f\r]`, so attribute parts such as `?disabled=` are never recognised and
+// render as literal "true"/"false" text in shadow DOM (rc3 real Electron).
+// CSS template literals are the only multiline literals emitted here that end
+// a continuation line with a trailing space/tab; JS template literals like
+// Lit's Kp end their lines with a backslash or an escape sequence, not raw
+// whitespace. Trim only lines that are inside a template literal whose body
+// looks like CSS (contains a `{` selector block).
+const bundled = trimCssTemplateTrailingWhitespace(out.outputFiles[0].text)
 const BEGIN = '\t\t/* [dsh-purge:m3e-ui:begin] */'
 const END = '\t\t/* [dsh-purge:m3e-ui:end] */'
 const region = [

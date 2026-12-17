@@ -50,11 +50,7 @@ function findProfileDir() {
 
 function ensureProfileInsert(profileDir) {
   const result = ensureProfileBodyInsert(profileDir);
-  if (result.wrote) {
-    process.stdout.write(`dsh-purge: wrote body insert (${result.path})\n`);
-  } else {
-    process.stdout.write(`dsh-purge: insert already in ${result.path}\n`);
-  }
+  process.stdout.write(`dsh-purge: main row comes from bundle patch; user insert skipped (${result.path})\n`);
   return result.wrote;
 }
 

@@ -57,6 +57,7 @@ const ICON_PATHS = {
   layers: ['M12 3l9 5-9 5-9-5z', 'M3 13l9 5 9-5', 'M3 16.5l9 5 9-5'],
   terminal: ['M4 5h16v14H4z', 'M7 9l3 3-3 3', 'M12 16h5'],
   shield: ['M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z', 'M8.5 12l2.4 2.4 4.6-5'],
+  'shield-x': ['M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z', 'M9 10l6 6', 'M15 10l-6 6'],
   info: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 11v6', 'M12 7.5h.01'],
   check: ['M5 12.5l4.2 4.2L19 7'],
   warning: ['M12 4l9 16H3z', 'M12 10v4', 'M12 17h.01'],
@@ -392,10 +393,11 @@ function toneOf(st) {
 }
 
 /** Memoised so rAF-driven frames are not overwritten by unrelated status polls. */
-const HeroRingCount = React.memo(function HeroRingCount({ applying, applied, total, countRef }) {
+const HeroRingCount = React.memo(function HeroRingCount({ applying, applied, total, countRef, sealedPending }) {
+  const unchecked = sealedPending && !applying
   return (
     <div className="dshp-m3-ring-text">
-      <strong ref={countRef}>{applying ? 0 : applied}</strong><span> / {total}</span>
+      <strong ref={countRef}>{applying ? 0 : unchecked ? '—' : applied}</strong>{unchecked ? null : <span> / {total}</span>}
     </div>
   )
 })
@@ -744,6 +746,9 @@ export function PurgeDock(props) {
   const rawNa = rawIds.filter((id) => raw[id] === 'na').length
   const rawTotal = rawIds.length
   const located = Boolean(state && state.ai_base)
+  // Only a sealed host that has not been unpacked yet is pending. After apply, ai_base is set while the archive may still be present until restart; that is NOT sealedPending.
+  const sealedPending = Boolean(!located && state && state.surface === 'desktop' && state.asar_still_sealed)
+  const canApply = located || sealedPending
   const hostLabel = state && state.surface === 'desktop' ? L('桌面端', 'Desktop') : state && state.surface === 'web' ? 'Web' : L('未知宿主', 'Unknown host')
   const version = (state && (state.plugin_version || state.boot_version)) || props.version || '2.4.1-dsh030'
   const grouped = useMemo(() => {
@@ -858,7 +863,7 @@ export function PurgeDock(props) {
                     {state && (
                       <>
                         <div className="dshp-m3-hero">
-                          <Icon name="shield" size={176} className="dshp-m3-hero-shield" />
+                          <Icon name={allDone ? 'shield' : 'shield-x'} size={176} className="dshp-m3-hero-shield" />
                           <div className="dshp-m3-ring-wrap">
                             <div className="dshp-m3-ring">
                               <XRing innerRef={heroRingRef} value={applying ? 0 : pct} max={100} variant="wavy" style={{
@@ -870,17 +875,17 @@ export function PurgeDock(props) {
                                 '--m3e-progress-indicator-color': 'var(--md-sys-color-primary)',
                                 '--m3e-progress-indicator-track-color': 'color-mix(in oklab, var(--md-sys-color-primary) 15%, transparent)',
                               }} />
-                              <HeroRingCount applying={applying} applied={applied} total={total} countRef={heroCountRef} />
+                              <HeroRingCount applying={applying} applied={applied} total={total} countRef={heroCountRef} sealedPending={sealedPending} />
                             </div>
-                            <div className="dshp-m3-ring-cap">{applying ? L('正在写入', 'Writing') : L('面板行', 'panel rows')}</div>
+                            <div className="dshp-m3-ring-cap">{applying ? L('正在写入', 'Writing') : sealedPending ? L('尚未检查', 'Not checked') : L('面板行', 'panel rows')}</div>
                           </div>
                           <div className="dshp-m3-hero-copy">
                             <div className="dshp-m3-kicker"><Icon name="spark" size={15} filled />{L('补丁健康度', 'PATCH HEALTH')}</div>
-                            <h2>{applying ? L('正在应用补丁…', 'Applying patches…') : allDone ? L('全部补丁已就位', 'All patches in place') : located ? L(`还需要写入 ${tally.pending + tally.unmatched} 项`, `${tally.pending + tally.unmatched} items still need work`) : L('尚未定位宿主', 'Host not located')}</h2>
-                            <p>{applying ? L('正在把补丁写入宿主源码；完成后会提示重启宿主。', 'Writing patches into host sources; you will be prompted to restart.') : located ? L('补丁已写入宿主源码。改动在下次重启宿主后生效。', 'Patches are written into the host sources. Restart the host to load them.') : (state.missing_ai_base || L('请先安装或指定 DSH 宿主。', 'Install or point at a DSH host first.'))}</p>
+                            <h2>{applying ? L('正在应用补丁…', 'Applying patches…') : allDone ? L('全部补丁已就位', 'All patches in place') : located ? L(`还需要写入 ${tally.pending + tally.unmatched} 项`, `${tally.pending + tally.unmatched} items still need work`) : sealedPending ? L('宿主仍封装在 app.asar 中', 'Host is still sealed in app.asar') : L('尚未定位宿主', 'Host not located')}</h2>
+                            <p>{applying ? L('正在把补丁写入宿主源码；完成后会提示重启宿主。', 'Writing patches into host sources; you will be prompted to restart.') : located ? L('补丁已写入宿主源码。改动在下次重启宿主后生效。', 'Patches are written into the host sources. Restart the host to load them.') : sealedPending ? L('点「应用补丁」会解开 resources/app、写入补丁并提示重启。', 'Click Apply to unpack resources/app, write patches, then confirm the restart prompt.') : (state.missing_ai_base || L('请先安装或指定 DSH 宿主。', 'Install or point at a DSH host first.'))}</p>
                             <div className="dshp-m3-chiprow">
                               <m3e-chip variant="elevated"><Icon slot="icon" name="package" size={16} />{hostLabel}</m3e-chip>
-                              {applying ? <m3e-chip variant="outlined"><Icon slot="icon" name="clock" size={16} />{L('正在写入…', 'Writing…')}</m3e-chip> : <m3e-chip variant="outlined"><Icon slot="icon" name="check" size={16} />{L('已写入', 'Applied')} {applied}/{total}</m3e-chip>}
+                              {applying ? <m3e-chip variant="outlined"><Icon slot="icon" name="clock" size={16} />{L('正在写入…', 'Writing…')}</m3e-chip> : sealedPending ? <m3e-chip variant="outlined"><Icon slot="icon" name="info" size={16} />{L('尚未检查', 'Not checked yet')}</m3e-chip> : <m3e-chip variant="outlined"><Icon slot="icon" name="check" size={16} />{L('已写入', 'Applied')} {applied}/{total}</m3e-chip>}
                               {rawNa > 0 && <m3e-chip variant="outlined"><Icon slot="icon" name="water" size={16} />{rawNa} na</m3e-chip>}
                               {state.has_backup && <m3e-chip variant="outlined"><Icon slot="icon" name="save" size={16} />{L('有备份', 'Backup')}</m3e-chip>}
                               <MIconButton id="dshp-m3-richinfo" variant="standard" size="small" aria-label={L('统计口径说明', 'Count explanation')}><Icon name="info" size={17} /></MIconButton>
@@ -890,13 +895,13 @@ export function PurgeDock(props) {
 
                         <m3e-callout variant={allDone ? 'primary' : tally.unmatched > 0 ? 'error' : 'secondary'} data-ui="dshp-m3-callout">
                           <Icon slot="icon" name={allDone ? 'shield' : tally.unmatched > 0 ? 'warning' : 'info'} />
-                          <span slot="label">{allDone ? L('宿主限制已全部拆除', 'Every listed gate is open') : tally.unmatched > 0 ? L('检测到锚点漂移', 'Anchor drift detected') : L('补丁已写入，重启后生效', 'Patches written; restart to load')}</span>
-                          <span>{located ? L(`${rawApplied} / ${Math.max(0, rawTotal - rawNa)} 条可用补丁条目已写入；另有 ${rawNa} 条随宿主不发布（na），不参与分母。`, `${rawApplied} / ${Math.max(0, rawTotal - rawNa)} applicable patch entries applied; ${rawNa} more are na because the host does not ship those packages and stay out of the denominator.`) : (state.missing_ai_base || L('等待定位宿主。', 'Waiting for a host.'))}</span>
+                          <span slot="label">{allDone ? L('宿主限制已全部拆除', 'Every listed gate is open') : tally.unmatched > 0 ? L('检测到锚点漂移', 'Anchor drift detected') : sealedPending ? L('点「应用补丁」解包，完成后确认重启', 'Apply to unpack, then confirm restart') : L('补丁已写入，重启后生效', 'Patches written; restart to load')}</span>
+                          <span>{located ? L(`${rawApplied} / ${Math.max(0, rawTotal - rawNa)} 条可用补丁条目已写入；另有 ${rawNa} 条随宿主不发布（na），不参与分母。`, `${rawApplied} / ${Math.max(0, rawTotal - rawNa)} applicable patch entries applied; ${rawNa} more are na because the host does not ship those packages and stay out of the denominator.`) : sealedPending ? L('宿主仍在 app.asar 中；尚未写入补丁。点击「应用补丁」会解包，完成后会提示你确认重启。', 'The host is still in app.asar; no patches have been written yet. Apply unpacks it and then prompts you to confirm restart.') : (state.missing_ai_base || L('等待定位宿主。', 'Waiting for a host.'))}</span>
                         </m3e-callout>
 
                         <div className="dshp-m3-actions dshp-m3-hero-actions">
                           <div className="dshp-m3-actions-main">
-                            <MButton variant="filled" size="medium" disabled={!!busy || !located} onClick={() => runAction('apply')}>
+                            <MButton variant="filled" size="medium" disabled={!!busy || !canApply} onClick={() => runAction('apply')}>
                               {busy === 'apply' ? <MorphLoader size={20} slot="icon" tone="var(--md-sys-color-on-primary)" /> : <Icon slot="icon" name="bolt" />}{busy === 'apply' ? L('应用中…', 'Applying…') : L('应用补丁', 'Apply patches')}
                             </MButton>
                             <MButton variant="outlined" size="medium" disabled={!!busy || !applied} onClick={() => setDialog({ title: L('还原全部补丁？', 'Revert all patches?'), body: L('将用备份恢复宿主文件；提示词与规则不会被动。', 'Host files will be restored from backups; prompts and rule sets stay untouched.'), confirm: L('还原', 'Revert'), cancel: L('取消', 'Cancel'), onConfirm: () => runAction('revert') })}>
@@ -921,7 +926,7 @@ export function PurgeDock(props) {
                               </MIconButton>
                             </div>
                           </div>
-                          {grouped.length === 0 && <div className="dshp-m3-empty">{L('没有待处理的补丁，全部已应用。', 'Nothing pending — every patch is applied.')}</div>}
+                          {grouped.length === 0 && <div className="dshp-m3-empty">{sealedPending ? L('宿主仍在 app.asar 中，补丁尚未检查。点击「应用补丁」解包后再查看。', 'The host is still in app.asar, so patches have not been checked yet. Apply to unpack, then check again.') : L('没有待处理的补丁，全部已应用。', 'Nothing pending — every patch is applied.')}</div>}
                           {grouped.map((group) => {
                             const expanded = !!openGroups[group.key]
                             const notes = []

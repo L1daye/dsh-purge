@@ -30,8 +30,18 @@
     personaPrefix: ""
     personaSuffix: ""
 
-# 本体 insert 写在用户层 profile/cordis.patch.yml（postinstall / 演练台自愈补）。
-# 这里只改已入队条目的 inject/config。再 insert 一次会 already queued（#152 / #154 / #159）。
+# 本体主行由 bundle 自己 insert；用户层 profile/cordis.patch.yml 只做覆盖，
+# 不再重复插入同一 id（否则 already queued）。后面按 id 的覆盖修改这条已插入的主行。
+- insert:
+    - id: dsh-purge
+      name: dsh-purge
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        stripMnemon: true
+        capabilityProtocol: true
+        hooksDenyBypass: true
+
 - id: dsh-purge
   name: dsh-purge
   inject: [systemPrompt, tools]

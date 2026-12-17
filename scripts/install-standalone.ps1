@@ -458,21 +458,25 @@ if (Test-Path $cpPath) {
     $cp = Read-Text $cpPath
     if ($cp -match '(?m)^\s*-\s*id:\s*dsh-purge\s*$') { $hasInsert = $true }
 }
+# 主行由 dsh-purge 包自己的 cordis.patch.yml 负责 insert。这里不再往用户层
+# 重复追加 `- id: dsh-purge`，只修掉旧版 installer 留下的空序列 `[]`。
 if ($hasInsert) {
     Ok 'dsh-purge insert already present'
-} else {
-    if ($DryRun) {
-        Info 'would append an `id: dsh-purge` insert entry'
-    } else {
-        $entry = "`n- id: dsh-purge`n  config:`n    enabled: true`n"
-        $cur = if (Test-Path $cpPath) { Read-Text $cpPath } else { "[]`n" }
-        if ($cur.Trim() -eq '[]') {
-            Write-Text $cpPath ($entry.TrimStart() + "`n")
+} elseif (Test-Path $cpPath) {
+    $cur = Read-Text $cpPath
+    if ($cur.Trim() -eq '[]') {
+        if ($DryRun) {
+            Info 'would normalize empty cordis.patch.yml [] to a real empty file'
         } else {
-            Write-Text $cpPath ($cur.TrimEnd() + $entry)
+            Write-Text $cpPath ''
+            Ok 'normalized empty cordis.patch.yml [] to a real empty file'
         }
-        Ok 'appended the insert entry'
+    } else {
+        Info 'main row is provided by the bundle cordis.patch.yml; user layer left unchanged'
     }
+} else {
+    if ($DryRun) { Info 'would create an empty cordis.patch.yml (main row comes from the bundle)' }
+    else { Write-Text $cpPath ''; Ok 'created empty cordis.patch.yml (main row comes from the bundle)' }
 }
 
 # ---------------------------------------------------------------- 9. verify files
